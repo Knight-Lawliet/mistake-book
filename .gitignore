@@ -1,0 +1,18 @@
+# 依赖
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 中间产物与成品
+build/
+dist/
+
+# 个人数据（照片、旧工程目录）
+photos/
+.workbuddy/
+
+# 杂项
+*.tmp
+.DS_Store
+Thumbs.db

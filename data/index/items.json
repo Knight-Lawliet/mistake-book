@@ -1,0 +1,3698 @@
+[
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 1,
+  "b": 1,
+  "year": 2024,
+  "orig": "13",
+  "kind": "问题求解",
+  "topic": "立体几何 · 球与圆柱体积",
+  "mode": "mathA",
+  "payload": {
+   "no": 13,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "立体几何 · 球与圆柱体积",
+   "note": "",
+   "stem": "如下图所示，圆柱形容器的底面半径为 2<i>r</i>，将半径为 <i>r</i> 的铁球放入容器后，液面的高度为 <i>r</i>，则液面原来的高度为（　　）",
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 232 208\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"圆柱形容器内放入铁球示意图\">\n  <!-- 容器：底面椭圆（后半虚线） -->\n  <ellipse cx=\"104\" cy=\"170\" rx=\"84\" ry=\"18\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 液体：液面以下部分 -->\n  <path d=\"M20,126 L20,170 A84,18 0 0 0 188,170 L188,126 A84,18 0 0 1 20,126 Z\" fill=\"#cfcfcf\" stroke=\"none\"/>\n  <!-- 液体底部前弧 -->\n  <path d=\"M20,170 A84,18 0 0 0 188,170\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 液面椭圆 -->\n  <ellipse cx=\"104\" cy=\"126\" rx=\"84\" ry=\"18\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.1\"/>\n  <!-- 铁球 -->\n  <circle cx=\"104\" cy=\"127\" r=\"42\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 液体覆盖在球体下半部的效果 -->\n  <path d=\"M20,126 L20,170 A84,18 0 0 0 188,170 L188,126 A84,18 0 0 1 20,126 Z\" fill=\"#9a9a9a\" fill-opacity=\"0.38\" stroke=\"none\"/>\n  <path d=\"M20,170 A84,18 0 0 0 188,170\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <path d=\"M20,126 A84,18 0 0 0 188,126\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.1\"/>\n  <!-- 球体下半部被遮挡的后弧 -->\n  <path d=\"M66,140 A42,15 0 0 0 142,140\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"3 2.4\"/>\n  <!-- 容器上口 -->\n  <ellipse cx=\"104\" cy=\"28\" rx=\"84\" ry=\"18\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 容器两侧 -->\n  <line x1=\"20\" y1=\"28\" x2=\"20\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <line x1=\"188\" y1=\"28\" x2=\"188\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 液面高度标注 r -->\n  <line x1=\"200\" y1=\"126\" x2=\"200\" y2=\"170\" stroke=\"#8a5a3b\" stroke-width=\"0.9\"/>\n  <line x1=\"195\" y1=\"126\" x2=\"204\" y2=\"126\" stroke=\"#8a5a3b\" stroke-width=\"0.9\"/>\n  <line x1=\"195\" y1=\"170\" x2=\"204\" y2=\"170\" stroke=\"#8a5a3b\" stroke-width=\"0.9\"/>\n  <text x=\"210\" y=\"152\" font-family=\"Cambria, Times New Roman, serif\" font-style=\"italic\" font-size=\"15\" fill=\"#8a5a3b\">r</text>\n</svg>\n",
+   "figw": "46mm",
+   "opts": [
+    "<span class=\"frac\"><i>r</i><i>6</i></span>",
+    "<span class=\"frac\"><i>r</i><i>3</i></span>",
+    "<span class=\"frac\"><i>r</i><i>2</i></span>",
+    "<span class=\"frac\"><i>2r</i><i>3</i></span>",
+    "<span class=\"frac\"><i>5r</i><i>6</i></span>"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 2,
+  "b": 2,
+  "year": 2017,
+  "orig": "05",
+  "kind": "问题求解",
+  "topic": "立体几何 · 切割正方体",
+  "mode": "mathA",
+  "payload": {
+   "no": 5,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "立体几何 · 切割正方体",
+   "note": "",
+   "stem": "将长、宽、高分别为 12、9、6 的长方体切割成正方体，且切割后无剩余，则能切割成相同正方体的最少个数为（　　）",
+   "opts": [
+    "3",
+    "6",
+    "24",
+    "96",
+    "648"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 3,
+  "b": 3,
+  "year": 2025,
+  "orig": "08",
+  "kind": "问题求解",
+  "topic": "解析几何 · 圆与切线",
+  "mode": "mathA",
+  "payload": {
+   "no": 8,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "解析几何 · 圆与切线",
+   "note": "",
+   "stem": "已知点 <i>A</i> 是圆 <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − 16<i>x</i> − 12<i>y</i> + 75 = 0 的圆心，过原点 <i>O</i> 作该圆的一条切线，切点为 <i>B</i>，则三角形 <i>AOB</i> 的面积为（　　）.",
+   "opts": [
+    "<span class=\"frac\"><i>15</i><i>2</i></span>√5",
+    "15√5",
+    "25",
+    "25√3",
+    "<span class=\"frac\"><i>25</i><i>2</i></span>√3"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 4,
+  "b": 4,
+  "year": 2023,
+  "orig": "09",
+  "kind": "问题求解",
+  "topic": "方程 · 绝对值",
+  "mode": "mathA",
+  "payload": {
+   "no": 9,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "方程 · 绝对值",
+   "note": "",
+   "stem": "方程 <i>x</i><sup>2</sup> − 3|<i>x</i> − 2| − 4 = 0 的所有实根之和为（　　）。",
+   "opts": [
+    "−4",
+    "−3",
+    "−2",
+    "−1",
+    "0"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 5,
+  "b": 5,
+  "year": 2025,
+  "orig": "14",
+  "kind": "问题求解",
+  "topic": "不定方程 · 分数拆分",
+  "mode": "mathA",
+  "payload": {
+   "no": 14,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "不定方程 · 分数拆分",
+   "note": "",
+   "stem": "设 <i>a</i>，<i>b</i>，<i>c</i>，<i>d</i> 为正整数，若 <span class=\"frac\"><i>29</i><i>35</i></span> = <span class=\"frac\"><i><i>b</i></i><i><i>a</i></i></span> + <span class=\"frac\"><i><i>d</i></i><i><i>c</i></i></span>，则 <i>a</i> + <i>b</i> + <i>c</i> + <i>d</i> 的最小值是（　　）.",
+   "opts": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "24"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 6,
+  "b": 6,
+  "year": 2023,
+  "orig": "05",
+  "kind": "问题求解",
+  "topic": "排列组合 · 分组计数",
+  "mode": "mathA",
+  "payload": {
+   "no": 5,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "排列组合 · 分组计数",
+   "note": "",
+   "stem": "某公司财务部有男员工 2 名，女员工 3 名；销售部有男员工 4 名，女员工 1 名。现要从中选出 2 名男员工、1 名女员工组成工作小组，并要求每个部门至少有 1 名员工入选，则工作小组的不同构成方式有（　　）种。",
+   "opts": [
+    "24",
+    "36",
+    "50",
+    "51",
+    "68"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 7,
+  "b": 7,
+  "year": 2020,
+  "orig": "07",
+  "kind": "问题求解",
+  "topic": "绝对值 · 最值范围",
+  "mode": "mathA",
+  "payload": {
+   "no": 7,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "绝对值 · 最值范围",
+   "note": "",
+   "stem": "设实数 <i>x</i>，<i>y</i> 满足 |<i>x</i> − 2| + |<i>y</i> − 2| ≤ 2，则 <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> 的取值范围是（　　）",
+   "opts": [
+    "[2, 18]",
+    "[2, 20]",
+    "[2, 36]",
+    "[4, 18]",
+    "[4, 20]"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 8,
+  "b": 8,
+  "year": 2025,
+  "orig": "13",
+  "kind": "问题求解",
+  "topic": "概率 · 古典概型",
+  "mode": "mathA",
+  "payload": {
+   "no": 13,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "概率 · 古典概型",
+   "note": "",
+   "stem": "袋中装有 2 个红球、3 个白球、4 个黑球，随机取出 2 个球，它们同色的概率为（　　）.",
+   "opts": [
+    "<span class=\"frac\"><i>1</i><i>6</i></span>",
+    "<span class=\"frac\"><i>1</i><i>4</i></span>",
+    "<span class=\"frac\"><i>7</i><i>36</i></span>",
+    "<span class=\"frac\"><i>5</i><i>18</i></span>",
+    "<span class=\"frac\"><i>1</i><i>3</i></span>"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 9,
+  "b": 9,
+  "year": 2017,
+  "orig": "10",
+  "kind": "问题求解",
+  "topic": "绝对值不等式",
+  "mode": "mathA",
+  "payload": {
+   "no": 10,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "绝对值不等式",
+   "note": "",
+   "stem": "不等式 |<i>x</i> − 1| + <i>x</i> ≤ 2 的解集为（　　）",
+   "opts": [
+    "(−∞, 1]",
+    "(−∞, <span class=\"frac\"><i>3</i><i>2</i></span>]",
+    "(1, <span class=\"frac\"><i>3</i><i>2</i></span>]",
+    "[1, +∞)",
+    "[<span class=\"frac\"><i>3</i><i>2</i></span>, +∞)"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 10,
+  "b": 10,
+  "year": 2025,
+  "orig": "12",
+  "kind": "问题求解",
+  "topic": "应用题 · 比例分配",
+  "mode": "mathA",
+  "payload": {
+   "no": 12,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "应用题 · 比例分配",
+   "note": "",
+   "stem": "某公司有甲、乙、丙三个股东，甲的股份是丙的 2.4 倍，乙的股份是丙的 3 倍。年底分红时，红利的 20% 三人均分，其余部分按三人持有股份的比例分配。已知丙分得 460 万元，则公司年底的红利总计（　　）.",
+   "opts": [
+    "2 400 万元",
+    "2 100 万元",
+    "1 800 万元",
+    "1 200 万元",
+    "1 000 万元"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 11,
+  "b": 11,
+  "year": 2020,
+  "orig": "11",
+  "kind": "问题求解",
+  "topic": "数列 · 周期",
+  "mode": "mathA",
+  "payload": {
+   "no": 11,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "数列 · 周期",
+   "note": "",
+   "stem": "已知数列 {<i>a</i><sub><i>n</i></sub>} 满足 <i>a</i><sub>1</sub> = 1，<i>a</i><sub>2</sub> = 2，且 <i>a</i><sub><i>n</i>+2</sub> = <i>a</i><sub><i>n</i>+1</sub> − <i>a</i><sub><i>n</i></sub>（<i>n</i> = 1，2，3，…），则 <i>a</i><sub>100</sub> =（　　）",
+   "opts": [
+    "1",
+    "−1",
+    "2",
+    "−2",
+    "0"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 12,
+  "b": 12,
+  "year": 2017,
+  "orig": "11",
+  "kind": "问题求解",
+  "topic": "数列 · 平均数",
+  "mode": "mathA",
+  "payload": {
+   "no": 11,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "数列 · 平均数",
+   "note": "",
+   "stem": "在 1 到 100 之间，能被 9 整除的整数的平均值是（　　）",
+   "opts": [
+    "27",
+    "36",
+    "45",
+    "54",
+    "63"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 13,
+  "b": 13,
+  "year": 2020,
+  "orig": "08",
+  "kind": "问题求解",
+  "topic": "不等式 · 最值",
+  "mode": "mathA",
+  "payload": {
+   "no": 8,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "不等式 · 最值",
+   "note": "",
+   "stem": "某网店对单价为 55 元、75 元、80 元的三种商品进行促销，促销策略是：每单满 200 元减 <i>m</i> 元。如果每单减 <i>m</i> 元后的实际售价均不低于原价的 8 折，那么 <i>m</i> 的最大值为（　　）",
+   "opts": [
+    "40",
+    "41",
+    "43",
+    "44",
+    "48"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 14,
+  "b": 14,
+  "year": 2024,
+  "orig": "05",
+  "kind": "问题求解",
+  "topic": "解析几何 · 平行四边形",
+  "mode": "mathA",
+  "payload": {
+   "no": 5,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "解析几何 · 平行四边形",
+   "note": "",
+   "stem": "已知点 <i>O</i>(0, 0)，<i>A</i>(<i>a</i>, 1)，<i>B</i>(2, <i>b</i>)，<i>C</i>(1, 2)，若四边形 <i>OABC</i> 为平行四边形，则 <i>a</i> + <i>b</i> =（　　）",
+   "opts": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 15,
+  "b": 15,
+  "year": 2025,
+  "orig": "03",
+  "kind": "问题求解",
+  "topic": "行程问题 · 平均速度",
+  "mode": "mathA",
+  "payload": {
+   "no": 3,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "行程问题 · 平均速度",
+   "note": "",
+   "stem": "某人骑车从甲地前往乙地，前三分之一路程的平均速度是 12 km/h，中间三分之一路程的平均速度是 18 km/h，后三分之一路程的平均速度是 12 km/h，此人全程的平均速度是（　　）.",
+   "opts": [
+    "12.5 km/h",
+    "13 km/h",
+    "13.5 km/h",
+    "14 km/h",
+    "14.5 km/h"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 16,
+  "b": 16,
+  "year": 2020,
+  "orig": "15",
+  "kind": "问题求解",
+  "topic": "排列组合 · 分组",
+  "mode": "mathA",
+  "payload": {
+   "no": 15,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "排列组合 · 分组",
+   "note": "",
+   "stem": "某科室有 4 名男职员，2 名女职员，若将这 6 名职员分为 3 组，每组 2 人，且女职员不同组，则有（　　）种不同的分组方式。",
+   "opts": [
+    "4",
+    "6",
+    "9",
+    "12",
+    "15"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 17,
+  "b": 17,
+  "year": 2017,
+  "orig": "14",
+  "kind": "问题求解",
+  "topic": "平面几何 · 扇形面积",
+  "mode": "mathA",
+  "payload": {
+   "no": 14,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "平面几何 · 扇形面积",
+   "note": "",
+   "stem": "如下图所示，在扇形 <i>AOB</i> 中，∠<i>AOB</i> = <span class=\"frac\"><i>π</i><i>4</i></span>，<i>OA</i> = 1，<i>AC</i> ⊥ <i>OB</i>，则阴影部分的面积为（　　）",
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 210 165\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"扇形 AOB 示意图\">\n  <defs>\n    <pattern id=\"hatch\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#b9a68a\" stroke-width=\"1.1\"/>\n    </pattern>\n  </defs>\n  <!-- 阴影区域：三角形 OCB 之外的弓形区域 = A-C-B-弧AB -->\n  <path d=\"M133.14,26.86 L133.14,140 L180,140 A160,160 0 0 0 133.14,26.86 Z\" fill=\"url(#hatch)\" stroke=\"#222\" stroke-width=\"0.4\" opacity=\"0.85\"/>\n  <!-- 扇形轮廓 -->\n  <path d=\"M180,140 A160,160 0 0 0 20,140\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/>\n  <line x1=\"20\" y1=\"140\" x2=\"180\" y2=\"140\" stroke=\"#222\" stroke-width=\"1.4\"/>\n  <line x1=\"20\" y1=\"140\" x2=\"133.14\" y2=\"26.86\" stroke=\"#222\" stroke-width=\"1.4\"/>\n  <line x1=\"133.14\" y1=\"26.86\" x2=\"133.14\" y2=\"140\" stroke=\"#222\" stroke-width=\"1.2\"/>\n  <!-- 直角标记 -->\n  <path d=\"M133.14,132 L141.14,132 L141.14,140\" fill=\"none\" stroke=\"#222\" stroke-width=\"1\"/>\n  <!-- 角标记 -->\n  <path d=\"M46,140 A26,26 0 0 0 38.4,121.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1\"/>\n  <!-- 顶点 -->\n  <circle cx=\"20\" cy=\"140\" r=\"2.2\" fill=\"#222\"/>\n  <circle cx=\"180\" cy=\"140\" r=\"2.2\" fill=\"#222\"/>\n  <circle cx=\"133.14\" cy=\"26.86\" r=\"2.2\" fill=\"#222\"/>\n  <circle cx=\"133.14\" cy=\"140\" r=\"2.2\" fill=\"#222\"/>\n  <!-- 字母 -->\n  <text x=\"8\" y=\"156\" class=\"svg-t\" font-style=\"italic\">O</text>\n  <text x=\"184\" y=\"156\" class=\"svg-t\" font-style=\"italic\">B</text>\n  <text x=\"127\" y=\"18\" class=\"svg-t\" font-style=\"italic\">A</text>\n  <text x=\"124\" y=\"156\" class=\"svg-t\" font-style=\"italic\">C</text>\n  <text x=\"52\" y=\"128\" class=\"svg-s\">π/4</text>\n</svg>\n",
+   "figw": "44mm",
+   "opts": [
+    "<span class=\"frac\"><i>π</i><i>8</i></span> − <span class=\"frac\"><i>1</i><i>4</i></span>",
+    "<span class=\"frac\"><i>π</i><i>8</i></span> − <span class=\"frac\"><i>1</i><i>8</i></span>",
+    "<span class=\"frac\"><i>π</i><i>4</i></span> − <span class=\"frac\"><i>1</i><i>2</i></span>",
+    "<span class=\"frac\"><i>π</i><i>4</i></span> − <span class=\"frac\"><i>1</i><i>4</i></span>",
+    "<span class=\"frac\"><i>π</i><i>4</i></span> − <span class=\"frac\"><i>1</i><i>8</i></span>"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 18,
+  "b": 18,
+  "year": 2023,
+  "orig": "13",
+  "kind": "问题求解",
+  "topic": "代数 · 分式最值",
+  "mode": "mathA",
+  "payload": {
+   "no": 13,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "代数 · 分式最值",
+   "note": "",
+   "stem": "设 <i>x</i> 为正实数，则 <span class=\"frac\"><i><i>x</i></i><i>8<i>x</i><sup>3</sup> + 5<i>x</i> + 2</i></span> 的最大值为（　　）。",
+   "opts": [
+    "<span class=\"frac\"><i>1</i><i>15</i></span>",
+    "<span class=\"frac\"><i>1</i><i>11</i></span>",
+    "<span class=\"frac\"><i>1</i><i>9</i></span>",
+    "<span class=\"frac\"><i>1</i><i>6</i></span>",
+    "<span class=\"frac\"><i>1</i><i>5</i></span>"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 19,
+  "b": 19,
+  "year": 2017,
+  "orig": "09",
+  "kind": "问题求解",
+  "topic": "平面几何 · 面积",
+  "mode": "mathA",
+  "payload": {
+   "no": 9,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "平面几何 · 面积",
+   "note": "",
+   "stem": "某种机器人可搜索到的区域是半径为 1 米的圆，若该机器人沿直线行走 10 米，则其搜索出的区域的面积为（　　）（单位：平方米）",
+   "opts": [
+    "10 + <span class=\"frac\"><i>π</i><i>2</i></span>",
+    "10 + π",
+    "20 + <span class=\"frac\"><i>π</i><i>2</i></span>",
+    "20 + π",
+    "10π"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 20,
+  "b": 20,
+  "year": 2025,
+  "orig": "02",
+  "kind": "问题求解",
+  "topic": "平面几何 · 周长与面积",
+  "mode": "mathA",
+  "payload": {
+   "no": 2,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "平面几何 · 周长与面积",
+   "note": "",
+   "stem": "已知圆、正方形、等边三角形的周长分别为 <i>a</i>，<i>b</i>，<i>c</i>。若它们的面积相等，则（　　）.",
+   "opts": [
+    "<i>a</i> &lt; <i>b</i> &lt; <i>c</i>",
+    "<i>a</i> &lt; <i>c</i> &lt; <i>b</i>",
+    "<i>b</i> &lt; <i>a</i> &lt; <i>c</i>",
+    "<i>b</i> &lt; <i>c</i> &lt; <i>a</i>",
+    "<i>c</i> &lt; <i>b</i> &lt; <i>a</i>"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 21,
+  "b": 21,
+  "year": 2020,
+  "orig": "13",
+  "kind": "问题求解",
+  "topic": "行程问题 · 多次相遇",
+  "mode": "mathA",
+  "payload": {
+   "no": 13,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "行程问题 · 多次相遇",
+   "note": "",
+   "stem": "甲、乙两人从一条长为 1 800 米道路的两端同时出发，往返行走。已知甲每分钟行走 100 米，乙每分钟行走 80 米，则两人第三次相遇时，甲距其出发点（　　）米。",
+   "opts": [
+    "600",
+    "900",
+    "1 000",
+    "1 400",
+    "1 600"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 22,
+  "b": 22,
+  "year": 2025,
+  "orig": "10",
+  "kind": "问题求解",
+  "topic": "平面几何 · 正方形与面积",
+  "mode": "mathA",
+  "payload": {
+   "no": 10,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "平面几何 · 正方形与面积",
+   "note": "",
+   "stem": "如图所示，在边长为 1 的正方形 <i>ABCD</i> 中，<i>E</i>，<i>F</i> 分别为 <i>AB</i>，<i>AD</i> 的中点，<i>DE</i>，<i>BF</i> 交于点 <i>O</i>. 四边形 <i>BCDO</i> 的面积为（　　）.",
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 180 170\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"正方形 ABCD 示意图\">\n  <defs>\n    <pattern id=\"hatch10\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#b9a68a\" stroke-width=\"1.1\"/>\n    </pattern>\n  </defs>\n  <!-- 阴影：四边形 BCDO -->\n  <polygon points=\"140,20 140,140 20,140 60,60\" fill=\"url(#hatch10)\" stroke=\"none\"/>\n  <!-- 正方形 -->\n  <rect x=\"20\" y=\"20\" width=\"120\" height=\"120\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/>\n  <!-- DE、BF -->\n  <line x1=\"20\" y1=\"140\" x2=\"80\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.2\"/>\n  <line x1=\"140\" y1=\"20\" x2=\"20\" y2=\"80\" stroke=\"#222\" stroke-width=\"1.2\"/>\n  <!-- 顶点 -->\n  <circle cx=\"60\" cy=\"60\" r=\"2.2\" fill=\"#222\"/>\n  <circle cx=\"80\" cy=\"20\" r=\"2.2\" fill=\"#222\"/>\n  <circle cx=\"20\" cy=\"80\" r=\"2.2\" fill=\"#222\"/>\n  <!-- 字母 -->\n  <text x=\"12\" y=\"15\" class=\"svg-t\" font-style=\"italic\">A</text>\n  <text x=\"144\" y=\"15\" class=\"svg-t\" font-style=\"italic\">B</text>\n  <text x=\"144\" y=\"156\" class=\"svg-t\" font-style=\"italic\">C</text>\n  <text x=\"10\" y=\"156\" class=\"svg-t\" font-style=\"italic\">D</text>\n  <text x=\"76\" y=\"13\" class=\"svg-t\" font-style=\"italic\">E</text>\n  <text x=\"6\" y=\"82\" class=\"svg-t\" font-style=\"italic\">F</text>\n  <text x=\"48\" y=\"54\" class=\"svg-t\" font-style=\"italic\">O</text>\n</svg>\n",
+   "figw": "40mm",
+   "opts": [
+    "<span class=\"frac\"><i>2</i><i>3</i></span>",
+    "<span class=\"frac\"><i>3</i><i>4</i></span>",
+    "<span class=\"frac\"><i>5</i><i>9</i></span>",
+    "<span class=\"frac\"><i>7</i><i>12</i></span>",
+    "<span class=\"frac\"><i>11</i><i>18</i></span>"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 23,
+  "b": 23,
+  "year": 2024,
+  "orig": "09",
+  "kind": "问题求解",
+  "topic": "应用题 · 泄洪（牛吃草）",
+  "mode": "mathA",
+  "payload": {
+   "no": 9,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "应用题 · 泄洪（牛吃草）",
+   "note": "",
+   "stem": "在雨季，某水库的蓄水量已超警戒水位，同时上游来水均匀注入水库，需要及时泄洪。若开 4 个泄洪闸，则水库的蓄水量降到安全水位需要 8 天；若开 5 个泄洪闸，则水库的蓄水量降到安全水位需要 6 天；若开 7 个泄洪闸，则水库的蓄水量降到安全水位需要（　　）天",
+   "opts": [
+    "4.8",
+    "4",
+    "3.6",
+    "3.2",
+    "3"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 24,
+  "b": 24,
+  "year": 2025,
+  "orig": "15",
+  "kind": "问题求解",
+  "topic": "计数原理 · 排列组合",
+  "mode": "mathA",
+  "payload": {
+   "no": 15,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "计数原理 · 排列组合",
+   "note": "",
+   "stem": "如图所示，<i>A</i>，<i>B</i>，<i>C</i>，<i>D</i>，<i>E</i> 五个集装箱堆放成两组，每次运走某组最上面的一个集装箱。将五个集装箱全部运走，不同的搬运顺序有（　　）.",
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 180 168\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"集装箱堆叠示意图\">\n  <!-- 集装箱 -->\n  <rect x=\"30\" y=\"22\" width=\"60\" height=\"42\" fill=\"#f7f1e4\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <rect x=\"30\" y=\"64\" width=\"60\" height=\"42\" fill=\"#f7f1e4\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <rect x=\"90\" y=\"64\" width=\"60\" height=\"42\" fill=\"#f7f1e4\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <rect x=\"30\" y=\"106\" width=\"60\" height=\"42\" fill=\"#f7f1e4\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <rect x=\"90\" y=\"106\" width=\"60\" height=\"42\" fill=\"#f7f1e4\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 地面 -->\n  <line x1=\"14\" y1=\"148\" x2=\"166\" y2=\"148\" stroke=\"#222\" stroke-width=\"1.4\"/>\n  <!-- 字母 -->\n  <text x=\"54\" y=\"48\" class=\"svg-t\" font-style=\"italic\">C</text>\n  <text x=\"54\" y=\"90\" class=\"svg-t\" font-style=\"italic\">B</text>\n  <text x=\"114\" y=\"90\" class=\"svg-t\" font-style=\"italic\">E</text>\n  <text x=\"54\" y=\"132\" class=\"svg-t\" font-style=\"italic\">A</text>\n  <text x=\"114\" y=\"132\" class=\"svg-t\" font-style=\"italic\">D</text>\n</svg>\n",
+   "figw": "42mm",
+   "opts": [
+    "5 种",
+    "6 种",
+    "10 种",
+    "12 种",
+    "15 种"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 25,
+  "b": 25,
+  "year": 2023,
+  "orig": "07",
+  "kind": "问题求解",
+  "topic": "解析几何 · 距离差最值",
+  "mode": "mathA",
+  "payload": {
+   "no": 7,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "解析几何 · 距离差最值",
+   "note": "",
+   "stem": "如右图所示，已知点 <i>A</i>(−1, 2)，<i>B</i>(3, 4)，若存在点 <i>P</i>(<i>m</i>, 0) 使得 |<i>PB</i>| − |<i>PA</i>| 最大，则（　　）。",
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 210 150\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"坐标系中点 A、B、P 示意图\">\n  <!-- 坐标轴 -->\n  <line x1=\"22\" y1=\"122\" x2=\"200\" y2=\"122\" stroke=\"#222\" stroke-width=\"1.1\"/>\n  <path d=\"M200,122 l-7,-3 v6 z\" fill=\"#222\"/>\n  <line x1=\"48\" y1=\"142\" x2=\"48\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.1\"/>\n  <path d=\"M48,14 l-3,7 h6 z\" fill=\"#222\"/>\n  <!-- 折线 A-P-B -->\n  <path d=\"M27,78 L102,122 L152,34\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 顶点 -->\n  <circle cx=\"27\" cy=\"78\" r=\"2.1\" fill=\"#222\"/>\n  <circle cx=\"152\" cy=\"34\" r=\"2.1\" fill=\"#222\"/>\n  <circle cx=\"102\" cy=\"122\" r=\"2.1\" fill=\"#222\"/>\n  <!-- 标注 -->\n  <text x=\"12\" y=\"76\" class=\"svg-t\" font-style=\"italic\">A</text>\n  <text x=\"157\" y=\"30\" class=\"svg-t\"><tspan font-style=\"italic\">B</tspan><tspan class=\"svg-s\" dx=\"1.5\">(3, 4)</tspan></text>\n  <text x=\"92\" y=\"138\" class=\"svg-t\"><tspan font-style=\"italic\">P</tspan><tspan class=\"svg-s\" dx=\"1.5\">(m, 0)</tspan></text>\n  <text x=\"34\" y=\"137\" class=\"svg-t\" font-style=\"italic\">O</text>\n  <text x=\"196\" y=\"114\" class=\"svg-s\" font-style=\"italic\">x</text>\n  <text x=\"42\" y=\"14\" class=\"svg-s\" font-style=\"italic\">y</text>\n</svg>\n",
+   "figw": "44mm",
+   "opts": [
+    "<i>m</i> = −5",
+    "<i>m</i> = −3",
+    "<i>m</i> = −1",
+    "<i>m</i> = 1",
+    "<i>m</i> = 3"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 26,
+  "b": 26,
+  "year": 2025,
+  "orig": "09",
+  "kind": "问题求解",
+  "topic": "数列 · 分组求和",
+  "mode": "mathA",
+  "payload": {
+   "no": 9,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "数列 · 分组求和",
+   "note": "",
+   "stem": "1 + 2 − 3 + 4 + 5 − 6 + 7 + 8 − 9 + 10 + … + 97 + 98 − 99 =（　　）.",
+   "opts": [
+    "1 536",
+    "1 551",
+    "1 568",
+    "1 584",
+    "1 617"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 27,
+  "b": 27,
+  "year": 2020,
+  "orig": "09",
+  "kind": "问题求解",
+  "topic": "统计 · 数据比较",
+  "mode": "mathA",
+  "payload": {
+   "no": 9,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "统计 · 数据比较",
+   "note": "",
+   "stem": "某人在同一观众群体中调查了对五部电影的看法，得到数据见下表：\n<table class=\"dtbl\">\n  <thead>\n    <tr><th>电影</th><th>第一部</th><th>第二部</th><th>第三部</th><th>第四部</th><th>第五部</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>好评率</td><td>0.25</td><td>0.5</td><td>0.3</td><td>0.8</td><td>0.4</td></tr>\n    <tr><td>差评率</td><td>0.75</td><td>0.5</td><td>0.7</td><td>0.2</td><td>0.6</td></tr>\n  </tbody>\n</table>则观众意见分歧最大的两部电影依次是（　　）",
+   "opts": [
+    "第一部与第三部",
+    "第二部与第三部",
+    "第二部与第五部",
+    "第四部与第一部",
+    "第四部与第二部"
+   ],
+   "optcols": "cols-3",
+   "optstyle": {
+    "C": "margin-right:22mm;"
+   }
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 28,
+  "b": 28,
+  "year": 2025,
+  "orig": "11",
+  "kind": "问题求解",
+  "topic": "概率 · 古典概型",
+  "mode": "mathA",
+  "payload": {
+   "no": 11,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "概率 · 古典概型",
+   "note": "",
+   "stem": "已知 100 件商品中有 2 件次品，将这些商品任意装入 10 箱，每箱 10 件，则 2 件次品被装入同一箱的概率为（　　）.",
+   "opts": [
+    "<span class=\"frac\"><i>1</i><i>5</i></span>",
+    "<span class=\"frac\"><i>2</i><i>11</i></span>",
+    "<span class=\"frac\"><i>1</i><i>10</i></span>",
+    "<span class=\"frac\"><i>1</i><i>11</i></span>",
+    "<span class=\"frac\"><i>9</i><i>100</i></span>"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 29,
+  "b": 29,
+  "year": 2023,
+  "orig": "12",
+  "kind": "问题求解",
+  "topic": "统计 · 均值与方差",
+  "mode": "mathA",
+  "payload": {
+   "no": 12,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "统计 · 均值与方差",
+   "note": "",
+   "stem": "跳水比赛中，裁判给某选手的一个动作打分，其平均值为 8.6，方差为 1.1，若去掉一个最高分 9.7 和一个最低分 7.3，则剩余得分的（　　）。",
+   "opts": [
+    "平均值变小，方差变大",
+    "平均值变小，方差变小",
+    "平均值变小，方差不变",
+    "平均值变大，方差变大",
+    "平均值变大，方差变小"
+   ],
+   "optcols": "cols-1"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 30,
+  "b": 30,
+  "year": 2020,
+  "orig": "02",
+  "kind": "问题求解",
+  "topic": "集合 · 充分必要条件",
+  "mode": "mathA",
+  "payload": {
+   "no": 2,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "集合 · 充分必要条件",
+   "note": "",
+   "stem": "设集合 <i>A</i> = {<i>x</i> | |<i>x</i> − <i>a</i>| &lt; 1，<i>x</i> ∈ <b>R</b>}，<i>B</i> = {<i>x</i> | |<i>x</i> − <i>b</i>| &lt; 2，<i>x</i> ∈ <b>R</b>}，则 <i>A</i> ⊆ <i>B</i> 的充分必要条件是（　　）",
+   "opts": [
+    "|<i>a</i> − <i>b</i>| ≤ 1",
+    "|<i>a</i> − <i>b</i>| ≥ 1",
+    "|<i>a</i> − <i>b</i>| &lt; 1",
+    "|<i>a</i> − <i>b</i>| &gt; 1",
+    "|<i>a</i> − <i>b</i>| = 1"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 31,
+  "b": 31,
+  "year": 2023,
+  "orig": "01",
+  "kind": "问题求解",
+  "topic": "应用题 · 百分数",
+  "mode": "mathA",
+  "payload": {
+   "no": 1,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "应用题 · 百分数",
+   "note": "",
+   "stem": "油价上涨 5% 后，加一箱油比原来多花 20 元；一个月后油价下降 4%，则现在加一箱油需要花（　　）元。",
+   "opts": [
+    "384",
+    "401",
+    "402.8",
+    "403.2",
+    "404"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "01",
+  "secname": "数学 · 问题求解",
+  "a": 32,
+  "b": 32,
+  "year": 2024,
+  "orig": "07",
+  "kind": "问题求解",
+  "topic": "排列组合 · 隔板法",
+  "mode": "mathA",
+  "payload": {
+   "no": 7,
+   "mod": "数学 · 问题求解",
+   "kind": "问题求解",
+   "topic": "排列组合 · 隔板法",
+   "note": "",
+   "stem": "已知 <i>m</i>，<i>n</i>，<i>k</i> 都是正整数，若 <i>m</i> + <i>n</i> + <i>k</i> = 10，则 <i>m</i>，<i>n</i>，<i>k</i> 的取值方法有（　　）种",
+   "opts": [
+    "21",
+    "28",
+    "36",
+    "45",
+    "55"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 33,
+  "b": 33,
+  "year": 2023,
+  "orig": "24",
+  "kind": "条件充分性判断",
+  "topic": "数列 · 前 n 项和",
+  "mode": "mathB",
+  "payload": {
+   "no": 24,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "数列 · 前 n 项和",
+   "note": "",
+   "stem": "设数列 {<i>a<sub>n</sub></i>} 的前 <i>n</i> 项和为 <i>S<sub>n</sub></i>，则 <i>a</i><sub>2</sub>，<i>a</i><sub>3</sub>，<i>a</i><sub>4</sub>，… 为等比数列。",
+   "conds": [
+    "<i>S</i><sub><i>n</i>+1</sub> &gt; <i>S<sub>n</sub></i>，<i>n</i> = 1，2，3，…。",
+    "{<i>S<sub>n</sub></i>} 是等比数列。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 34,
+  "b": 34,
+  "year": 2020,
+  "orig": "22",
+  "kind": "条件充分性判断",
+  "topic": "应用题 · 整数性",
+  "mode": "mathB",
+  "payload": {
+   "no": 22,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "应用题 · 整数性",
+   "note": "",
+   "stem": "已知甲、乙、丙三人共捐款 3 500 元，则能确定每人的捐款金额。",
+   "conds": [
+    "三人的捐款金额各不相同",
+    "三人的捐款金额都是 500 的倍数"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 35,
+  "b": 35,
+  "year": 2025,
+  "orig": "23",
+  "kind": "条件充分性判断",
+  "topic": "不等式 · 最值",
+  "mode": "mathB",
+  "payload": {
+   "no": 23,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "不等式 · 最值",
+   "note": "",
+   "stem": "设 <i>x</i>，<i>y</i> 是实数。则 √(2<i>x</i><sup>2</sup> + 2<i>y</i><sup>2</sup>) − |<i>x</i>| − <i>y</i><sup>2</sup> ≥ 0.",
+   "conds": [
+    "|<i>x</i>| ≤ 1.",
+    "|<i>y</i>| ≤ 1."
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 36,
+  "b": 36,
+  "year": 2017,
+  "orig": "24",
+  "kind": "条件充分性判断",
+  "topic": "概率 · 独立重复试验",
+  "mode": "mathB",
+  "payload": {
+   "no": 24,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "概率 · 独立重复试验",
+   "note": "",
+   "stem": "某人参加资格考试，有 A 类和 B 类选择。A 类的合格标准是抽 3 道题至少会做 2 道，B 类的合格标准是抽 2 道题须都会做，则此人参加 A 类考试合格的几率大。",
+   "conds": [
+    "此人 A 类题中有 60% 会做。",
+    "此人 B 类题中有 80% 会做。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 37,
+  "b": 37,
+  "year": 2023,
+  "orig": "21",
+  "kind": "条件充分性判断",
+  "topic": "应用题 · 行程",
+  "mode": "mathB",
+  "payload": {
+   "no": 21,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "应用题 · 行程",
+   "note": "",
+   "stem": "甲、乙两辆汽车分别从 <i>A</i>，<i>B</i> 两地同时出发相向而行，1 小时后，甲车到达 <i>C</i> 点，乙车到达 <i>D</i> 点（如右图所示）。则能确定 <i>A</i>，<i>B</i> 两地的距离。",
+   "conds": [
+    "已知 <i>C</i>，<i>D</i> 两地的距离。",
+    "已知甲、乙两辆车的速度比。"
+   ],
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 230 42\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A、C、D、B 位置示意图\">\n  <line x1=\"18\" y1=\"26\" x2=\"212\" y2=\"26\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 端点与分点 -->\n  <circle cx=\"18\" cy=\"26\" r=\"2\" fill=\"#222\"/>\n  <circle cx=\"78\" cy=\"26\" r=\"2\" fill=\"#222\"/>\n  <circle cx=\"140\" cy=\"26\" r=\"2\" fill=\"#222\"/>\n  <circle cx=\"212\" cy=\"26\" r=\"2\" fill=\"#222\"/>\n  <!-- 标注 -->\n  <text x=\"14\" y=\"16\" class=\"svg-t\" font-style=\"italic\">A</text>\n  <text x=\"74\" y=\"16\" class=\"svg-t\" font-style=\"italic\">C</text>\n  <text x=\"136\" y=\"16\" class=\"svg-t\" font-style=\"italic\">D</text>\n  <text x=\"208\" y=\"16\" class=\"svg-t\" font-style=\"italic\">B</text>\n</svg>\n",
+   "figw": "46mm"
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 38,
+  "b": 38,
+  "year": 2017,
+  "orig": "22",
+  "kind": "条件充分性判断",
+  "topic": "代数 · 最值",
+  "mode": "mathB",
+  "payload": {
+   "no": 22,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "代数 · 最值",
+   "note": "",
+   "stem": "已知 <i>a</i>，<i>b</i>，<i>c</i> 为三个实数，则 min{|<i>a</i> − <i>b</i>|，|<i>b</i> − <i>c</i>|，|<i>a</i> − <i>c</i>|} ≤ 5。",
+   "conds": [
+    "|<i>a</i>| ≤ 5，|<i>b</i>| ≤ 5，|<i>c</i>| ≤ 5",
+    "<i>a</i> + <i>b</i> + <i>c</i> = 15"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 39,
+  "b": 39,
+  "year": 2020,
+  "orig": "19",
+  "kind": "条件充分性判断",
+  "topic": "概率 · 古典概型",
+  "mode": "mathB",
+  "payload": {
+   "no": 19,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "概率 · 古典概型",
+   "note": "",
+   "stem": "甲、乙两种品牌的手机共 20 部，任取 2 部，恰有 1 部甲品牌的概率为 <i>P</i>。则 <i>P</i> &gt; <span class=\"frac\"><i>1</i><i>2</i></span>。",
+   "conds": [
+    "甲品牌手机不少于 8 部",
+    "乙品牌手机多于 7 部"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 40,
+  "b": 40,
+  "year": 2023,
+  "orig": "20",
+  "kind": "条件充分性判断",
+  "topic": "解析几何 · 圆与区域",
+  "mode": "mathB",
+  "payload": {
+   "no": 20,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "解析几何 · 圆与区域",
+   "note": "",
+   "stem": "设集合 <i>M</i> = {(<i>x</i>, <i>y</i>) | (<i>x</i> − <i>a</i>)<sup>2</sup> + (<i>y</i> − <i>b</i>)<sup>2</sup> ≤ 4}，<i>N</i> = {(<i>x</i>, <i>y</i>) | <i>x</i> &gt; 0，<i>y</i> &gt; 0}，则 <i>M</i> ∩ <i>N</i> ≠ ∅。",
+   "conds": [
+    "<i>a</i> &lt; −2。",
+    "<i>b</i> &gt; 2。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 41,
+  "b": 41,
+  "year": 2017,
+  "orig": "25",
+  "kind": "条件充分性判断",
+  "topic": "二次函数 · 等差 / 等比数列",
+  "mode": "mathB",
+  "payload": {
+   "no": 25,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "二次函数 · 等差 / 等比数列",
+   "note": "",
+   "stem": "设 <i>a</i>，<i>b</i> 是两个不相等的实数，则函数 <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 2<i>ax</i> + <i>b</i> 的最小值小于零。",
+   "conds": [
+    "1，<i>a</i>，<i>b</i> 成等差数列。",
+    "1，<i>a</i>，<i>b</i> 成等比数列。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 42,
+  "b": 42,
+  "year": 2023,
+  "orig": "16",
+  "kind": "条件充分性判断",
+  "topic": "计数 · 抽屉原理",
+  "mode": "mathB",
+  "payload": {
+   "no": 16,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "计数 · 抽屉原理",
+   "note": "",
+   "stem": "有体育、美术、音乐、舞蹈 4 个兴趣班，每名同学至少参加 2 个，则至少有 12 名同学参加的兴趣班完全相同。",
+   "conds": [
+    "参加兴趣班的同学共有 125 人。",
+    "参加 2 个兴趣班的同学有 70 人。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 43,
+  "b": 43,
+  "year": 2020,
+  "orig": "17",
+  "kind": "条件充分性判断",
+  "topic": "解析几何 · 圆与直线",
+  "mode": "mathB",
+  "payload": {
+   "no": 17,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "解析几何 · 圆与直线",
+   "note": "",
+   "stem": "圆 <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 2<i>x</i> + 2<i>y</i> 上的点到 <i>ax</i> + <i>by</i> + √2 = 0 距离的最小值大于 1。",
+   "conds": [
+    "<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = 1",
+    "<i>a</i> &gt; 0，<i>b</i> &gt; 0"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 44,
+  "b": 44,
+  "year": 2023,
+  "orig": "17",
+  "kind": "条件充分性判断",
+  "topic": "一元二次方程 · 根与系数",
+  "mode": "mathB",
+  "payload": {
+   "no": 17,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "一元二次方程 · 根与系数",
+   "note": "",
+   "stem": "关于 <i>x</i> 的方程 <i>x</i><sup>2</sup> − <i>px</i> + <i>q</i> = 0 有两个实根 <i>a</i>，<i>b</i>，则 <i>p</i> − <i>q</i> &gt; 1。",
+   "conds": [
+    "<i>a</i> &gt; 1。",
+    "<i>b</i> &lt; 1。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 45,
+  "b": 45,
+  "year": 2020,
+  "orig": "16",
+  "kind": "条件充分性判断",
+  "topic": "解三角形 · 边角关系",
+  "mode": "mathB",
+  "payload": {
+   "no": 16,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "解三角形 · 边角关系",
+   "note": "",
+   "stem": "在 △<i>ABC</i> 中，∠<i>B</i> = 60°，则 <span class=\"frac\"><i><i>c</i></i><i><i>a</i></i></span> &gt; 2。",
+   "conds": [
+    "∠<i>C</i> &lt; 90°",
+    "∠<i>C</i> &gt; 90°"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 46,
+  "b": 46,
+  "year": 2024,
+  "orig": "23",
+  "kind": "条件充分性判断",
+  "topic": "解析几何 · 圆与直线",
+  "mode": "mathB",
+  "payload": {
+   "no": 23,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "解析几何 · 圆与直线",
+   "note": "",
+   "stem": "设 <i>x</i>，<i>y</i> 为实数，则能确定 <i>x</i> ≥ <i>y</i>。",
+   "conds": [
+    "(<i>x</i> − 6)<sup>2</sup> + <i>y</i><sup>2</sup> = 18",
+    "|<i>x</i> − 4| + |<i>y</i> + 1| = 5"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 47,
+  "b": 47,
+  "year": 2020,
+  "orig": "24",
+  "kind": "条件充分性判断",
+  "topic": "代数 · 最值",
+  "mode": "mathB",
+  "payload": {
+   "no": 24,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "代数 · 最值",
+   "note": "",
+   "stem": "设 <i>a</i>，<i>b</i> 是正实数，则 <span class=\"frac\"><i>1</i><i><i>a</i></i></span> + <span class=\"frac\"><i>1</i><i><i>b</i></i></span> 存在最小值。",
+   "conds": [
+    "已知 <i>ab</i> 的值",
+    "已知 <i>a</i>，<i>b</i> 是方程 <i>x</i><sup>2</sup> − (<i>a</i> + <i>b</i>)<i>x</i> + 2 = 0 的不同实根"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 48,
+  "b": 48,
+  "year": 2017,
+  "orig": "20",
+  "kind": "条件充分性判断",
+  "topic": "解析几何 · 直线与抛物线",
+  "mode": "mathB",
+  "payload": {
+   "no": 20,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "解析几何 · 直线与抛物线",
+   "note": "",
+   "stem": "直线 <i>y</i> = <i>ax</i> + <i>b</i> 与抛物线 <i>y</i> = <i>x</i><sup>2</sup> 有两个交点。",
+   "conds": [
+    "<i>a</i><sup>2</sup> &gt; 4<i>b</i>",
+    "<i>b</i> &gt; 0"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 49,
+  "b": 49,
+  "year": 2023,
+  "orig": "25",
+  "kind": "条件充分性判断",
+  "topic": "概率 · 古典概型",
+  "mode": "mathB",
+  "payload": {
+   "no": 25,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "概率 · 古典概型",
+   "note": "",
+   "stem": "甲有两张牌 <i>a</i>，<i>b</i>，乙有两张牌 <i>x</i>，<i>y</i>，甲、乙各任意取出一张牌，则甲取出的牌不小于乙取出的牌的概率不小于 <span class=\"frac\"><i>1</i><i>2</i></span>。",
+   "conds": [
+    "<i>a</i> &gt; <i>x</i>。",
+    "<i>a</i> + <i>b</i> &gt; <i>x</i> + <i>y</i>。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 50,
+  "b": 50,
+  "year": 2025,
+  "orig": "16",
+  "kind": "条件充分性判断",
+  "topic": "工程问题 · 比例",
+  "mode": "mathB",
+  "payload": {
+   "no": 16,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "工程问题 · 比例",
+   "note": "",
+   "stem": "甲、乙、丙三人共同完成了一批零件的加工，三人的工作效率互不相同，已知他们的工作效率之比，则能确定这批零件的数量。",
+   "conds": [
+    "已知甲、乙两人加工零件数量之差。",
+    "已知甲、丙两人加工零件数量之和。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 51,
+  "b": 51,
+  "year": 2023,
+  "orig": "23",
+  "kind": "条件充分性判断",
+  "topic": "平均数 · 整数最值",
+  "mode": "mathB",
+  "payload": {
+   "no": 23,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "平均数 · 整数最值",
+   "note": "",
+   "stem": "八个班参加植树活动，共植树 195 棵，则能确定各班植树棵数的最小值。",
+   "conds": [
+    "各班植树棵数均不相同。",
+    "各班植树棵数的最大值是 28。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 52,
+  "b": 52,
+  "year": 2017,
+  "orig": "23",
+  "kind": "条件充分性判断",
+  "topic": "不定方程 · 整数性",
+  "mode": "mathB",
+  "payload": {
+   "no": 23,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "不定方程 · 整数性",
+   "note": "",
+   "stem": "某机构向 12 位教师征题，共征集到 5 种题型的试题 52 道，则能确定供题教师的人数。",
+   "conds": [
+    "每位供题教师提供试题数目相同。",
+    "每位供题教师提供的题型不超过 2 种。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 53,
+  "b": 53,
+  "year": 2024,
+  "orig": "20",
+  "kind": "条件充分性判断",
+  "topic": "函数 · 绝对值",
+  "mode": "mathB",
+  "payload": {
+   "no": 20,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "函数 · 绝对值",
+   "note": "",
+   "stem": "设 <i>a</i> 为实数，<i>f</i>(<i>x</i>) = |<i>x</i> − <i>a</i>| − |<i>x</i> − 1|，则 <i>f</i>(<i>x</i>) ≤ 1。",
+   "conds": [
+    "<i>a</i> ≥ 0",
+    "<i>a</i> ≤ 2"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 54,
+  "b": 54,
+  "year": 2023,
+  "orig": "18",
+  "kind": "条件充分性判断",
+  "topic": "等比数列 · 单调性",
+  "mode": "mathB",
+  "payload": {
+   "no": 18,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "等比数列 · 单调性",
+   "note": "",
+   "stem": "已知等比数列 {<i>a<sub>n</sub></i>} 的公比大于 1，则 {<i>a<sub>n</sub></i>} 为单调递增。",
+   "conds": [
+    "<i>a</i><sub>1</sub> 是方程 <i>x</i><sup>2</sup> − <i>x</i> − 2 = 0 的根。",
+    "<i>a</i><sub>1</sub> 是方程 <i>x</i><sup>2</sup> + <i>x</i> − 6 = 0 的根。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 55,
+  "b": 55,
+  "year": 2017,
+  "orig": "17",
+  "kind": "条件充分性判断",
+  "topic": "增长率 · 数列",
+  "mode": "mathB",
+  "payload": {
+   "no": 17,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "增长率 · 数列",
+   "note": "",
+   "stem": "能确定某企业产值的月平均增长率。",
+   "conds": [
+    "已知一月份的产值。",
+    "已知全年的总产值。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 56,
+  "b": 56,
+  "year": 2025,
+  "orig": "20",
+  "kind": "条件充分性判断",
+  "topic": "概率 · 奇偶性",
+  "mode": "mathB",
+  "payload": {
+   "no": 20,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "概率 · 奇偶性",
+   "note": "",
+   "stem": "在分别标记了数字 1，2，3，4，5，<i>a</i> 的 6 张卡片中随机抽取 2 张。则这两张卡片上的数字之和为奇数的概率大于 <span class=\"frac\"><i>1</i><i>2</i></span>。",
+   "conds": [
+    "<i>a</i> = 7.",
+    "<i>a</i> = 8."
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 57,
+  "b": 57,
+  "year": 2024,
+  "orig": "19",
+  "kind": "条件充分性判断",
+  "topic": "代数 · 不等式",
+  "mode": "mathB",
+  "payload": {
+   "no": 19,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "代数 · 不等式",
+   "note": "",
+   "stem": "设 <i>a</i>，<i>b</i>，<i>c</i> ∈ <b>R</b>，则 <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup> ≤ 1。",
+   "conds": [
+    "|<i>a</i>| + |<i>b</i>| + |<i>c</i>| ≤ 1",
+    "<i>ab</i> + <i>bc</i> + <i>ac</i> = 0"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 58,
+  "b": 58,
+  "year": 2025,
+  "orig": "24",
+  "kind": "条件充分性判断",
+  "topic": "数列 · 等差数列",
+  "mode": "mathB",
+  "payload": {
+   "no": 24,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "数列 · 等差数列",
+   "note": "",
+   "stem": "已知 <i>a</i><sub>1</sub>，<i>a</i><sub>2</sub>，<i>a</i><sub>3</sub>，<i>a</i><sub>4</sub>，<i>a</i><sub>5</sub> 为实数。则 <i>a</i><sub>1</sub>，<i>a</i><sub>2</sub>，<i>a</i><sub>3</sub>，<i>a</i><sub>4</sub>，<i>a</i><sub>5</sub> 成等差数列。",
+   "conds": [
+    "<i>a</i><sub>1</sub> + <i>a</i><sub>5</sub> = <i>a</i><sub>2</sub> + <i>a</i><sub>4</sub>.",
+    "<i>a</i><sub>1</sub> + <i>a</i><sub>5</sub> = 2<i>a</i><sub>3</sub>."
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 59,
+  "b": 59,
+  "year": 2024,
+  "orig": "25",
+  "kind": "条件充分性判断",
+  "topic": "数列 · 等比数列求和",
+  "mode": "mathB",
+  "payload": {
+   "no": 25,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "数列 · 等比数列求和",
+   "note": "",
+   "stem": "已知 {<i>a</i><sub>n</sub>} 是等比数列，<i>S</i><sub>n</sub> 是 {<i>a</i><sub>n</sub>} 的前 <i>n</i> 项和，则能确定 {<i>a</i><sub>n</sub>} 的公比。",
+   "conds": [
+    "<i>S</i><sub>3</sub> = 2",
+    "<i>S</i><sub>9</sub> = 26"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 60,
+  "b": 60,
+  "year": 2017,
+  "orig": "21",
+  "kind": "条件充分性判断",
+  "topic": "立体几何 · 球",
+  "mode": "mathB",
+  "payload": {
+   "no": 21,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "立体几何 · 球",
+   "note": "",
+   "stem": "如图，一个铁球沉入水池中，则能确定铁球的体积。",
+   "conds": [
+    "已知铁球露出水面的高度。",
+    "已知水深及铁球与水面交线的周长。"
+   ],
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 210 150\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"铁球沉入水池示意图\">\n  <!-- 水池 -->\n  <path d=\"M20,14 L20,136 L190,136 L190,14\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linecap=\"square\"/>\n  <!-- 水体 -->\n  <rect x=\"21\" y=\"62\" width=\"168\" height=\"73\" fill=\"#e6edf0\" stroke=\"none\"/>\n  <!-- 水面 -->\n  <line x1=\"20\" y1=\"62\" x2=\"190\" y2=\"62\" stroke=\"#222\" stroke-width=\"1.1\"/>\n  <!-- 铁球（球顶略高于水面） -->\n  <circle cx=\"105\" cy=\"94\" r=\"42\" fill=\"#f3eee4\" stroke=\"#222\" stroke-width=\"1.4\"/>\n  <!-- 水面与球面的交线示意 -->\n  <path d=\"M77.8,62 Q105,68.5 132.2,62\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"3 2.2\"/>\n  <!-- 水深标注 -->\n  <line x1=\"34\" y1=\"64\" x2=\"34\" y2=\"134\" stroke=\"#8a5a3b\" stroke-width=\"0.8\"/>\n  <path d=\"M34,62 l-2.8,5.2 h5.6 z\" fill=\"#8a5a3b\"/>\n  <path d=\"M34,136 l-2.8,-5.2 h5.6 z\" fill=\"#8a5a3b\"/>\n  <text x=\"7\" y=\"103\" class=\"svg-s\" fill=\"#8a5a3b\">水深</text>\n  <!-- 水面标注 -->\n  <text x=\"152\" y=\"57\" class=\"svg-s\" fill=\"#222\">水面</text>\n  <line x1=\"150\" y1=\"59\" x2=\"140\" y2=\"62\" stroke=\"#555\" stroke-width=\"0.6\"/>\n</svg>\n",
+   "figw": "42mm"
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 61,
+  "b": 61,
+  "year": 2023,
+  "orig": "22",
+  "kind": "条件充分性判断",
+  "topic": "整数 · 质数",
+  "mode": "mathB",
+  "payload": {
+   "no": 22,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "整数 · 质数",
+   "note": "",
+   "stem": "已知 <i>m</i>，<i>n</i>，<i>p</i> 为 3 个不同的质数，则能确定 <i>m</i>，<i>n</i>，<i>p</i> 的乘积。",
+   "conds": [
+    "<i>m</i> + <i>n</i> + <i>p</i> = 16。",
+    "<i>m</i> + <i>n</i> + <i>p</i> = 20。"
+   ]
+  }
+ },
+ {
+  "sec": "02",
+  "secname": "数学 · 条件充分性判断",
+  "a": 62,
+  "b": 62,
+  "year": 2025,
+  "orig": "22",
+  "kind": "条件充分性判断",
+  "topic": "一元二次方程 · 等腰三角形",
+  "mode": "mathB",
+  "payload": {
+   "no": 22,
+   "mod": "数学 · 条件充分性判断",
+   "kind": "条件充分性判断",
+   "topic": "一元二次方程 · 等腰三角形",
+   "note": "",
+   "stem": "设 <i>p</i>，<i>q</i> 是常数。若等腰三角形的底和腰的长是方程 <i>x</i><sup>2</sup> − 3<i>px</i> + <i>q</i> = 0 的两个不同的根，则能确定该三角形。",
+   "conds": [
+    "<i>q</i> ≤ 2<i>p</i><sup>2</sup>.",
+    "<i>p</i> ≥ 2."
+   ]
+  }
+ },
+ {
+  "sec": "03",
+  "secname": "逻辑 · 形式逻辑",
+  "a": 63,
+  "b": 63,
+  "year": 2017,
+  "orig": "31",
+  "kind": "形式逻辑",
+  "topic": "假言推理 · 比例",
+  "mode": "logic",
+  "payload": {
+   "no": 31,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "形式逻辑",
+   "topic": "假言推理 · 比例",
+   "note": "",
+   "stem": [
+    "张立是一位单身白领，工作 5 年积累了一笔存款。由于该笔存款金额尚不足以购房，他考虑将其暂时分散投资到股票、黄金、基金、国债和外汇 5 个方面。该笔存款的投资需要满足如下条件：",
+    "（1）如果黄金投资比例高于 1/2，则剩余部分投入国债和股票；",
+    "（2）如果股票投资比例低于 1/3，则剩余部分不能投入外汇或国债；",
+    "（3）如果外汇投资比例低于 1/4，则剩余部分投入基金或黄金；",
+    "（4）国债投资比例不能低于 1/6。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "国债投资比例高于 1/2",
+    "外汇投资比例不低于 1/3",
+    "股票投资比例不低于 1/4",
+    "黄金投资比例不低于 1/5",
+    "基金投资比例不低于 1/6"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "03",
+  "secname": "逻辑 · 形式逻辑",
+  "a": 64,
+  "b": 64,
+  "year": 2023,
+  "orig": "26",
+  "kind": "形式逻辑",
+  "topic": "形式逻辑 · 假言推理",
+  "mode": "logic",
+  "payload": {
+   "no": 26,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "形式逻辑",
+   "topic": "形式逻辑 · 假言推理",
+   "note": "",
+   "stem": [
+    "爱因斯坦思想深刻、思维创新。他不仅是一位伟大的科学家，还是一位思想家和人道主义者，同时也是一位充满个性的有趣人物。他一生的经历表明，只有拥有诙谐幽默、充满个性的独立人格，才能做到思想深刻、思维创新。"
+   ],
+   "ask": "根据以上陈述，可以得出以下哪项？",
+   "opts": [
+    "有的思想家不是人道主义者。",
+    "有些伟大的科学家拥有诙谐幽默、充满个性的独立人格。",
+    "科学家一旦诙谐幽默、充满个性，就能做到思想深刻、思维创新。",
+    "有些人道主义者诙谐幽默、充满个性，但做不到思想深刻、思维创新。",
+    "有的思想家做不到诙谐幽默、充满个性，但能做到思想深刻、思维创新。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 65,
+  "b": 65,
+  "year": 2024,
+  "orig": "37",
+  "kind": "加强支持",
+  "topic": "加强支持 · 方法可行",
+  "mode": "logic",
+  "payload": {
+   "no": 37,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 方法可行",
+   "note": "",
+   "stem": [
+    "脉冲星是银河系中难得的定位点，对导航极为有用。通过测量来自 3 颗或更多脉冲星每个脉冲的微小变化，航天器可以利用三角测量法确定自己在银河系中的位置。1972 年，科学家在一台宇宙探测器上安装了刻有 14 颗脉冲星的铭牌，这些脉冲星被当作一组特殊的宇宙路标，科学家试图以此引导外星人来到地球。但有专家断言，地球人制作的这一“脉冲星地图”很难实现预想的目标。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述专家的观点？",
+   "opts": [
+    "科学家曾向太空发射载有地球信息的无线电波，但至今一无所获。",
+    "我们并不了解外星人，贸然邀请并指引他们来地球是非常危险的。",
+    "外星人即使获取铭牌，也可能看不懂铭牌，从而发现不了那 14 颗脉冲星。",
+    "任何先进到足以发现并获取“脉冲星地图”的智慧生物，都能看懂这张地图。",
+    "外星人捕获人类探测器的时间还很遥远，到那时 14 颗脉冲星的位置已发生很大变化，他们即使看懂铭牌，也只能“受骗上当”了。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 66,
+  "b": 66,
+  "year": 2023,
+  "orig": "43",
+  "kind": "加强支持",
+  "topic": "加强支持 · 因果",
+  "mode": "logic",
+  "payload": {
+   "no": 43,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 因果",
+   "note": "",
+   "stem": [
+    "研究表明，鱼油中的不饱和脂肪酸能有效降低人体内血脂水平并软化血管。因此，鱼油通常被用来预防由高血脂引起的心脏病、动脉粥样硬化和高胆固醇等疾病，降低死亡风险。但有研究人员认为，食用鱼油不一定能够有效控制血脂水平并预防由高血脂引起的各种疾病。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述研究人员的观点？",
+   "opts": [
+    "鱼油虽然优于猪油、牛油，但毕竟是脂肪，如果长期食用，就容易引起肥胖。",
+    "鱼油的概念很模糊，它既指鱼体内的脂肪，也包括被做成保健品的鱼油制剂。",
+    "不饱和脂肪酸很不稳定，只要接触空气、阳光，就会氧化分解。",
+    "通过长期服用鱼油制品来控制体内血脂的观点始终存在学术争议。",
+    "人们若要身体健康最好注重膳食平衡，而不是仅仅依靠服用浓缩鱼油。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 67,
+  "b": 67,
+  "year": 2017,
+  "orig": "28",
+  "kind": "加强支持",
+  "topic": "加强支持",
+  "mode": "logic",
+  "payload": {
+   "no": 28,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持",
+   "note": "搭桥",
+   "stem": [
+    "近年来，我国海外代购业务量快速增长，代购者们通常从海外买产品，通过各种渠道避开关税，再卖给内地顾客从中牟利，却让政府损失了税收收入。某专家由此指出，政府应该严厉打击海外代购的行为。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述专家的观点？",
+   "opts": [
+    "近期，有位前空乘服务员因在网上开设海外代购店而被我国地方法院判定犯有走私罪。",
+    "国内一些企业生产的同类产品与海外代购产品相比，无论质量还是价格都缺乏竞争优势。",
+    "海外代购提升了人民的生活水准，满足了国内部分民众对于品质生活的追求。",
+    "去年，我国奢侈品海外代购规模几乎是全球奢侈品国内门店销售额的一半，这些交易大多避开了关税。",
+    "国内民众的消费需求提高是伴随着我国经济发展而产生的正常现象，应以此为契机促进国内同类消费品产业的升级。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 68,
+  "b": 68,
+  "year": 2025,
+  "orig": "26",
+  "kind": "加强支持",
+  "topic": "加强支持 · 搭桥",
+  "mode": "logic",
+  "payload": {
+   "no": 26,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 搭桥",
+   "note": "",
+   "stem": [
+    "以艺通心，是传统文化的核心艺术精神之一。艺术的本质是人内心世界的外化，通过艺术人们既可以表达自己的内心世界，也可以看到别人的内心世界。由此有专家认为，艺术可通心，对于促进不同国家、不同语言、不同文化之间人们的沟通交流具有天然优势。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述专家的观点？",
+   "opts": [
+    "目前，全球有九大语系 7 000 多种语言，对大多数人而言，进行跨文化沟通交流存在相当大的语言障碍。",
+    "事实上，我们可以听懂、看懂千百年之前的音乐、绘画作品，可以不借助翻译而直接通过艺术作品感受世界各地人民的情感脉动。",
+    "传统文化认为，“唯乐不可以为伪”，即艺术来不得半点虚假，必须是创作者内心的真实写照，必须忠实反映创作者内心的真情实感。",
+    "艺术具有基于人性、传达情感、诉诸形式、付诸感性等特点，在艺术创造、传播、接受、反馈过程中，这些特点对于任何人都是一样的。",
+    "要借助艺术实现跨文化沟通交流，仅有艺术的共情是不够的，还须将文化融入其中，以文化人，这样才能真正实现以艺通心。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 69,
+  "b": 69,
+  "year": 2017,
+  "orig": "50",
+  "kind": "加强支持",
+  "topic": "加强支持 · 选非",
+  "mode": "logic",
+  "payload": {
+   "no": 50,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 选非",
+   "note": "",
+   "stem": [
+    "译制片配音，作为一种特有的艺术形式，曾在我国广受欢迎。然而时过境迁，现在许多人已不喜欢看配过音的外国影视剧。他们觉得还是听原汁原味的声音才感觉到位。有专家由此断言，配音已失去观众，必将退出历史舞台。"
+   ],
+   "ask": "以下各项如果为真，则除哪项外都能支持上述专家的观点？",
+   "opts": [
+    "很多上了年纪的国人仍习惯看配过音的外国影视剧，而在国内放映的外国大片有的仍然是配过音的。",
+    "配音是一种艺术再创作，倾注了配音艺术家的心血，但有的人对此并不领情，反而觉得配音妨碍了他们对原剧的欣赏。",
+    "许多中国人通晓外文，观赏外国原版影视剧并不存在语言困难；即使不懂外文，边看中文字幕边听原声也不影响理解剧情。",
+    "随着对外交流的加强，现在外国影视剧大量涌入国内，有的国人已经等不及慢条斯理、精工细作的配音了。",
+    "现在有的外国影视剧配音难以模仿剧中演员的出色嗓音，有时也与剧情不符，对此观众并不接受。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 70,
+  "b": 70,
+  "year": 2024,
+  "orig": "53",
+  "kind": "加强支持",
+  "topic": "加强支持 · 因果解释",
+  "mode": "logic",
+  "payload": {
+   "no": 53,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 因果解释",
+   "note": "",
+   "stem": [
+    "很多迹象表明，三星堆文化末期发生过重大变故，比如，三星堆两个器物坑的出土文物就留有不少被砸过和烧过的残损痕迹。关于三星堆王国衰亡的原因，一种说法认为是外敌入侵，但也有学者认为，衰亡很可能是内部权力冲突导致的。他们的理由是，三星堆出土的文物显示，三星堆王国是由笄发的神权贵族和辫发的世俗贵族联合执政；而金沙遗址出土的文物显示，三星堆王国衰亡之后继起的金沙王国仅由三星堆王国中辫发的世俗贵族单独执政。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述学者的观点？",
+   "opts": [
+    "三星堆出土的文物并不完整，使得三星堆王国因外敌入侵而衰亡的说法备受质疑。",
+    "有证据显示，从三星堆文化到金沙文化，金沙王国延续了三星堆王国的主要族群和传统。",
+    "一个古代王国中不同势力的联合执政意味着政治权力的平衡，这种平衡一旦被打破就会出现内部冲突。",
+    "根据古蜀国的史料记载，三星堆文化晚期曾出现宗教势力过大、财富大多集中到神权贵族一方的现象。",
+    "三星堆城池遭到严重破坏很可能是外部入侵在先、内部冲突在后，迫使三星堆人迁都金沙，重建都城。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 71,
+  "b": 71,
+  "year": 2023,
+  "orig": "44",
+  "kind": "加强支持",
+  "topic": "加强支持 · 选非",
+  "mode": "logic",
+  "payload": {
+   "no": 44,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 选非",
+   "note": "",
+   "stem": [
+    "近年来，一些地方修改了见义勇为的相关条例，强调对生命的敬畏和尊重，既肯定大义凛然、挺身而出的见义勇为，更鼓励和倡导科学、合法、正当的“见义智为”。有专家由此指出，从鼓励见义勇为到倡导“见义智为”，反映了社会价值观念的进步。"
+   ],
+   "ask": "以下各项如果为真，则除了哪项均能支持上述专家的观点？",
+   "opts": [
+    "“见义智为”强调以人为本、合理施救，表明了科学理性、互帮互助的社会价值取向。",
+    "有时见义勇为需要专业技术知识，普通民众如果没有相应的知识，最好不要贸然行事，应及时报警求助。",
+    "所有的生命都是平等的，救人者与被救者都具有同等的生命价值，救人者的生命同样应得到尊重和爱护。",
+    "我国中小学正在引导学生树立应对突发危机事件的正确观念，教育学生如何在保证自身安全的情况下“机智”救助他人。",
+    "倡导“见义智为”容易给一些自私懦弱的人逃避社会责任制造借口，见死不救的惨痛案例可能会增多，社会道德水平可能因此而下滑。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 72,
+  "b": 72,
+  "year": 2025,
+  "orig": "32",
+  "kind": "加强支持",
+  "topic": "加强支持 · 史料论证",
+  "mode": "logic",
+  "payload": {
+   "no": 32,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 史料论证",
+   "note": "",
+   "stem": [
+    "苏洵，字明允，是北宋文人苏轼的父亲，自南宋以来人们常以“老泉”称苏洵。但是，宋以后又有人发现，苏轼虽号东坡居士，但晚年也自号“老泉山人”。苏东坡有诗云“宝公骨冷唤不闻，却有老泉来唤人”。此处，苏轼自称为“老泉”。与苏轼幼子苏过交往甚密的叶梦得在其《石林燕语》中证实，苏轼“晚又号老泉山人，以眉山先生有老翁泉，故云”。由此，有专家认为，南宋以来的人们将苏洵称作“老泉”纯属误传。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述专家的观点？",
+   "opts": [
+    "明人黄灿、黄炜在《重编嘉祐集纪事》中说，他们亲眼见到有人向他们展示的苏轼《阳羡帖》上有“东坡居士、老泉山人”之图记。",
+    "宋人梅尧臣曾作《题老人泉寄苏明允》诗云：“泉上有老人，隐见不可常。苏子居其间，饮水乐未央。”这很容易让人以为“苏老泉”即苏洵。",
+    "宋时避讳规矩严格，苏轼的祖父名苏序，苏轼在作诗文集序时均将“序”改称“叙”，从不敢违反避讳的规矩。",
+    "宋光宗时郎晔《经进东坡文集事略》称苏轼为“老泉仲子也”；《三字经》的作者王应麟也说“苏老泉，二十七，始发愤”，其中的“苏老泉”即苏洵。",
+    "西方人取名，经常用其祖父、外祖父或其他上辈的名字，以此表达纪念、尊敬、继承或荣耀之意。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 73,
+  "b": 73,
+  "year": 2024,
+  "orig": "33",
+  "kind": "加强支持",
+  "topic": "加强支持 · 选非",
+  "mode": "logic",
+  "payload": {
+   "no": 33,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 选非",
+   "note": "",
+   "stem": [
+    "人们常常听到这样的说法：“天气凉了，大家要小心着凉感冒。”然而着凉未必意味着感冒。“着凉”仅仅指没有穿够保暖的衣物时体温过低的情况，而感冒的原因是病毒或细菌感染。但有研究人员分析了过去 5 年流感疫情监测数据后发现，流感的频繁活动通常发生在当年 11 月至次年 3 月期间。由此他们断定，寒冷天气确实更容易让人感染流行性感冒。"
+   ],
+   "ask": "以下各项如果为真，则除哪项外均能支持上述研究人员的观点？",
+   "opts": [
+    "各种病毒在低温且干燥的环境中更稳定，而且繁殖得更快。",
+    "寒冷的天气里，人们更愿意待在温暖的室内，而不愿进行户外活动。",
+    "在通风不良的室内供暖环境中，人体抵御细菌感染的机能会有所减弱。",
+    "温度大幅降低会导致人体温度下降，妨碍呼吸系统和消化系统的正常运转。",
+    "当人体处于紧张状态比如承受低温时，其代谢系统和免疫系统的正常运转将会受到影响。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 74,
+  "b": 74,
+  "year": 2017,
+  "orig": "32",
+  "kind": "加强支持",
+  "topic": "加强支持",
+  "mode": "logic",
+  "payload": {
+   "no": 32,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持",
+   "note": "",
+   "stem": [
+    "通识教育重在帮助学生掌握尽可能全面的基础知识，即帮助学生了解各个学科领域的基本常识；而人文教育则重在培育学生了解生活世界的意义，并对自己及他人行为的价值和意义做出合理的判断，形成“智识”。因此有专家指出，相比较而言，人文教育对个人未来生活的影响会更大一些。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述专家的断言？",
+   "opts": [
+    "当今我国有些大学开设的通识教育课程要远远多于人文教育课程。",
+    "“知识”是事实判断，“智识”是价值判断，两者不能相互替代。",
+    "没有知识就会失去应对未来生活挑战的勇气，而错误的价值可能会误导人的生活。",
+    "关于价值和意义的判断事关个人的幸福和尊严，值得探究和思考。",
+    "没有知识，人依然可以活下去；但如果没有价值和意义的追求，人只能成为没有灵魂的躯壳。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 75,
+  "b": 75,
+  "year": 2025,
+  "orig": "29",
+  "kind": "加强支持",
+  "topic": "加强支持 · 因果",
+  "mode": "logic",
+  "payload": {
+   "no": 29,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 因果",
+   "note": "",
+   "stem": [
+    "通常，当人身体患病时出现这些症状是为了尽快清除病原体，让人恢复健康。比如，发烧是为了让人保持高体温以便杀死病原体。但是，也有研究人员发现，疲倦、头疼、心情抑郁和食欲不振等症状与清除病原体并没有直接的联系。他们据此推测，有些症状的出现不是为了提高个人的生存率，而是为了保护整个种群的利益。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述研究人员的推测？",
+   "opts": [
+    "病原体常常通过患者、医生、护士及患者家属扩散开来。",
+    "一些病人在还没有发烧的时候，也会出现头疼、乏力和食欲不振等症状。",
+    "出现疲倦、头疼和心情抑郁等症状是为了节约能量，便于人体继续保持高体温以杀死病原体。",
+    "17 世纪黑死病传到一个英国村庄的时候，已被感染的村民为了不让病原体扩散，主动自我隔离，从而保护了周围村庄的安全。",
+    "疲倦、心情抑郁等症状是为了让人减少社交，防止病原体人传人；咳嗽等症状是为了让同伴们知道自己生病了，最好离远些。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 76,
+  "b": 76,
+  "year": 2023,
+  "orig": "28",
+  "kind": "加强支持",
+  "topic": "加强支持 · 假设",
+  "mode": "logic",
+  "payload": {
+   "no": 28,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 假设",
+   "note": "",
+   "stem": [
+    "记者：贵校是如何培养创新型人才的？",
+    "受访者：大学生踊跃创新创业是我校的一个品牌。在相关课程学习中，我们注重激发学生创业的积极性，引导学生想创业；通过实训、体验，让学生能创业；通过学校提供专业化的服务，帮助学生创成业。在高校创业者收益榜中，我们学校名列榜首。"
+   ],
+   "ask": "以下哪项最可能是上述对话中受访者论述的假设？",
+   "opts": [
+    "不懂创新就不懂创业。",
+    "创新能力越强，创业收益越高。",
+    "创新型人才培养主要是创业技能的培训和提升。",
+    "培养大学生创业能力只是培养创新型人才的任务之一。",
+    "创新型人才的主要特征是具有不拘陈规、勇于开拓的创新精神。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 77,
+  "b": 77,
+  "year": 2025,
+  "orig": "37",
+  "kind": "加强支持",
+  "topic": "加强支持 · 必要性",
+  "mode": "logic",
+  "payload": {
+   "no": 37,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 必要性",
+   "note": "",
+   "stem": [
+    "生态文明建设覆盖面广、综合性强，涉及价值理念、目标导向、生产和消费方式等多个方面，是一项复杂的系统性工程。过去一段时间，由于生态环境数据信息在区域、部门、单位之间共享不够，导致生态环境治理在一定程度上存在碎片化现象，一些地方生态环境治理中“反复治理、治理反复”的问题较为突出。由此可见，建成生态环境数据“一张网”、建设数字生态文明是非常必要的。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述论证？",
+   "opts": [
+    "数字化和绿色化相互融合、相互促进，已成为全球发展的重要主题。",
+    "建设数字生态文明能够有效提升生态文明建设的共享性、系统性和协同性。",
+    "建成生态环境数据“一张网”可以科学高效地解决生态环境问题，拓展生态环境治理的方法和路径。",
+    "建设绿色智慧的数字生态文明，可为促进经济社会全面绿色转型、建设人与自然和谐共生的现代化提供强劲动能。",
+    "数字赋能生态文明建设可以不断健全生态环境领域数字化的标准规范体系，为建设全球生态文明贡献中国标准。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 78,
+  "b": 78,
+  "year": 2020,
+  "orig": "45",
+  "kind": "加强支持",
+  "topic": "加强支持 · 选非",
+  "mode": "logic",
+  "payload": {
+   "no": 45,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 选非",
+   "note": "",
+   "stem": [
+    "日前，科学家发明了一项技术，可以把二氧化碳等物质“电成”有营养价值的蛋白粉，这项技术不像种庄稼那样需要具备合适的气温、湿度和土壤条件。他们由此认为，这项技术开辟了未来新型食物生产的新路，有助于解决全球饥饿问题。"
+   ],
+   "ask": "以下各项如果为真，则除了哪项均能支持上述科学家的观点？",
+   "opts": [
+    "让二氧化碳、水和微生物一起接受电流电击，可以产生出有营养价值的食物。",
+    "粮食问题是全球性重大难题，联合国估计到 2050 年将有 20 亿人缺乏基本营养。",
+    "把二氧化碳等物质“电成”蛋白粉的技术将彻底改变农业，还能避免对环境造成的不利影响。",
+    "由二氧化碳等物质“电成”的蛋白粉，约含 50% 的蛋白质、25% 的碳水化合物、核酸及脂肪。",
+    "未来这项技术将被引入沙漠和其他面临饥荒的地区，为解决那里的饥饿问题提供重要帮助。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 79,
+  "b": 79,
+  "year": 2023,
+  "orig": "39",
+  "kind": "加强支持",
+  "topic": "加强支持 · 原理",
+  "mode": "logic",
+  "payload": {
+   "no": 39,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 原理",
+   "note": "",
+   "stem": [
+    "水在温度高于 374 ℃、压力大于 22 MPa 的条件下，称为超临界水。超临界水能与有机物完全互溶，同时还可以大量溶解空气中的氧，而无机物特别是盐类在超临界水中的溶解度很低。由此，研究人员认为，利用超临界水作为特殊溶剂，水中的有机物和氧气可以在极短时间内完成氧化反应，把有机物彻底“秒杀”。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述研究人员的观点？",
+   "opts": [
+    "有机物在超临界水中通过分离装置可瞬间转化为无毒无害的水、无机盐以及二氧化碳等气体，并最终在生产和生活中得到回收利用。",
+    "超临界水氧化技术具有污染物去除率高、二次污染小、反应迅速等特征，被认为是废水处理技术中的“杀手锏”，具有广阔的工业应用前景。",
+    "超临界水只有兼具气体与液体的高扩散性、高溶解性、高反应活性及低表面张力等优良特性，才能把有机物彻底“秒杀”。",
+    "超临界水氧化技术对难以降解的农化、石油、制药等有机废水尤为适用。",
+    "如果超临界水氧化技术成功应用于化工、制药等行业的污水处理，可有效提升流域内重污染行业的控源减排能力。"
+   ]
+  }
+ },
+ {
+  "sec": "04",
+  "secname": "逻辑 · 加强支持",
+  "a": 80,
+  "b": 80,
+  "year": 2017,
+  "orig": "36",
+  "kind": "加强支持",
+  "topic": "加强支持 · 因果",
+  "mode": "logic",
+  "payload": {
+   "no": 36,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "加强支持",
+   "topic": "加强支持 · 因果",
+   "note": "知识题",
+   "stem": [
+    "进入冬季以来，内含大量有毒颗粒物的雾霾频繁袭击我国部分地区。有关调查显示，持续接触高浓度污染物会导致 10% 至 15% 的人患有眼睛慢性炎症或干眼症。有专家由此认为，如果不采取紧急措施改善空气质量，这些疾病的发病率和相关的并发症将会增加。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述专家的观点？",
+   "opts": [
+    "有毒颗粒物会刺激并损害人的眼睛，长期接触会影响泪腺细胞。",
+    "空气质量的改善不是短期内能做到的，许多人不得不在污染环境中工作。",
+    "眼睛慢性炎症或干眼症等病例通常集中出现于花粉季。",
+    "上述被调查的眼疾患者中有 65% 是年龄在 20～40 岁之间的男性。",
+    "在重污染环境中采取戴护目镜、定期洗眼等措施有助于预防干眼症等眼疾。"
+   ]
+  }
+ },
+ {
+  "sec": "05",
+  "secname": "逻辑 · 削弱质疑",
+  "a": 81,
+  "b": 81,
+  "year": 2023,
+  "orig": "48",
+  "kind": "削弱质疑",
+  "topic": "削弱质疑 · 方案可行",
+  "mode": "logic",
+  "payload": {
+   "no": 48,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "削弱质疑",
+   "topic": "削弱质疑 · 方案可行",
+   "note": "",
+   "stem": [
+    "“嫦娥”登月、“神舟”巡天，我国不断谱写飞天梦想的新篇章。基于太空失重环境的多重效应，研究人员正在探究植物在微重力环境下生存的可能性。他们设想，如果能够在太空中种植新鲜水果和蔬菜，则不仅有利于航天员的身体健康，而且还可以降低食物的上天成本，同时，可以利用其消耗的二氧化碳产生氧气，为航天员生活与工作提供有氧环境。"
+   ],
+   "ask": "以下哪项如果为真，则可能成为研究人员实现上述设想的最大难题？",
+   "opts": [
+    "为了携带种子、土壤等种植必需品上天，飞船需要减少其他载荷以满足发射要求，这可能影响其他科学实验的安排。",
+    "有些航天员虽然在地面准备阶段学习掌握了植物栽培技术，但在太空的实际操作中他们可能会遇到意想不到的情况。",
+    "太空中的失重、宇宙射线等因素会对植物的生长和发育产生不良影响，食用这些植物可能有损航天员的健康。",
+    "有些航天员将植物带入太空，又成功带回地面，短暂的太空经历对这些植物后来的生长发育可能造成影响。",
+    "过去很多航天器携带植物上天，因为缺乏生长条件，这些植物都没有存活很长时间。"
+   ]
+  }
+ },
+ {
+  "sec": "05",
+  "secname": "逻辑 · 削弱质疑",
+  "a": 82,
+  "b": 82,
+  "year": 2017,
+  "orig": "45",
+  "kind": "削弱质疑",
+  "topic": "削弱质疑 · 因果论证",
+  "mode": "logic",
+  "payload": {
+   "no": 45,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "削弱质疑",
+   "topic": "削弱质疑 · 因果论证",
+   "note": "",
+   "stem": [
+    "人们通常认为，幸福能够增进健康、有利于长寿，而不幸福则是健康状况不佳的直接原因，但最近有研究人员对 3000 多人的生活状况调查后发现，幸福或者不幸福并不意味着死亡的风险会相应地变得更低或者更高。他们由此指出，疾病可能会导致不幸福，但不幸福本身并不会对健康状况造成损害。"
+   ],
+   "ask": "以下哪项如果为真，最能质疑上述研究人员的论证？",
+   "opts": [
+    "幸福是个体的一种心理体验，要求被调查对象准确断定其幸福程度有一定的难度。",
+    "有些高寿老人的人生经历较为坎坷，他们有时过得并不幸福。",
+    "有些患有重大疾病的人乐观向上，积极与疾病抗争，他们的幸福感比较高。",
+    "人的死亡风险低并不意味着健康状况好，死亡风险高也不意味着健康状况差。",
+    "少数个体死亡风险的高低难以进行准确评估。"
+   ]
+  }
+ },
+ {
+  "sec": "05",
+  "secname": "逻辑 · 削弱质疑",
+  "a": 83,
+  "b": 83,
+  "year": 2023,
+  "orig": "50",
+  "kind": "削弱质疑",
+  "topic": "削弱质疑 · 选非",
+  "mode": "logic",
+  "payload": {
+   "no": 50,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "削弱质疑",
+   "topic": "削弱质疑 · 选非",
+   "note": "",
+   "stem": [
+    "某公司为了让员工多运动，近日出台一项规定：每月按照 18 万步的标准对员工进行考核，如果没有完成步行任务，则按照“一步一分钱”的标准扣钱。有专家认为，此举鼓励运动，看似对员工施加压力，实质上能够促进员工的身心健康，引导整个企业积极向上。"
+   ],
+   "ask": "以下各项如果为真，则除哪项外均能质疑上述专家的观点？",
+   "opts": [
+    "按照我国《劳动法》等相关法律规定，企业规章制度所涉及的员工行为应与工作有关，而步行显然与工作无关。",
+    "步行有益身体健康，但规定每月必须步行 18 万步，不达标就扣钱，显得有些简单粗暴，这会影响员工对企业的认同感。",
+    "公司鼓励员工多运动，此举不仅让员工锻炼身体，还可释放工作压力，培养良好品格，改善人际关系。",
+    "有员工深受该规定的困扰，为了完成考核，他们甚至很晚不得不外出运动，影响了正常休息。",
+    "该公司老张在网上购买了专门刷步行数据的服务，只花 1 元钱就可轻松购得两万步。"
+   ]
+  }
+ },
+ {
+  "sec": "05",
+  "secname": "逻辑 · 削弱质疑",
+  "a": 84,
+  "b": 84,
+  "year": 2025,
+  "orig": "38",
+  "kind": "削弱质疑",
+  "topic": "削弱质疑 · 观点反驳",
+  "mode": "logic",
+  "payload": {
+   "no": 38,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "削弱质疑",
+   "topic": "削弱质疑 · 观点反驳",
+   "note": "",
+   "stem": [
+    "名山公园最美的风景往往在山顶才可寻觅。为了让游客既能看到美景又能轻松登山，很多公园在大山上安装了索道或电梯，实现了有些游客追求的“无痛登山”梦想。对此，许多登山爱好者却认为，“无痛登山”让登山失去了灵魂，这样的登山其实已经没有乐趣可言。"
+   ],
+   "ask": "以下哪项如果为真，最能质疑上述登山爱好者的观点？",
+   "opts": [
+    "很多名山公园的登山步道长达数千米，海拔高差也达数百米乃至千米以上，对那些运动能力欠佳但又想“一览众山小”的游客实在太不友好。",
+    "一般来说，现在许多装有登山索道或电梯的名山公园，还留有传统登山步道供登山爱好者使用，游客可以量力而行，追寻各自的便利和快乐。",
+    "无须风吹雨打、烈日炙烤，无须劳累辛苦、久耗时间，很多游客走出高山索道或电梯，就能欣赏眼前一片广阔风景，打卡拍照后潇洒离去，好不自在。",
+    "在自然的山水中安装索道或电梯，不仅因耗费巨资而增加游客费用，而且会造成对绿水青山的破坏，不符合人与自然和谐共生的理念。",
+    "登山追求的是探索自然的乐趣和登险克难的快感，“无痛登山”用身心的闲置取代身心的磨砺，让这种乐趣和快感荡然无存。"
+   ]
+  }
+ },
+ {
+  "sec": "05",
+  "secname": "逻辑 · 削弱质疑",
+  "a": 85,
+  "b": 85,
+  "year": 2023,
+  "orig": "49",
+  "kind": "削弱质疑",
+  "topic": "削弱质疑 · 因果",
+  "mode": "logic",
+  "payload": {
+   "no": 49,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "削弱质疑",
+   "topic": "削弱质疑 · 因果",
+   "note": "",
+   "stem": [
+    "十多年前曾有传闻：M 国从不生产一次性筷子，完全依赖进口，而且 M 国 96% 的一次性筷子来自中国。2019 年有媒体报道：“去年 M 国出口的木材中，约有 40% 流向了中国市场，而且今年中国订单的比例还在进一步攀升，中国已成为 M 国木材出口中占比最大的国家。”张先生据此认为，中国和 M 国木材进出口角色的转换，表明中国人的环保意识已经超越 M 国。"
+   ],
+   "ask": "以下哪项如果为真，最能削弱张先生的观点？",
+   "opts": [
+    "十多年前的传闻不一定反映真实情况，实际情形是中国的一次性筷子比其他国家的更便宜。",
+    "从 2018 年起，中国相关行业快速发展，木材需求急剧增长；而 M 国多年养护的速生林正处于采伐期，出口量逐年递增。",
+    "近年来中国修订相关规范，原来只用于商品外包装的 M 国杉木现也可用于木结构建筑物，导致进口大增。",
+    "制作一次性筷子的木材主要取自速生杨树或者桦树，这类速生树种只占中国经济林的极小部分。",
+    "中国和 M 国在木材贸易上的角色转换主要是经济发展导致，环保意识只是因素之一，但不是主要因素。"
+   ]
+  }
+ },
+ {
+  "sec": "05",
+  "secname": "逻辑 · 削弱质疑",
+  "a": 86,
+  "b": 86,
+  "year": 2024,
+  "orig": "31",
+  "kind": "削弱质疑",
+  "topic": "削弱质疑 · 质疑专家观点",
+  "mode": "logic",
+  "payload": {
+   "no": 31,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "削弱质疑",
+   "topic": "削弱质疑 · 质疑专家观点",
+   "note": "",
+   "stem": [
+    "纸箱是邮寄快递的主要包装材料之一，初次使用的纸箱大都可重复使用。目前大部分旧纸箱仍被当作生活垃圾处理，不利于资源的利用和环境的保护。其实，我们寄快递时所用的新纸箱快递点一般都要收费。有专家就此认为，即使从自身利益角度出发，快递点对纸箱回收也应具有积极性。"
+   ],
+   "ask": "以下哪项如果为真，最能质疑上述专家的观点？",
+   "opts": [
+    "有些人在收到快递后习惯将包装纸箱留存，积攒到一定数量后，再送到附近废品收购站卖掉。",
+    "快递员回收纸箱的意愿并不高，为了赶时间，他们不会等客户拆封后再带走空纸箱。",
+    "旧纸箱一般是以往客户丢下的，快递点并未花钱回购，在为客户提供旧纸箱时也不会收费。",
+    "为了“有面子”，有些人在寄快递时宁愿花钱购买新纸箱，也不愿使用旧纸箱，哪怕免费使用也不行。",
+    "快递点大多设有纸箱回收处，让客户拿到快递后自己决定是否将快递当场拆封，并将纸箱留下。"
+   ]
+  }
+ },
+ {
+  "sec": "05",
+  "secname": "逻辑 · 削弱质疑",
+  "a": 87,
+  "b": 87,
+  "year": 2020,
+  "orig": "27",
+  "kind": "削弱质疑",
+  "topic": "削弱质疑 · 因果论证",
+  "mode": "logic",
+  "payload": {
+   "no": 27,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "削弱质疑",
+   "topic": "削弱质疑 · 因果论证",
+   "note": "",
+   "stem": [
+    "某教授组织了 120 名年轻的参试者，先让他们熟悉电脑上的一个虚拟城市，然后让他们以最快速度寻找由指定地点到达关键地标的最短路线，最后再让他们识别茴香、花椒等 40 种芳香植物的气味。结果发现，寻路任务中得分较高者其嗅觉也比较灵敏。该教授由此推测，一个人空间记忆力好、方向感强，就会使其嗅觉更为灵敏。"
+   ],
+   "ask": "以下哪项如果为真，最能质疑该教授的上述推测？",
+   "opts": [
+    "大多数动物主要靠嗅觉寻找食物、躲避天敌，其嗅觉进化有助于“导航”。",
+    "有些参试者是美食家，经常被邀请到城市各处的特色餐馆品尝美食。",
+    "部分参试者是马拉松运动员，他们经常参加一些城市举办的马拉松比赛。",
+    "在同样的测试中，该教授本人在嗅觉灵敏度和空间方向感方面都不如年轻人。",
+    "有的年轻人喜欢玩方向感要求较高的电脑游戏，因过分投入而食不知味。"
+   ]
+  }
+ },
+ {
+  "sec": "06",
+  "secname": "逻辑 · 解释与论证评价",
+  "a": 88,
+  "b": 88,
+  "year": 2017,
+  "orig": "35",
+  "kind": "论证评价",
+  "topic": "论证评价 · 分歧点",
+  "mode": "logic",
+  "payload": {
+   "no": 35,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "论证评价",
+   "topic": "论证评价 · 分歧点",
+   "note": "",
+   "stem": [
+    "王研究员：我国政府提出的“大众创业、万众创新”激励着每一个创业者。对于创业者来说，最重要的是需要一种坚持精神。不管在创业中遇到什么困难，都要坚持下去。",
+    "李教授：对于创业者来说，最重要的是要敢于尝试新技术。因为有些新技术一些大公司不敢轻易尝试，这就为创业者带来了成功的契机。"
+   ],
+   "ask": "根据以上信息，以下哪项最准确地指出了王研究员与李教授的分歧所在？",
+   "opts": [
+    "最重要的是敢于迎接各种创业难题的挑战，还是敢于尝试那些大公司不敢轻易尝试的新技术。",
+    "最重要的是坚持创业，有毅力、有恒心把事业一直做下去，还是坚持创新，做出更多的科学发现和技术发明。",
+    "最重要的是坚持把创业这件事做好，成为创业大众的一员，还是努力发明新技术，成为创新万众的一员。",
+    "最重要的是需要一种坚持精神，不畏艰难，还是要敢于尝试新技术，把握事业成功的契机。",
+    "最重要的是坚持创业，敢于成立小公司，还是尝试新技术，敢于挑战大公司。"
+   ]
+  }
+ },
+ {
+  "sec": "06",
+  "secname": "逻辑 · 解释与论证评价",
+  "a": 89,
+  "b": 89,
+  "year": 2023,
+  "orig": "45",
+  "kind": "解释评价",
+  "topic": "解释评价 · 现象解释",
+  "mode": "logic",
+  "payload": {
+   "no": 45,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "解释评价",
+   "topic": "解释评价 · 现象解释",
+   "note": "",
+   "stem": [
+    "近期一项调查数据显示：中国并不缺少外科医生，而是缺少能做手术的外科医生；中国人均拥有的外科医生数量同其他中高收入国家相当，但中国人均拥有的外科医生所做的手术量却比那些国家少 40%。"
+   ],
+   "ask": "以下哪项如果为真，最能解释上述现象？",
+   "opts": [
+    "年轻外科医生一般总要花费数年时间协助资深外科医生手术，然后才有机会亲自主刀上阵，这已成为国内外医疗行业的惯例。",
+    "近年来，我国能做手术的外科医生的人均手术量已与其他中高收入国家外科医生的人均手术量基本相当。",
+    "患者在需要外科手术时都想请经验丰富的外科医生为其主刀，不愿成为年轻医生的练习对象，对此医院一般都会有合理安排。",
+    "资深外科医生经常收到手术邀请，他们常年奔波在多所医院为年轻医生主刀示范，培养了不少新人。",
+    "从一名医学院学生成长为能做手术的外科医生，需要经历漫长的学习过程，有些人中途不得不放弃梦想而另谋职业。"
+   ]
+  }
+ },
+ {
+  "sec": "06",
+  "secname": "逻辑 · 解释与论证评价",
+  "a": 90,
+  "b": 90,
+  "year": 2017,
+  "orig": "30",
+  "kind": "解释评价",
+  "topic": "解释评价 · 判决依据",
+  "mode": "logic",
+  "payload": {
+   "no": 30,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "解释评价",
+   "topic": "解释评价 · 判决依据",
+   "note": "补充依据",
+   "stem": [
+    "离家 300 米的学校不能上，却被安排到 2 公里以外的学校就读。某市一位适龄儿童在上小学时就遇到了所在区教育局这样的安排，而这一安排是区教育局根据儿童户籍所在施教区做出的。根据该市教育局规定的“就近入学原则”，儿童家长将区教育局告上法院，要求撤销原来安排，让其孩子就近入学。法院对此做出一审判决，驳回原告请求。"
+   ],
+   "ask": "下列哪项最可能是法院判决的合理依据？",
+   "opts": [
+    "“就近入学”不是“最近入学”，不能将入学儿童户籍地和学校的直线距离作为划分施教区的唯一依据。",
+    "按照特定的地理要素划分，施教区中的每所小学不一定就处于该施教区的中心位置。",
+    "儿童入学究竟应上哪一所学校，不是让适龄儿童或其家长自主选择，而是要听从政府主管部门的行政安排。",
+    "“就近入学”仅仅是一个需要遵循的总体原则，儿童具体入学安排还要根据特定的情况加以变通。",
+    "该区教育局划分施教区的行政行为符合法律规定，而原告孩子户籍所在施教区的确需要去离家 2 公里外的学校就读。"
+   ]
+  }
+ },
+ {
+  "sec": "06",
+  "secname": "逻辑 · 解释与论证评价",
+  "a": 91,
+  "b": 91,
+  "year": 2017,
+  "orig": "49",
+  "kind": "解释评价",
+  "topic": "解释评价 · 现象解释",
+  "mode": "logic",
+  "payload": {
+   "no": 49,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "解释评价",
+   "topic": "解释评价 · 现象解释",
+   "note": "",
+   "stem": [
+    "通常情况下，长期在寒冷环境中生活的居民可以有更强的抗寒能力。相比于我国的南方地区，我国北方地区冬天的平均气温要低很多。然而有趣的是，现在许多北方地区的居民并不具有我们所认为的抗寒能力，相当多的北方人到南方来过冬，竟然难以忍受南方的寒冷天气，怕冷程度甚至远超过当地人。"
+   ],
+   "ask": "以下哪项如果为真，最能解释上述现象？",
+   "opts": [
+    "一些北方人认为南方温暖，他们去南方过冬时往往对保暖工作做得不够充分。",
+    "南方地区冬天虽然平均气温比北方高，但也存在极端低温的天气。",
+    "北方地区在冬天通常启用供暖设备，其室内温度往往比南方高出很多。",
+    "有些北方人是从南方迁过去的，他们没有完全适应北方的气候。",
+    "南方地区湿度较大，冬天感受到的寒冷程度超出气象意义上的温度指标。"
+   ]
+  }
+ },
+ {
+  "sec": "07",
+  "secname": "逻辑 · 推论题",
+  "a": 92,
+  "b": 92,
+  "year": 2017,
+  "orig": "48",
+  "kind": "推论题",
+  "topic": "推论题 · 特征排除",
+  "mode": "logic",
+  "payload": {
+   "no": 48,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "推论题",
+   "topic": "推论题 · 特征排除",
+   "note": "",
+   "stem": [
+    "“自我陶醉人格”，是以过分重视自己为主要特点的人格障碍。它有多种具体特征：过高估计自己的重要性，夸大自己的成就；对批评反应强烈，希望他人注意自己和羡慕自己；经常沉湎于幻想中，把自己看成是特殊的人；人际关系不稳定；嫉妒他人，损人利己。"
+   ],
+   "ask": "以下各项自我陈述中，除了哪项均能体现上述“自我陶醉人格”的特征？",
+   "opts": [
+    "我是这个团队的灵魂，一旦我离开了这个团队，他们将一事无成。",
+    "他有什么资格批评我？大家看看，他的能力连我的一半都不到。",
+    "我的家庭条件不好，但不愿意被别人看不起，所以我借钱买了一部智能手机。",
+    "这么重要的活动竟然没有邀请我参加，组织者的人品肯定有问题，不值得跟这样的人交往。",
+    "我刚接手别人很多年没有做成的事情，我跟他们完全不在一个层次，相信很快就会将事情搞定。"
+   ]
+  }
+ },
+ {
+  "sec": "07",
+  "secname": "逻辑 · 推论题",
+  "a": 93,
+  "b": 93,
+  "year": 2025,
+  "orig": "44",
+  "kind": "推论题",
+  "topic": "推论题 · 表格匹配",
+  "mode": "logic",
+  "payload": {
+   "no": 44,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "推论题",
+   "topic": "推论题 · 表格匹配",
+   "note": "",
+   "stem": [
+    "某大学新校区建成后，甲、乙、丙、丁 4 位校领导对新校区建设中的 ①②③④⑤ 等 5 项工作进行了检查。已知他们每人至少检查了其中 1 项工作，每项工作均被检查过 1 遍，且不会被重复检查。关于他们 4 人与其检查工作的对应情况，有如下 3 种描述："
+   ],
+   "extra": "\n<table class=\"tbl tbl-44\">\n  <thead>\n    <tr><th class=\"tl\">对应情况描述</th><th>①</th><th>②</th><th>③</th><th>④</th><th>⑤</th><th class=\"tc\">描述正确的数量</th></tr>\n  </thead>\n  <tbody>\n    <tr><td class=\"tl\">描述一</td><td>乙</td><td>甲</td><td>丁</td><td>丁</td><td>丙</td><td>2</td></tr>\n    <tr><td class=\"tl\">描述二</td><td>丙</td><td>甲</td><td>乙</td><td>甲</td><td>丁</td><td>2</td></tr>\n    <tr><td class=\"tl\">描述三</td><td>甲</td><td>丙</td><td>丁</td><td>乙</td><td>甲</td><td>3</td></tr>\n  </tbody>\n</table>\n",
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "甲检查了工作④。",
+    "甲检查了工作⑤。",
+    "乙检查了工作③。",
+    "丙检查了工作②。",
+    "丁检查了工作④。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "07",
+  "secname": "逻辑 · 推论题",
+  "a": 94,
+  "b": 94,
+  "year": 2017,
+  "orig": "44",
+  "kind": "推论题",
+  "topic": "推论题 · 语义理解",
+  "mode": "logic",
+  "payload": {
+   "no": 44,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "推论题",
+   "topic": "推论题 · 语义理解",
+   "note": "",
+   "stem": [
+    "爱书成痴注定会藏书。大多数藏书家也会读一些自己收藏的书；但有些藏书家却因喜爱书的价值和精致装帧而购书收藏，至于阅读则放到了自己以后闲暇的时间，而一旦他们这样想，这些新购的书就很可能不被阅读了。但是，这些受到“冷遇”的书只要被友人借去一本，藏书家就会失魂落魄，整日心神不安。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "有些藏书家将自己的藏书当作友人。",
+    "有些藏书家喜欢闲暇时读自己的藏书。",
+    "有些藏书家会读遍自己收藏的书。",
+    "有些藏书家不会立即读自己新购的书。",
+    "有些藏书家从不读自己收藏的书。"
+   ]
+  }
+ },
+ {
+  "sec": "07",
+  "secname": "逻辑 · 推论题",
+  "a": 95,
+  "b": 95,
+  "year": 2025,
+  "orig": "42",
+  "kind": "推论题",
+  "topic": "推论题 · 直言命题",
+  "mode": "logic",
+  "payload": {
+   "no": 42,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "推论题",
+   "topic": "推论题 · 直言命题",
+   "note": "",
+   "stem": [
+    "某小区院子里栽种了许多树，既有常绿树，也有落叶树。其中，针叶树都是常绿树，阔叶树都不是常绿树；针叶树大都属于观赏树种；果树大部分不是常绿树，少部分是常绿树。"
+   ],
+   "ask": "根据以上信息，关于小区院子里栽种的树，可以得出以下哪项？",
+   "opts": [
+    "针叶树有些是果树。",
+    "阔叶树有些不是果树。",
+    "有些针叶树不是果树。",
+    "有些果树不是阔叶树。",
+    "有些阔叶树是观赏树种。"
+   ]
+  }
+ },
+ {
+  "sec": "07",
+  "secname": "逻辑 · 推论题",
+  "a": 96,
+  "b": 96,
+  "year": 2017,
+  "orig": "37",
+  "kind": "推论题",
+  "topic": "推论题 · 数量关系",
+  "mode": "logic",
+  "payload": {
+   "no": 37,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "推论题",
+   "topic": "推论题 · 数量关系",
+   "note": "",
+   "stem": [
+    "很多成年人对于儿时熟悉的《唐诗三百首》中的许多名诗，常常仅记得几句名句，而不知诗作者或诗名。甲校中文系硕士生只有三个年级，每个年级人数相等。统计发现，一年级学生都能把该书中的名句与诗名及其作者对应起来；二年级 2/3 的学生能把该书中的名句与作者对应起来；三年级 1/3 的学生不能把该书中的名句与诗名对应起来。"
+   ],
+   "ask": "根据上述信息，关于该校中文系硕士生，可以得出以下哪项？",
+   "opts": [
+    "1/3 以上的硕士生不能将该书中的名句与诗名或作者对应起来。",
+    "大部分硕士生能把该书中的名句与诗名及其作者对应起来。",
+    "1/3 以上的一、二年级学生不能把该书中的名句与作者对应起来。",
+    "2/3 以上的一、二年级学生不能把该书中的名句与诗名对应起来。",
+    "2/3 以上的一、三年级学生能把该书中的名句与诗名对应起来。"
+   ]
+  }
+ },
+ {
+  "sec": "07",
+  "secname": "逻辑 · 推论题",
+  "a": 97,
+  "b": 97,
+  "year": 2024,
+  "orig": "51",
+  "kind": "推论题",
+  "topic": "推论题 · 语义推论",
+  "mode": "logic",
+  "payload": {
+   "no": 51,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "推论题",
+   "topic": "推论题 · 语义推论",
+   "note": "",
+   "stem": [
+    "在航空公司眼中，旅客大体分为两类：“时间敏感而价格不敏感”且多在工作日出行的群体，“时间不敏感而价格敏感”且多在周末出行的群体。去年，为改善低客流状况，S 航空公司推出了“周末随心飞”特惠产品：用户只需花 3 000 元即可在本年度的任意周六和周日，不限次数乘坐该航空公司除飞往港澳台以外的任意国内航班。据统计，在 S 航的大本营 H 市，多个航班的“周末随心飞”旅客占比超过 90%，且这些旅客大多是从 H 市飞往成都、深圳、三亚、昆明等热点城市的。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "有些“周末随心飞”旅客以往并不曾飞往成都。",
+    "去年 S 航推出的“周末随心飞”产品可以跨年兑换使用。",
+    "没有“时间不敏感而价格敏感”的旅客会选择工作日出行。",
+    "有些“时间敏感而价格不敏感”的旅客会乘坐 S 航的周末航班。",
+    "去年乘坐 S 航航班飞往香港的旅客，使用的不是“周末随心飞”特惠产品。"
+   ]
+  }
+ },
+ {
+  "sec": "07",
+  "secname": "逻辑 · 推论题",
+  "a": 98,
+  "b": 98,
+  "year": 2020,
+  "orig": "34",
+  "kind": "推论题",
+  "topic": "推论题 · 数量比较",
+  "mode": "logic",
+  "payload": {
+   "no": 34,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "推论题",
+   "topic": "推论题 · 数量比较",
+   "note": "",
+   "stem": [
+    "某市 2018 年的人口发展报告显示，该市常住人口 1 170 万，其中常住外来人口 440 万，户籍人口 730 万。从区级人口分布情况来看，该市 G 区常住人口 240 万，居各区之首；H 区常住人口 200 万，位居第二；同时，这两个区也是吸纳外来人口较多的区域，两个区常住外来人口 200 万，占全市常住外来人口的 45% 以上。"
+   ],
+   "ask": "根据以上陈述，可以得出以下哪项？",
+   "opts": [
+    "该市 G 区的户籍人口比 H 区的常住外来人口多。",
+    "该市 H 区的户籍人口比 G 区的常住外来人口多。",
+    "该市 H 区的户籍人口比 H 区的常住外来人口多。",
+    "该市 G 区的户籍人口比 G 区的常住外来人口多。",
+    "该市其他各区的常住外来人口都没有 G 区或 H 区的多。"
+   ]
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 99,
+  "b": 99,
+  "year": 2023,
+  "orig": "46",
+  "kind": "综合推理",
+  "topic": "综合推理 · 假言分配",
+  "mode": "logic",
+  "payload": {
+   "no": 46,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 假言分配",
+   "note": "",
+   "stem": [
+    "某单位购买了《尚书》《周易》《诗经》《论语》《老子》《孟子》各 1 本，分发给甲、乙、丙、丁、戊 5 个部门，每个部门至少 1 本。已知：",
+    "（1）若《周易》《老子》《孟子》至少有 1 本分发给甲或乙部门，则《尚书》分发给丁部门且《论语》分发给戊部门。",
+    "（2）若《诗经》《论语》至少有 1 本分发给甲或乙部门，则《周易》分发给丙部门且《老子》分发给戊部门。"
+   ],
+   "ask": "若《尚书》分发给丙部门，则可以得出以下哪项？",
+   "opts": [
+    "《诗经》分发给甲部门。",
+    "《论语》分发给乙部门。",
+    "《老子》分发给丙部门。",
+    "《孟子》分发给丁部门。",
+    "《周易》分发给戊部门。"
+   ],
+   "optcols": "cols-1"
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 100,
+  "b": 100,
+  "year": 2024,
+  "orig": "47",
+  "kind": "综合推理",
+  "topic": "综合推理 · 假言推理",
+  "mode": "logic",
+  "payload": {
+   "no": 47,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 假言推理",
+   "note": "",
+   "stem": [
+    "某大学从候选人甲、乙、丙、丁、戊、己、庚 7 人中选出 3 人作为本年度优秀教师。已知：",
+    "（1）甲、丙、丁、戊、己中至多有 2 人入选。",
+    "（2）若戊、己都没有入选，则丁、庚也都没有入选。",
+    "（3）若乙、庚中至少有 1 人没入选，则甲、丙都入选。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "甲入选。",
+    "乙入选。",
+    "丙入选。",
+    "戊入选。",
+    "庚入选。"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 101,
+  "b": 101,
+  "year": 2017,
+  "orig": "53",
+  "kind": "综合推理",
+  "topic": "综合推理 · 假言与选言",
+  "mode": "logic",
+  "payload": {
+   "no": 53,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 假言与选言",
+   "note": "",
+   "stem": [
+    "某民乐小组拟购买几种乐器，购买要求如下：",
+    "（1）二胡、箫至多购买一种；",
+    "（2）笛子、二胡和古筝至少购买一种；",
+    "（3）箫、古筝、唢呐至少购买两种；",
+    "（4）如果购买箫，则不购买笛子。"
+   ],
+   "ask": "根据以上要求，可以得出以下哪项？",
+   "opts": [
+    "至多可以购买三种乐器",
+    "箫、笛子至少购买一种",
+    "至少要购买三种乐器",
+    "古筝、二胡至少购买一种",
+    "一定要购买唢呐"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 102,
+  "b": 102,
+  "year": 2020,
+  "orig": "41",
+  "kind": "综合推理",
+  "topic": "综合推理 · 语词构造",
+  "mode": "logic",
+  "payload": {
+   "no": 41,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 语词构造",
+   "note": "",
+   "stem": [
+    "某语言学爱好者欲基于无涵义语词、有涵义语词构造合法的语句。已知：",
+    "（1）无涵义语词有 <i>a</i>、<i>b</i>、<i>c</i>、<i>d</i>、<i>e</i>、<i>f</i>，有涵义语词有 <i>W</i>、<i>Z</i>、<i>X</i>。",
+    "（2）如果两个无涵义语词通过一个有涵义语词连接，则它们构成一个有涵义语词。",
+    "（3）如果两个有涵义语词直接连接，则它们构成一个有涵义语词。",
+    "（4）如果两个有涵义语词通过一个无涵义语词连接，则它们构成一个合法的语句。"
+   ],
+   "ask": "根据上述信息，以下哪项是合法的语句？",
+   "opts": [
+    "<i>aWbcdXeZ</i>。",
+    "<i>aWbcdaZe</i>。",
+    "<i>fXaZbZWb</i>。",
+    "<i>aZdacdfX</i>。",
+    "<i>XWbaZdWc</i>。"
+   ],
+   "optcols": "cols-3"
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 103,
+  "b": 103,
+  "year": 2025,
+  "orig": "49",
+  "kind": "综合推理",
+  "topic": "综合推理 · 方阵填数",
+  "mode": "logic",
+  "payload": {
+   "no": 49,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 方阵填数",
+   "note": "",
+   "stem": [
+    "有一个 5×5 的方阵，如右图所示，它所含的每个小方格中均可填入“酸”“甜”“苦”“辣”“咸”五味名称之一，有部分方格已经填入。要求该方阵每行、每列以及两条对角线的 5 个小方格中均含有五味名称，不能重复也不能遗漏。"
+   ],
+   "extra": "\n<table class=\"tbl tbl-49\">\n  <tbody>\n    <tr><td class=\"circ\">①</td><td></td><td></td><td></td><td>辣</td></tr>\n    <tr><td></td><td></td><td></td><td></td><td class=\"circ\">②</td></tr>\n    <tr><td></td><td></td><td></td><td></td><td>咸</td></tr>\n    <tr><td></td><td></td><td></td><td></td><td>甜</td></tr>\n    <tr><td>酸</td><td></td><td></td><td></td><td>苦</td></tr>\n  </tbody>\n</table>\n",
+   "extra_pos": "before",
+   "ask": "根据上述要求，以下哪项是空格 ①、② 中依次应填入的五味名称？",
+   "opts": [
+    "甜、酸。",
+    "甜、咸。",
+    "咸、酸。",
+    "甜、苦。",
+    "咸、苦。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 104,
+  "b": 104,
+  "year": 2020,
+  "orig": "39",
+  "kind": "综合推理",
+  "topic": "综合推理 · 部门合并",
+  "mode": "logic",
+  "payload": {
+   "no": 39,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 部门合并",
+   "note": "",
+   "stem": [
+    "因业务需要，某公司欲将甲、乙、丙、丁、戊、己、庚 7 个部门合并到丑、寅、卯 3 个子公司。已知：",
+    "（1）一个部门只能合并到一个子公司。",
+    "（2）若丁和丙中至少有一个未合并到丑公司，则戊和甲均合并到丑公司。",
+    "（3）若甲、己、庚中至少有一个未合并到卯公司，则戊合并到寅公司且丙合并到卯公司。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "甲、丁均合并到丑公司。",
+    "乙、戊均合并到寅公司。",
+    "乙、丙均合并到寅公司。",
+    "丁、丙均合并到丑公司。",
+    "庚、戊均合并到卯公司。"
+   ]
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 105,
+  "b": 105,
+  "year": 2023,
+  "orig": "34",
+  "kind": "综合推理",
+  "topic": "综合推理 · 概念关系",
+  "mode": "logic",
+  "payload": {
+   "no": 34,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 概念关系",
+   "note": "",
+   "stem": [
+    "某单位采购了一批图书，包括科学和人文两大类。具体情况如下：",
+    "（1）哲学类图书都是英文版的；",
+    "（2）部分文学类图书不是英文版的；",
+    "（3）历史类图书都是中文版的；",
+    "（4）没有一本书是中英双语版的；",
+    "（5）科学类图书既有中文版的，也有英文版的；",
+    "（6）人文类图书既有哲学类的，也有文学类的，还有历史类的。"
+   ],
+   "ask": "根据以上信息，关于该单位采购的这批图书，可以得出以下哪项？",
+   "opts": [
+    "有些文学类图书是中文版的。",
+    "有些历史类图书不属于哲学类。",
+    "英文版图书比中文版图书数量多。",
+    "有些图书既属于哲学类也属于科学类。",
+    "有些图书既属于文学类也属于历史类。"
+   ]
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 106,
+  "b": 106,
+  "year": 2024,
+  "orig": "29",
+  "kind": "综合推理",
+  "topic": "综合推理 · 假言选言",
+  "mode": "logic",
+  "payload": {
+   "no": 29,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 假言选言",
+   "note": "",
+   "stem": [
+    "某部门拟在甲、乙、丙、丁、戊 5 个乡镇中选择 3 个进行调研。调研要求如下：",
+    "（1）乙、丁至多调研其一；",
+    "（2）若选择丙，则选择乙而不选择甲；",
+    "（3）若甲、戊中至少有一个不选择，则不选择丙。"
+   ],
+   "ask": "根据以上信息，可以得出以下哪项？",
+   "opts": [
+    "甲、戊均不选。",
+    "甲、戊恰选其一。",
+    "乙、丙均不选。",
+    "乙、丙、丁恰选其一。",
+    "乙、丙、丁恰选其二。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 107,
+  "b": 107,
+  "year": 2020,
+  "orig": "32",
+  "kind": "综合推理",
+  "topic": "综合推理 · 一一对应",
+  "mode": "logic",
+  "payload": {
+   "no": 32,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 一一对应",
+   "note": "",
+   "stem": [
+    "“立春”“春分”“立夏”“夏至”“立秋”“秋分”“立冬”“冬至”是我国二十四节气中的八个节气，“凉风”“广莫风”“明庶风”“条风”“清明风”“景风”“阊阖风”“不周风”是八种节风。上述八个节气与八种节风之间一一对应。已知：",
+    "（1）“立秋”对应“凉风”；",
+    "（2）“冬至”对应“不周风”“广莫风”之一；",
+    "（3）若“立夏”对应“清明风”，则“夏至”对应“条风”或者“立冬”对应“不周风”；",
+    "（4）若“立夏”不对应“清明风”或者“立春”不对应“条风”，则“冬至”对应“明庶风”。"
+   ],
+   "ask": "若“春分”和“秋分”两个节气对应的节风在“明庶风”和“阊阖风”之中，则可以得出以下哪项？",
+   "opts": [
+    "“春分”对应“阊阖风”。",
+    "“秋分”对应“明庶风”。",
+    "“立春”对应“清明风”。",
+    "“冬至”对应“不周风”。",
+    "“夏至”对应“景风”。"
+   ]
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 108,
+  "b": 108,
+  "year": 2017,
+  "orig": "29",
+  "kind": "综合推理",
+  "topic": "综合推理 · 角色匹配",
+  "mode": "logic",
+  "payload": {
+   "no": 29,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 角色匹配",
+   "note": "假言",
+   "stem": [
+    "某剧组招募群众演员。为配合剧情，需要招 4 类角色：外国游客 1～2 名，购物者 2～3 名，商贩 2 名，路人若干。仅有甲、乙、丙、丁、戊、己 6 人可供选择，且每个人在同一场景中只能出演一个角色。已知：",
+    "（1）只有甲、乙才能出演外国游客。",
+    "（2）上述 4 类角色在每个场景中至少有 3 类同时出现。",
+    "（3）每一场景中，若乙或丁出演商贩，则甲和丙出演购物者。",
+    "（4）购物者和路人的数量之和在每个场景中不超过 2。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "在同一场景中，若戊和己出演路人，则甲只可能出演外国游客。",
+    "在同一场景中，若乙出演外国游客，则甲只可能出演商贩。",
+    "至少有 2 人需要在不同的场景中出演不同的角色。",
+    "甲、乙、丙、丁不会在同一场景中同时出现。",
+    "在同一场景中，若丁和戊出演购物者，则乙只可能出演外国游客。"
+   ]
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 109,
+  "b": 109,
+  "year": 2024,
+  "orig": "43",
+  "kind": "综合推理",
+  "topic": "综合推理 · 规则定义",
+  "mode": "logic",
+  "payload": {
+   "no": 43,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 规则定义",
+   "note": "",
+   "stem": [
+    "曼特洛编码是只能按照如下 3 条规则生成的符号串：",
+    "（1）曼特洛图形只有三个：▲、▽、☆。",
+    "（2）一对圆括号中若只含有 0 个、1 个或者 2 个不同的曼特洛图形，则为曼特洛编码。",
+    "（3）一对圆括号中若只含有 1 个或 2 个曼特洛编码且不含其他符号，则也为曼特洛编码。"
+   ],
+   "ask": "根据上述规定，以下哪项符号串是曼特洛编码？",
+   "opts": [
+    "(()(▲☆)(☆▽))。",
+    "((▲☆)(☆(▽)))。",
+    "((▲)(☆())(☆▽))。",
+    "((▲)(((☆▽)())))。",
+    "((▲)(☆)(▽())☆)。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 110,
+  "b": 110,
+  "year": 2020,
+  "orig": "54",
+  "kind": "综合推理",
+  "topic": "综合推理 · 逻辑推算",
+  "mode": "logic",
+  "payload": {
+   "no": 54,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 逻辑推算",
+   "note": "",
+   "stem": [
+    "某项测试共有 4 道题，每道题给出 A、B、C、D 四个选项，其中只有一项是正确答案。现有张、王、赵、李 4 人参加了测试，他们的答题情况和测试结果如下：\n<table class=\"dtbl dtbl-q54\">\n  <thead>\n    <tr><th>答题者</th><th>第一题</th><th>第二题</th><th>第三题</th><th>第四题</th><th>测试结果</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>张</td><td>A</td><td>B</td><td>A</td><td>B</td><td>均不正确</td></tr>\n    <tr><td>王</td><td>B</td><td>D</td><td>B</td><td>C</td><td>只答对 1 题</td></tr>\n    <tr><td>赵</td><td>D</td><td>A</td><td>A</td><td>B</td><td>均不正确</td></tr>\n    <tr><td>李</td><td>C</td><td>C</td><td>B</td><td>D</td><td>只答对 1 题</td></tr>\n  </tbody>\n</table>"
+   ],
+   "ask": "根据以上信息，可以得出以下哪项？",
+   "opts": [
+    "第二题的正确答案是 C。",
+    "第二题的正确答案是 D。",
+    "第三题的正确答案是 D。",
+    "第四题的正确答案是 A。",
+    "第四题的正确答案是 D。"
+   ]
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 111,
+  "b": 112,
+  "year": 2025,
+  "orig": "50·51",
+  "kind": "综合推理",
+  "topic": "综合推理 · 角色匹配",
+  "mode": "group",
+  "payload": {
+   "no": "50 / 51",
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 角色匹配",
+   "note": "",
+   "shared": [
+    "在欣赏一幅中国古代山水画时，某人发现在一片山水屋舍之间，有主人、童子、访客和钓者 4 种人物共 6 人点缀其中。3 名访客正走在门外的小桥上高声呼喊，画中的主人正要打开院门迎客，童子正在院中煮茶，1 名钓者正在远离人群的一条小溪旁安静垂钓。赏画人将这 6 人当作甲、乙、丙、丁、戊、己，并且设想：",
+    "（1）如果甲是主人，则乙和丙均是访客。",
+    "（2）如果丙是访客，则己在院外且甲是童子。",
+    "（3）如果丙和丁中至多有 1 人是访客，则甲是主人且戊在院内。"
+   ],
+   "subs": [
+    {
+     "no": 50,
+     "ask": "根据以上信息，可以得出以下哪项？",
+     "opts": [
+      "甲是童子。",
+      "乙是访客。",
+      "丙是主人。",
+      "戊是访客。",
+      "己是钓者。"
+     ],
+     "optcols": "cols-3"
+    },
+    {
+     "no": 51,
+     "ask": "如果乙在院外，则可以得出以下哪项？",
+     "opts": [
+      "丁是钓者。",
+      "乙是钓者。",
+      "乙是访客。",
+      "戊是主人。",
+      "己是访客。"
+     ],
+     "optcols": "cols-3"
+    }
+   ]
+  }
+ },
+ {
+  "sec": "08",
+  "secname": "逻辑 · 综合推理",
+  "a": 113,
+  "b": 113,
+  "year": 2024,
+  "orig": "49",
+  "kind": "综合推理",
+  "topic": "综合推理 · 假言选言",
+  "mode": "logic",
+  "payload": {
+   "no": 49,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "综合推理",
+   "topic": "综合推理 · 假言选言",
+   "note": "",
+   "stem": [
+    "某省举办运动会。该省 H 市参加的跳水、射箭、体操、篮球和短跑等项目所获金牌情况如下：",
+    "（1）跳水、射箭至少有一项获得金牌。",
+    "（2）若射箭、短跑中至少有一项获得金牌，则体操也获得金牌。",
+    "（3）若短跑、篮球中至少有一项未获金牌，则跳水也未获金牌。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "跳水获得金牌。",
+    "篮球未获金牌。",
+    "射箭未获金牌。",
+    "体操获得金牌。",
+    "短跑未获金牌。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 114,
+  "b": 114,
+  "year": 2023,
+  "orig": "52",
+  "kind": "分析推理",
+  "topic": "分析推理 · 数值推理",
+  "mode": "logic",
+  "payload": {
+   "no": 52,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 数值推理",
+   "note": "",
+   "stem": [
+    "入冬以来，天气渐渐寒冷。11 月 30 日，某地气象台对未来 5 天的天气预报显示：未来 5 天每天的最高气温从 4 ℃ 开始逐日下降至 −1 ℃；每天的最低气温不低于 −6 ℃；最低气温 −6 ℃ 只出现在其中一天。预报还包含如下信息：",
+    "（1）未来 5 天中的最高气温和最低气温不会出现在同一天，每天的最高气温和最低气温均为整数；",
+    "（2）若 5 号的最低气温是未来 5 天中最低的，则 2 号的最低气温比 4 号的高 4 ℃；",
+    "（3）2 号和 4 号每天的最高气温与最低气温之差均为 5 ℃。"
+   ],
+   "ask": "根据以上预报信息，可以得出以下哪项？",
+   "opts": [
+    "1 号的最低气温比 2 号的高 2 ℃。",
+    "3 号的最高气温比 4 号的高 1 ℃。",
+    "4 号的最高气温比 5 号的高 1 ℃。",
+    "3 号的最低气温为 −6 ℃。",
+    "2 号的最低气温为 −3 ℃。"
+   ]
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 115,
+  "b": 115,
+  "year": 2024,
+  "orig": "55",
+  "kind": "分析推理",
+  "topic": "分析推理 · 访谈匹配",
+  "mode": "logic",
+  "payload": {
+   "no": 55,
+   "kind": "分析推理",
+   "topic": "分析推理 · 访谈匹配",
+   "stem": [
+    "甲、乙、丙、丁 4 位记者对张、陈、王、李 4 位市民就民生问题进行了访谈。每次访谈均是 1 对 1 进行，每个人均进行或接受了至少 1 次访谈，访谈共进行了 6 次。已知：",
+    "（1）若甲、丙至少有 1 人访谈了陈，则乙分别访谈了王、李各 2 次。",
+    "（2）若乙、丁至少有 1 人访谈了陈，则王只分别接受了丙、丁各 1 次访谈。"
+   ],
+   "ask": "若丙访谈了张和李，则可以得出以下哪项？",
+   "opts": [
+    "张只接受了 1 次访谈。",
+    "丙只进行了 2 次访谈。",
+    "陈只接受了 1 次访谈。",
+    "丁只进行了 2 次访谈。",
+    "李只接受了 1 次访谈。"
+   ],
+   "optcols": "cols-2",
+   "mod": "逻辑 · 逻辑推理"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 116,
+  "b": 117,
+  "year": 2025,
+  "orig": "39·40",
+  "kind": "分析推理",
+  "topic": "分析推理 · 观点关系",
+  "mode": "group",
+  "payload": {
+   "no": "39 / 40",
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 观点关系",
+   "note": "",
+   "shared": [
+    "全球气候正在变暖。权威科学报告显示，最近 50 年的全球气候变暖主要是人类燃烧化石燃料导致的。全球气候变暖已经给人类的生存和发展带来巨大危害。当前，人类的生产生活排放正在逼近多个气候临界点，一旦突破这些临界点，人类的未来将面临巨大风险。如何应对这样的气候风险？以下几位专家相继提出不同看法：",
+    "甲：各国应当尽快停止依赖化石燃料，转向开发风能、水能、太阳能等清洁能源。",
+    "乙：有些发展中国家由于经济、技术等条件的限制，目前还无法很快实现能源转型。",
+    "丙：当前气候风险巨大，不能尽快实现能源转型的国家就是在破坏人类的共同家园。",
+    "丁：全球气候变暖主要是发达国家 200 多年的工业排放导致的，他们更应对此负责。",
+    "戊：若要发展中国家尽快实现能源转型，发达国家就必须向他们提供资金和技术。",
+    "己：所谓气候风险目前还存在不确定性，在此情况下花费巨大代价去应对并不明智。"
+   ],
+   "subs": [
+    {
+     "no": 39,
+     "ask": "根据以上信息，可以得出以下哪项？",
+     "opts": [
+      "乙反驳了甲。",
+      "丙反驳了甲。",
+      "丁反驳了甲。",
+      "己反驳了甲。",
+      "戊反驳了甲。"
+     ],
+     "optcols": "cols-3"
+    },
+    {
+     "no": 40,
+     "ask": "对于上述专家的观点，可以得出以下哪项？",
+     "opts": [
+      "乙和丁支持丙。",
+      "丙和戊支持甲。",
+      "乙和丁支持戊。",
+      "乙和丙支持己。",
+      "戊和己支持乙。"
+     ],
+     "optcols": "cols-3"
+    }
+   ]
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 118,
+  "b": 118,
+  "year": 2024,
+  "orig": "40",
+  "kind": "分析推理",
+  "topic": "分析推理 · 比赛胜负",
+  "mode": "logic",
+  "payload": {
+   "no": 40,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 比赛胜负",
+   "note": "",
+   "stem": [
+    "某单位举办两轮羽毛球单打表演赛，共有甲、乙、丙、丁、戊、己 6 位选手参加。每轮表演赛都按以下组合进行了 5 场比赛：甲对乙、甲对丁、丙对戊、丙对丁、戊对己。已知：",
+    "（1）每场比赛均决出胜负。",
+    "（2）每轮比赛中，各参赛选手均至多输一场。",
+    "（3）每轮比赛决出的冠军在该轮比赛中未有败绩，甲在第一轮比赛中获冠军。",
+    "（4）只有一组选手在第二轮比赛中的胜负结果与第一轮相同，其余任一组选手的两轮比赛结果均不同。"
+   ],
+   "ask": "根据上述信息，可以得出第二轮表演赛的冠军是：",
+   "opts": [
+    "乙。",
+    "丙。",
+    "丁。",
+    "戊。",
+    "己。"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 119,
+  "b": 119,
+  "year": 2025,
+  "orig": "45",
+  "kind": "分析推理",
+  "topic": "分析推理 · 课程匹配",
+  "mode": "logic",
+  "payload": {
+   "no": 45,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 课程匹配",
+   "note": "",
+   "stem": [
+    "近期，某老年大学开设书法、手工、台球、古筝、声乐、绘画 6 门秋季课程。陆、赵、王、李 4 位老人均报名参加了其中 2 门课程的学习。已知：",
+    "（1）上述每门课程均至少有其中的 1 人报名；",
+    "（2）李所报课程仅与其他 3 人中的 1 人所报课程完全不同；",
+    "（3）若李、王 2 人中至多有 1 人报书法课程，则李和陆均报了声乐和绘画课程。"
+   ],
+   "ask": "根据以上信息，可以得出以下哪项？",
+   "opts": [
+    "赵报了古筝课程。",
+    "李报了声乐课程。",
+    "陆报了绘画课程。",
+    "王报了台球课程。",
+    "李报了书法课程。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 120,
+  "b": 120,
+  "year": 2024,
+  "orig": "27",
+  "kind": "分析推理",
+  "topic": "分析推理 · 值班排序",
+  "mode": "logic",
+  "payload": {
+   "no": 27,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 值班排序",
+   "note": "",
+   "stem": [
+    "某大学管理学院安排甲、乙、丙、丁、戊、己 6 位院务会成员暑期值班 6 周，每人值班一周。已知：",
+    "（1）乙第四周值班。",
+    "（2）丁和戊的值班时间都早于己。",
+    "（3）甲值班的时间早于乙，但晚于丙。"
+   ],
+   "ask": "根据以上信息，第三周可以安排的值班人员有哪些？",
+   "opts": [
+    "仅甲、丁。",
+    "仅甲、戊。",
+    "仅丁、戊。",
+    "仅甲、丁、戊。",
+    "仅丁、戊、己。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 121,
+  "b": 122,
+  "year": 2025,
+  "orig": "54·55",
+  "kind": "分析推理",
+  "topic": "分析推理 · 监考安排",
+  "mode": "group",
+  "payload": {
+   "no": "54 / 55",
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 监考安排",
+   "note": "",
+   "shared": [
+    "某学院拟将 9 个考场的监考任务指派给甲、乙、丙、丁、戊 5 位老师承担。已知，每场考试 2 小时，每位老师均需监考 2~3 个考场；有 2 个考场要求其中 2 人共同监考，其余 7 个考场要求单独监考，每堂 1 名监考人员。这 9 个考场的时间安排如下：",
+    {
+     "html": "\n<table class=\"tbl tbl-54\">\n  <thead>\n    <tr><th class=\"corner\"><span>时间</span><span>星期</span></th><th>星期一</th><th>星期二</th><th>星期三</th><th>星期四</th><th>星期五</th></tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th class=\"th-row\"><b>上午</b><em>09:00—11:00</em></th>\n      <td class=\"off\">已安排</td><td>1 个考场</td><td>1 个考场</td><td class=\"off\">已安排</td><td>1 个考场</td>\n    </tr>\n    <tr>\n      <th class=\"th-row\"><b>下午</b><em>14:00—16:00</em></th>\n      <td class=\"off\">已安排</td><td class=\"off\">无监考</td><td class=\"off\">例会</td><td>2 个考场</td><td class=\"off\">已安排</td>\n    </tr>\n    <tr>\n      <th class=\"th-row\"><b>晚上</b><em>18:30—20:30</em></th>\n      <td>1 个考场<small>（2 人监考）</small></td><td>1 个考场</td><td>1 个考场</td><td>1 个考场<small>（2 人监考）</small></td><td class=\"off\">已安排</td>\n    </tr>\n  </tbody>\n</table>\n"
+    },
+    "对于监考安排，丙、丁没有任何要求，但其他 3 位老师有如下要求：",
+    "甲：我的监考需安排在晚上，但不要连续两个晚上都安排监考。",
+    "乙：若我的监考没有都安排在前三天，则有一场需安排我和丙在同一天同一时间监考。",
+    "戊：我想监考三场，但都不要安排在上午。",
+    "事后得知，这 3 位老师的要求均得到了满足。"
+   ],
+   "subs": [
+    {
+     "no": 54,
+     "ask": "若周五安排乙监考，则可以得出以下哪项？",
+     "opts": [
+      "甲都是单独监考。",
+      "乙有一场共同监考。",
+      "丙都是共同监考。",
+      "丁有一场共同监考。",
+      "戊至少有一场共同监考。"
+     ],
+     "optcols": "cols-3"
+    },
+    {
+     "no": 55,
+     "ask": "若丁的监考都安排在晚上，则可以得出以下哪项？",
+     "opts": [
+      "周一晚上甲有监考。",
+      "周五上午乙有监考。",
+      "周四下午丙有监考。",
+      "周三晚上丁有监考。",
+      "周二晚上戊有监考。"
+     ],
+     "optcols": "cols-3"
+    }
+   ]
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 123,
+  "b": 123,
+  "year": 2024,
+  "orig": "45",
+  "kind": "分析推理",
+  "topic": "分析推理 · 五谷方阵",
+  "mode": "logic",
+  "payload": {
+   "no": 45,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 五谷方阵",
+   "note": "",
+   "stem": [
+    "下面有一 5×5 的方阵，它所含的每个小方格中均可填入“稻”“黍”“稷”“麦”“豆”五谷名称之一，有部分方格已经填入。要求该方阵每行、每列的五个小方格中均含有五谷名称，不能重复也不能遗漏。"
+   ],
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 250 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"5×5 五谷方阵\">\n  <rect x=\"8\" y=\"8\" width=\"234\" height=\"216\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n  <g stroke=\"#222\" stroke-width=\"0.9\">\n    <line x1=\"54.8\" y1=\"8\" x2=\"54.8\" y2=\"224\"/>\n    <line x1=\"101.6\" y1=\"8\" x2=\"101.6\" y2=\"224\"/>\n    <line x1=\"148.4\" y1=\"8\" x2=\"148.4\" y2=\"224\"/>\n    <line x1=\"195.2\" y1=\"8\" x2=\"195.2\" y2=\"224\"/>\n    <line x1=\"8\" y1=\"51.2\" x2=\"242\" y2=\"51.2\"/>\n    <line x1=\"8\" y1=\"94.4\" x2=\"242\" y2=\"94.4\"/>\n    <line x1=\"8\" y1=\"137.6\" x2=\"242\" y2=\"137.6\"/>\n    <line x1=\"8\" y1=\"180.8\" x2=\"242\" y2=\"180.8\"/>\n  </g>\n  <g font-family=\"NSerif, SimSun, serif\" font-size=\"25\" fill=\"#222\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"31.4\" y=\"29.6\">稷</text>\n    <text x=\"78.2\" y=\"29.6\">麦</text>\n    <text x=\"218.6\" y=\"29.6\">黍</text>\n    <text x=\"31.4\" y=\"72.8\">麦</text>\n    <text x=\"78.2\" y=\"72.8\">豆</text>\n    <text x=\"218.6\" y=\"72.8\">稷</text>\n    <text x=\"218.6\" y=\"116\">豆</text>\n    <text x=\"125\" y=\"159.2\">黍</text>\n    <text x=\"218.6\" y=\"159.2\">麦</text>\n    <text x=\"78.2\" y=\"202.4\">稷</text>\n    <text x=\"218.6\" y=\"202.4\">稻</text>\n  </g>\n  <!-- ① 标记 -->\n  <circle cx=\"172\" cy=\"116\" r=\"10.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.2\"/>\n  <text x=\"172\" y=\"117\" font-family=\"Cambria, Times New Roman, serif\" font-size=\"15\" fill=\"#222\" text-anchor=\"middle\" dominant-baseline=\"central\">1</text>\n</svg>\n",
+   "figw": "52mm",
+   "ask": "根据上述要求，以下哪项是方阵①空格中应填入的五谷名称？",
+   "opts": [
+    "麦。",
+    "豆。",
+    "稻。",
+    "稷。",
+    "黍。"
+   ],
+   "optcols": "cols-5"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 124,
+  "b": 124,
+  "year": 2023,
+  "orig": "54",
+  "kind": "分析推理",
+  "topic": "分析推理 · 考评匹配",
+  "mode": "logic",
+  "payload": {
+   "no": 54,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 考评匹配",
+   "note": "",
+   "stem": [
+    "某机关甲、乙、丙、丁 4 人参加本年度综合考评。在德、能、勤、绩、廉 5 个方面的单项考评中，他们之中都恰有 3 人被评为“优秀”，但没有人 5 个单项均被评为“优秀”。已知：",
+    "（1）若甲和乙在德方面均被评为“优秀”，则他们在廉方面也均被评为“优秀”；",
+    "（2）若乙和丙在德方面均被评为“优秀”，则他们在绩方面也均被评为“优秀”；",
+    "（3）若甲在廉方面被评为“优秀”，则甲和丁在绩方面也均被评为“优秀”。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "opts": [
+    "甲在廉方面被评为“优秀”。",
+    "丙在绩方面被评为“优秀”。",
+    "丙在能方面被评为“优秀”。",
+    "丁在勤方面被评为“优秀”。",
+    "丁在德方面被评为“优秀”。"
+   ],
+   "optcols": "cols-1"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 125,
+  "b": 125,
+  "year": 2025,
+  "orig": "46",
+  "kind": "分析推理",
+  "topic": "分析推理 · 学位与性别",
+  "mode": "logic",
+  "payload": {
+   "no": 46,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 学位与性别",
+   "note": "",
+   "stem": [
+    "某单位今年招聘了甲、乙、丙、丁、戊、己 6 名应届毕业生。其中，博士 1 人，硕士 2 人，学士 3 人；2 名男性，4 名女性。已知：",
+    "（1）乙、丁 2 人性别相同，丙、己 2 人性别不同。",
+    "（2）甲、己 2 人学位相同，乙、丙、戊 3 人学位各不相同。"
+   ],
+   "ask": "根据以上信息，可以得出以下哪项？",
+   "opts": [
+    "乙、丁中至少有 1 人是女硕士。",
+    "乙、丙中至少有 1 人是女硕士。",
+    "丁、戊中至少有 1 人是男硕士。",
+    "丙、戊中有 1 人是男博士。",
+    "丙、戊中有 1 人是女博士。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 126,
+  "b": 126,
+  "year": 2024,
+  "orig": "50",
+  "kind": "分析推理",
+  "topic": "分析推理 · 岗位匹配",
+  "mode": "logic",
+  "payload": {
+   "no": 50,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 岗位匹配",
+   "note": "",
+   "stem": [
+    "甲、乙、丙、丁、戊 5 人参加某单位招聘，他们分别应聘市场部、人事部和外联部 3 个岗位。已知每人都选择了 2 个岗位应聘，其中 1 个岗位 5 人都选择应聘。另外，还知道：",
+    "（1）选择市场部的人数比选择外联部的多 1 人。",
+    "（2）若甲、丙、丁中至少有 1 人选择了市场部，则只有甲和戊选择了外联部。"
+   ],
+   "ask": "根据以上信息，可以得出以下哪项？",
+   "opts": [
+    "甲选择了市场部和外联部。",
+    "乙选择了市场部和人事部。",
+    "丙选择了人事部和外联部。",
+    "丁选择了市场部和外联部。",
+    "戊选择了市场部和人事部。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 127,
+  "b": 128,
+  "year": 2025,
+  "orig": "52·53",
+  "kind": "分析推理",
+  "topic": "分析推理 · 答题正误",
+  "mode": "group",
+  "payload": {
+   "no": "52 / 53",
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 答题正误",
+   "note": "",
+   "shared": [
+    "某次考试中有 10 道选择题，小李、小王、小文 3 人均只答对其中 6 道题。已知：",
+    "（1）没有人连续答对 3 道题。",
+    "（2）小李第 2、4、9 题答错了，小王第 1、5、8 题答错了，小文第 3、6、9 题答错了。"
+   ],
+   "subs": [
+    {
+     "no": 52,
+     "ask": "根据以上信息，以下哪项是可能的？",
+     "opts": [
+      "小李第 6 题答错了。",
+      "小李第 10 题答错了。",
+      "小王第 9 题答错了。",
+      "小王第 10 题答错了。",
+      "小王第 6 题答错了。"
+     ],
+     "optcols": "cols-3"
+    },
+    {
+     "no": 53,
+     "ask": "若有一题 3 人均答对了，有一题 3 人均答错了，则以下哪项一定是错误的？",
+     "opts": [
+      "小李第 3 题答对了。",
+      "小王第 2 题答对了。",
+      "小王第 3 题答错了。",
+      "小文第 2 题答错了。",
+      "小文第 4 题答对了。"
+     ],
+     "optcols": "cols-3"
+    }
+   ]
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 129,
+  "b": 130,
+  "year": 2017,
+  "orig": "54·55",
+  "kind": "分析推理",
+  "topic": "分析推理 · 排片",
+  "mode": "group",
+  "payload": {
+   "no": "54 / 55",
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 排片",
+   "note": "",
+   "shared": [
+    "某影城将在“十一”黄金周 7 天（周一至周日）放映 14 部电影，其中有 5 部科幻片，3 部警匪片，3 部武侠片，2 部战争片，1 部爱情片。限于条件，影城每天放映两部电影。已知：",
+    "（1）除两部科幻片安排在周四外，其余 6 天每天放映的两部电影属于不同的类型；",
+    "（2）爱情片安排在周日；",
+    "（3）科幻片与武侠片没有安排在同一天；",
+    "（4）警匪片和战争片没有安排在同一天。"
+   ],
+   "subs": [
+    {
+     "no": 54,
+     "ask": "根据上述信息，以下哪项中的两部电影不可能安排在同一天放映？",
+     "opts": [
+      "警匪片和爱情片",
+      "科幻片和警匪片",
+      "武侠片和战争片",
+      "武侠片和警匪片",
+      "科幻片和战争片"
+     ],
+     "optcols": "cols-3"
+    },
+    {
+     "no": 55,
+     "ask": "根据以上信息，如果同类型影片放映日期连续，则周六可以放映的电影是哪项？",
+     "opts": [
+      "科幻片和警匪片",
+      "武侠片和警匪片",
+      "科幻片和战争片",
+      "科幻片和武侠片",
+      "警匪片和战争片"
+     ],
+     "optcols": "cols-3"
+    }
+   ]
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 131,
+  "b": 131,
+  "year": 2025,
+  "orig": "48",
+  "kind": "分析推理",
+  "topic": "分析推理 · 分组匹配",
+  "mode": "logic",
+  "payload": {
+   "no": 48,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 分组匹配",
+   "note": "",
+   "stem": [
+    "某大学开设 6 门中国古代经典选读课程，分别讲授《论语》《周易》《中庸》《墨经》《诗经》《尚书》之一，由周、吴、王 3 位老师各讲授其中 2 门且所讲课程完全不同。已知：",
+    "（1）吴老师、讲授《诗经》的和讲授《论语》的 3 人均是文学院的。",
+    "（2）周老师、讲授《墨经》的和讲授《周易》的 3 人均住在教师公寓。"
+   ],
+   "ask": "根据以上信息，以下哪项是不可能的？",
+   "opts": [
+    "讲授《论语》《周易》的是同一位老师。",
+    "讲授《中庸》《尚书》的是同一位老师。",
+    "讲授《墨经》《诗经》的是同一位老师。",
+    "讲授《中庸》《墨经》的是同一位老师。",
+    "讲授《诗经》《尚书》的是同一位老师。"
+   ]
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 132,
+  "b": 132,
+  "year": 2017,
+  "orig": "47",
+  "kind": "分析推理",
+  "topic": "分析推理 · 排序",
+  "mode": "logic",
+  "payload": {
+   "no": 47,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 排序",
+   "note": "",
+   "stem": [
+    "某著名风景区有“妙笔生花”“猴子观海”“仙人晒靴”“美人梳妆”“阳关三叠”“禅心向天”等 6 个景点。为方便游人，景区提示如下：",
+    "（1）只有先游“猴子观海”，才能游“妙笔生花”；",
+    "（2）只有先游“阳关三叠”，才能游“仙人晒靴”；",
+    "（3）如果游“美人梳妆”就要先游“妙笔生花”；",
+    "（4）“禅心向天”应该第四个游览，之后才可以游览“仙人晒靴”。",
+    "张先生按照上述提示，顺利游览了上述 6 个景点。"
+   ],
+   "ask": "根据上述信息，关于张先生的游览顺序，以下哪项不可能为真？",
+   "opts": [
+    "第一个游览“猴子观海”。",
+    "第二个游览“阳关三叠”。",
+    "第三个游览“美人梳妆”。",
+    "第五个游览“妙笔生花”。",
+    "第六个游览“仙人晒靴”。"
+   ],
+   "optcols": "cols-2"
+  }
+ },
+ {
+  "sec": "09",
+  "secname": "逻辑 · 分析推理",
+  "a": 133,
+  "b": 133,
+  "year": 2025,
+  "orig": "47",
+  "kind": "分析推理",
+  "topic": "分析推理 · 队列排序",
+  "mode": "logic",
+  "payload": {
+   "no": 47,
+   "mod": "逻辑 · 逻辑推理",
+   "kind": "分析推理",
+   "topic": "分析推理 · 队列排序",
+   "note": "",
+   "stem": [
+    "某部甲、乙、丙、丁、戊、己、庚、辛 8 名官兵以一路纵队方式行进（先后顺序未必如此）。已知：甲之后有 3 名士兵；丙是士兵，其后有 2 名士兵；丁之前有 2 名军官，其后有 2 名士兵；己之后无士兵。"
+   ],
+   "ask": "根据以上信息，可以得出以下哪项？",
+   "opts": [
+    "乙是军官。",
+    "丁是军官。",
+    "戊是士兵。",
+    "己是军官。",
+    "8 人中有 5 名军官、3 名士兵。"
+   ],
+   "optcols": "cols-2"
+  }
+ }
+]
