@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-"""通用错题集生成器：把任意试卷的错题数据（JSON）排版成 A4 错题集 PDF。
+"""Generic mistake-book generator: lay out any exam's wrong questions (JSON) as an A4 PDF.
 
-一份试卷 = 一个 JSON 文件，结构见 docs/paper-format.md：
-  meta（书名、考试、试卷、页脚）
-  sections（题型 / 部分：标题、说明、题号范围、统一选项框）
-  questions（题目：题干、选项、条件、题组、图形、表格、可选答案）
+One paper = one JSON file (see docs/paper-format.md):
+  meta      book title, exam, paper source, footer
+  sections  parts of the paper: title, description, question range, rule box
+  questions items: stem, options, conditions, shared-material groups, figures, tables, optional answer
 
-用法：
-  python tools/book.py --paper guanzong-2025          # 读 papers/guanzong-2025.json
-  python tools/book.py --data papers/my-paper.json    # 任意路径
-  python tools/book.py --paper my-paper --out dist/我的错题集.pdf --no-redo
+Usage:
+  python tools/book.py --paper guanzong-2025          # reads papers/guanzong-2025.json
+  python tools/book.py --data papers/my-paper.json    # any path
+  python tools/book.py --paper my-paper --out dist/my-book.pdf --no-redo
 """
 import os
 import sys
@@ -19,6 +19,83 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paths import DIST, PAPERS, fix_fonts, out_dir, chromium_kwargs
+
+# ---------------------------------------------------------------------------
+# UI labels (English by default; a paper can set "lang": "zh" for Chinese chrome)
+# ---------------------------------------------------------------------------
+LABELS = {
+    "en": dict(
+        book="MISTAKE BOOK", book_size="30pt", stamp=["R", "E", "D", "O"],
+        default_exam="Exam mistake collection",
+        default_tagline="Wrong answers only · No answers inside · Room to redo",
+        meta_right="Mistake Book Generator · Wrong answers only · Room to redo",
+        contents="Contents", contents_en="CONTENTS",
+        question_nos="Questions {nos}", count_unit="questions",
+        howto_title="How to use this book",
+        steps=[
+            ("Redo first, look later",
+             "Cover the old marks, redo the question under time, and write your answer in “Redo answer”."),
+            ("Name the cause, not the feeling",
+             "Tick the closest one: Concept, Method, Calc, Careless, Speed, Guess. One cause per question."),
+            ("Correct in one line",
+             "Write the key step or the trap in “Correction” — don't copy a whole solution."),
+            ("Redo again next week",
+             "Tick the second circle in the Index; only then can you cross the question out."),
+        ],
+        quote="Mistakes are not a shame — they are a map.",
+        quote_by="— Get the ones you missed right, one more time.",
+        overview="Overview", overview_en="OVERVIEW",
+        lead_pool="{label} has {pool} questions in total. ",
+        lead_rest=("Filled numbers are the mistakes collected in this book; hollow ones are not included. "
+                   "Total <b>{total}</b> items: {groups}."),
+        legend_on="Collected", legend_off="Not included",
+        stat_note="Collected {n} questions: {split}.",
+        uncategorized="Uncategorized",
+        index="Index", index_en="INDEX",
+        index_lead="{n} items. Tick or date a circle each time you redo a question.",
+        th_no="No.", th_sec="Section", th_topic="Type / Topic", th_redo1="Redo ①", th_redo2="Redo ②",
+        th_total="Total",
+        q_unit="", group_unit="Set", note_prefix="Note · ",
+        shared="Shared material",
+        redo_answer="Redo answer", redo_date="Date", redo_time="Time", redo_min="min", redo_cause="Cause",
+        causes=["Concept", "Method", "Calc", "Careless", "Speed", "Guess"],
+        redo_fix="Correction",
+    ),
+    "zh": dict(
+        book="错题集", book_size="52pt", stamp=["错", "题", "重", "做"],
+        default_exam="试卷错题整理",
+        default_tagline="只收错题 · 不附答案 · 留白重做",
+        meta_right="错题集生成器 · 只收错题 · 留白重做",
+        contents="目录", contents_en="CONTENTS",
+        question_nos="第 {nos} 题", count_unit="题",
+        howto_title="怎么用这本错题集",
+        steps=[
+            ("先重做，再看别的", "遮住旧痕迹，按原题限时独立完成，把答案写进每题下方的「重做答案」。"),
+            ("写下错因，而不是感受", "勾选最贴近的一项：概念、方法、计算、审题、速度、蒙猜。一次只归一类。"),
+            ("用一句话订正", "在「订正」栏写下关键一步或易错点，不抄整段解析。"),
+            ("隔周再做一遍", "在「错题索引」里给第二次重做打勾；两次都对的题，才可以从这本册子里划掉。"),
+        ],
+        quote="错题不是耻辱，是地图。",
+        quote_by="—— 把错过的题，再做对一次。",
+        overview="错题地图", overview_en="OVERVIEW",
+        lead_pool="{label}共 {pool} 题。",
+        lead_rest="下图中实心题号为本次整理出的错题，空心为未收录。共 <b>{total}</b> 项：{groups}。",
+        legend_on="已收录错题", legend_off="未收录",
+        stat_note="共收录 {n} 题：{split}。",
+        uncategorized="未分类",
+        index="错题索引", index_en="INDEX",
+        index_lead="共 {n} 项。每重做一次，在对应圆圈内打勾或填日期。",
+        th_no="题号", th_sec="模块", th_topic="题型 / 考点", th_redo1="重做 ①", th_redo2="重做 ②",
+        th_total="合计",
+        q_unit="题", group_unit="题组", note_prefix="原批注 · ",
+        shared="共用材料",
+        redo_answer="重做答案", redo_date="日期", redo_time="用时", redo_min="min", redo_cause="错因",
+        causes=["概念", "方法", "计算", "审题", "速度", "蒙猜"],
+        redo_fix="订正",
+    ),
+}
+
+TXT = LABELS["en"]
 
 PAPER = {}
 SECTIONS = []
@@ -34,7 +111,7 @@ def fmt_no(no):
 
 
 def q_nos(q):
-    """一道题（或题组）包含的题号列表。"""
+    """Question numbers contained in a question (or group)."""
     if q.get("subs"):
         return [s["no"] for s in q["subs"]]
     return [q.get("no")]
@@ -50,18 +127,17 @@ def opts_block(opts, cols="cols-1"):
 
 
 def redo_block():
-    causes = ["概念", "方法", "计算", "审题", "速度", "蒙猜"]
-    cbs = "".join(f'<span class="cb">{c}</span>' for c in causes)
+    cbs = "".join(f'<span class="cb">{c}</span>' for c in TXT["causes"])
     return f'''
     <div class="redo">
       <div class="redo-line">
-        <span class="rd"><span class="k">重做答案</span><span class="blank" style="width:15mm"></span></span>
-        <span class="rd"><span class="k">日期</span><span class="blank" style="width:13mm"></span></span>
-        <span class="rd"><span class="k">用时</span><span class="blank" style="width:8mm"></span><span class="k2">min</span></span>
-        <span class="rd causes"><span class="k">错因</span>{cbs}</span>
+        <span class="rd"><span class="k">{TXT["redo_answer"]}</span><span class="blank" style="width:15mm"></span></span>
+        <span class="rd"><span class="k">{TXT["redo_date"]}</span><span class="blank" style="width:13mm"></span></span>
+        <span class="rd"><span class="k">{TXT["redo_time"]}</span><span class="blank" style="width:8mm"></span><span class="k2">{TXT["redo_min"]}</span></span>
+        <span class="rd causes"><span class="k">{TXT["redo_cause"]}</span>{cbs}</span>
       </div>
       <div class="redo-line">
-        <span class="rd grow"><span class="k">订正</span><span class="blank grow"></span></span>
+        <span class="rd grow"><span class="k">{TXT["redo_fix"]}</span><span class="blank grow"></span></span>
       </div>
     </div>'''
 
@@ -76,7 +152,7 @@ def tags_html(q, sec):
     if q.get("topic") and q["topic"] != t:
         out.append(f'<span class="tag tag-topic">{q["topic"]}</span>')
     if q.get("note"):
-        out.append(f'<span class="tag tag-note">原批注 · {q["note"]}</span>')
+        out.append(f'<span class="tag tag-note">{TXT["note_prefix"]}{q["note"]}</span>')
     return "".join(out)
 
 
@@ -108,7 +184,7 @@ def card(q, sec, redo=True):
     return f'''
 <article class="q">
   <div class="q-head">
-    <div class="q-no"><span class="n">{fmt_no(q.get("no"))}</span><span class="u">题</span></div>
+    <div class="q-no"><span class="n">{fmt_no(q.get("no"))}</span><span class="u">{TXT["q_unit"]}</span></div>
     <div class="q-tags">{tags_html(q, sec)}</div>
   </div>
   <div class="q-content">{fig}{body}</div>
@@ -142,10 +218,10 @@ def group_card(g, sec, redo=True):
     return f'''
 <article class="q q-group">
   <div class="q-head">
-    <div class="q-no"><span class="n">{g.get("no", "")}</span><span class="u">题组</span></div>
+    <div class="q-no"><span class="n">{g.get("no", "")}</span><span class="u">{TXT["group_unit"]}</span></div>
     <div class="q-tags">{tags_html(g, sec)}</div>
   </div>
-  <div class="shared"><div class="shared-tag">共用材料</div>{shared}</div>
+  <div class="shared"><div class="shared-tag">{TXT["shared"]}</div>{shared}</div>
   {''.join(subs)}
 </article>'''
 
@@ -167,7 +243,8 @@ def idx_rows_html():
     return "\n".join(rows)
 
 
-def sec_head(idx, en, title, desc, count, unit="题"):
+def sec_head(idx, en, title, desc, count, unit=None):
+    unit = TXT["count_unit"] if unit is None else unit
     return f'''
 <header class="sec-head">
   <div class="sec-index">{idx}</div>
@@ -181,21 +258,22 @@ def sec_head(idx, en, title, desc, count, unit="题"):
 
 
 # ---------------------------------------------------------------------------
-# 数据归一化
+# Normalization
 # ---------------------------------------------------------------------------
 def normalize(paper):
-    global PAPER, SECTIONS, BY_ID, QUESTIONS, INDEX_ROWS, WRONG, STAT_GROUPS
+    global PAPER, SECTIONS, BY_ID, QUESTIONS, INDEX_ROWS, WRONG, STAT_GROUPS, TXT
 
     PAPER = dict(paper)
+    TXT = LABELS.get(paper.get("lang") or "en", LABELS["en"])
     SECTIONS = []
     BY_ID = {}
     for i, s in enumerate(paper.get("sections") or []):
         s = dict(s)
         s.setdefault("id", f"s{i+1}")
-        s.setdefault("title", f"第 {i+1} 部分")
+        s.setdefault("title", f"Part {i+1}")
         s.setdefault("short", s["title"])
         s.setdefault("en", "")
-        s.setdefault("desc", "共 {n} 题。")
+        s.setdefault("desc", "Collected: {n} questions.")
         SECTIONS.append(s)
         BY_ID[s["id"]] = s
 
@@ -205,16 +283,16 @@ def normalize(paper):
         sec_id = q.get("section")
         if sec_id is None:
             if not SECTIONS:
-                raise ValueError("试卷缺少 sections，且题目没有 section 字段")
+                raise ValueError("Paper has no sections and the question has no section field")
             sec_id = SECTIONS[0]["id"]
         q["section"] = sec_id
         if sec_id not in BY_ID:
-            s = dict(id=sec_id, title=str(sec_id), short=str(sec_id), en="", desc="共 {n} 题。")
+            s = dict(id=sec_id, title=str(sec_id), short=str(sec_id), en="", desc="Collected: {n} questions.")
             SECTIONS.append(s)
             BY_ID[sec_id] = s
         QUESTIONS.append(q)
 
-    # 按 sections 顺序、题号顺序排列
+    # Sort by section order, then by question number
     order = {s["id"]: i for i, s in enumerate(SECTIONS)}
     QUESTIONS.sort(key=lambda q: (order.get(q["section"], 999),
                                   q_nos(q)[0] if isinstance(q_nos(q)[0], int) else 0))
@@ -239,21 +317,24 @@ def normalize(paper):
 
 
 def _nos_text(nos):
-    return "、".join(fmt_no(n) for n in nos)
+    if TXT is LABELS["zh"]:
+        return "、".join(fmt_no(n) for n in nos)
+    return ", ".join(fmt_no(n) for n in nos)
 
 
 # ---------------------------------------------------------------------------
-# 页面拼装
+# Page assembly
 # ---------------------------------------------------------------------------
 def build_html(paper, redo=True):
     normalize(paper)
     meta = PAPER
+    zh = TXT is LABELS["zh"]
     big = str(meta.get("big") or meta.get("year") or "")
-    title = meta.get("title") or (f"{big} 错题集".strip())
-    exam = meta.get("exam") or "试卷错题整理"
+    title = meta.get("title") or (f"{big} 错题集".strip() if zh else f"{big} Mistake Book".strip())
+    exam = meta.get("exam") or TXT["default_exam"]
     source = meta.get("paper") or ""
     subtitle = meta.get("subtitle") or exam
-    tagline = meta.get("tagline") or "只收错题 · 不附答案 · 留白重做"
+    tagline = meta.get("tagline") or TXT["default_tagline"]
     date = meta.get("date") or ""
     footer = meta.get("footer") or title
 
@@ -265,6 +346,7 @@ def build_html(paper, redo=True):
         return sum(sec_count.get(sid, 0) for sid in g["sections"])
 
     big_size = "150pt" if len(big) <= 4 else ("92pt" if len(big) <= 8 else "60pt")
+    stamp = "".join(f"<span>{c}</span>" for c in TXT["stamp"])
 
     stat_html = "".join(
         f'<div class="cv-stat"><b>{group_count(g)}</b><span>{g["name"]}</span></div>' for g in STAT_GROUPS[:3])
@@ -277,8 +359,8 @@ def build_html(paper, redo=True):
   <div class="cv-mid">
     <div class="cv-year" style="font-size:{big_size}">{big}</div>
     <div class="cv-title-row">
-      <h1 class="cv-title">错题集</h1>
-      <div class="cv-stamp"><span>错</span><span>题</span><span>重</span><span>做</span></div>
+      <h1 class="cv-title" style="font-size:{TXT["book_size"]}">{TXT["book"]}</h1>
+      <div class="cv-stamp">{stamp}</div>
     </div>
     <div class="cv-sub">{subtitle}</div>
     <div class="cv-sub2">{tagline}</div>
@@ -286,11 +368,11 @@ def build_html(paper, redo=True):
   <div class="cv-bottom">
     <div class="cv-stats">
       {stat_html}
-      <div class="cv-stat cv-stat-total"><b>{total}</b><span>合计</span></div>
+      <div class="cv-stat cv-stat-total"><b>{total}</b><span>{TXT["th_total"]}</span></div>
     </div>
     <div class="cv-meta">
       <span>{source + "　" if source else ""}{date}</span>
-      <span>错题集生成器 · 只收错题 · 留白重做</span>
+      <span>{TXT["meta_right"]}</span>
     </div>
   </div>
 </section>'''
@@ -303,32 +385,32 @@ def build_html(paper, redo=True):
         toc_rows.append(f'''
     <div class="toc-row">
       <span class="toc-no">{i:02d}</span>
-      <div class="toc-body"><div class="toc-name">{s["title"]}</div><div class="toc-desc">第 {_nos_text(nos)} 题</div></div>
-      <span class="toc-count"><b>{sec_count[s["id"]]}</b> 题</span>
+      <div class="toc-body"><div class="toc-name">{s["title"]}</div><div class="toc-desc">{TXT["question_nos"].format(nos=_nos_text(nos))}</div></div>
+      <span class="toc-count"><b>{sec_count[s["id"]]}</b> {TXT["count_unit"]}</span>
     </div>''')
+    steps_html = "".join(
+        f'<div class="step"><span class="sn">{i}</span><div><b>{t}</b><p>{p}</p></div></div>'
+        for i, (t, p) in enumerate(TXT["steps"], 1))
     toc = f'''
 <section class="page toc-page">
-  <div class="pt-head"><h1 class="page-title">目录</h1><span class="pt-en">CONTENTS</span></div>
+  <div class="pt-head"><h1 class="page-title">{TXT["contents"]}</h1><span class="pt-en">{TXT["contents_en"]}</span></div>
   <div class="toc">{''.join(toc_rows)}
   </div>
 
   <div class="howto">
-    <div class="howto-title">怎么用这本错题集</div>
+    <div class="howto-title">{TXT["howto_title"]}</div>
     <div class="howto-grid">
-      <div class="step"><span class="sn">1</span><div><b>先重做，再看别的</b><p>遮住旧痕迹，按原题限时独立完成，把答案写进每题下方的「重做答案」。</p></div></div>
-      <div class="step"><span class="sn">2</span><div><b>写下错因，而不是感受</b><p>勾选最贴近的一项：概念、方法、计算、审题、速度、蒙猜。一次只归一类。</p></div></div>
-      <div class="step"><span class="sn">3</span><div><b>用一句话订正</b><p>在「订正」栏写下关键一步或易错点，不抄整段解析。</p></div></div>
-      <div class="step"><span class="sn">4</span><div><b>隔周再做一遍</b><p>在「错题索引」里给第二次重做打勾；两次都对的题，才可以从这本册子里划掉。</p></div></div>
+      {steps_html}
     </div>
   </div>
 
   <div class="toc-quote">
-    <p>错题不是耻辱，是地图。</p>
-    <span>—— 把错过的题，再做对一次。</span>
+    <p>{TXT["quote"]}</p>
+    <span>{TXT["quote_by"]}</span>
   </div>
 </section>'''
 
-    # 错题地图：每个 section 一行（题号多时折成多行）
+    # Overview map: one row per section (wraps when there are many question numbers)
     map_rows = []
     for s in SECTIONS:
         qs = sec_qs[s["id"]]
@@ -341,7 +423,7 @@ def build_html(paper, redo=True):
         if not nums or len(nums) != len(nos):
             chips = "".join(f'<span class="cell on">{n}</span>' for n in nos)
             map_rows.append(
-                f'<div class="map-row"><div class="map-label"><b>{s["title"]}</b><em>共 {len(nos)} 题</em></div>'
+                f'<div class="map-row"><div class="map-label"><b>{s["title"]}</b><em>{len(nos)}</em></div>'
                 f'<div class="cells" style="grid-template-columns:repeat({min(len(nos), 15)},1fr)">{chips}</div></div>')
             continue
         rng = s.get("range") or [min(nums), max(nums)]
@@ -375,9 +457,9 @@ def build_html(paper, redo=True):
         types = Counter()
         for q in gqs:
             if q.get("subs"):
-                types[q.get("type") or "未分类"] += len(q["subs"])
+                types[q.get("type") or TXT["uncategorized"]] += len(q["subs"])
             else:
-                types[q.get("type") or "未分类"] += 1
+                types[q.get("type") or TXT["uncategorized"]] += 1
         bars = ""
         if len(types) > max(1, len(gsecs)):
             max_bar = max(types.values()) or 1
@@ -386,8 +468,10 @@ def build_html(paper, redo=True):
                 for k, v in types.most_common()) + "</div>"
             note = ""
         else:
-            note = f'<p class="sc-note">共收录 {n_items} 题：' + "、".join(
-                f'{s.get("short", s["title"])} {sec_count.get(s["id"], 0)} 题' for s in gsecs) + "。</p>"
+            sep = "、" if zh else ", "
+            note = '<p class="sc-note">' + TXT["stat_note"].format(
+                n=n_items,
+                split=sep.join(f'{s.get("short", s["title"])} {sec_count.get(s["id"], 0)}' for s in gsecs)) + "</p>"
         stat_cards.append(f'''
     <div class="stat-card">
       <div class="sc-title">{g["name"]} <em>{n_items}</em></div>
@@ -397,18 +481,20 @@ def build_html(paper, redo=True):
     grid_cls = "stats-grid" if len(stat_cards) != 1 else "stats-grid single"
 
     pool = PAPER.get("pool")
-    lead = (f'{meta.get("paper_label") or (big + " 年")}共 {pool} 题。' if pool else "")
-    lead += f'下图中实心题号为本次整理出的错题，空心为未收录。共 <b>{total}</b> 项'
-    lead += "：" + "、".join(f'{g["name"]} {group_count(g)} 题' for g in STAT_GROUPS) + "。"
+    label = meta.get("paper_label") or (f"{big} 年" if zh else big)
+    lead = TXT["lead_pool"].format(label=label, pool=pool) if pool else ""
+    gsep = "、" if zh else ", "
+    groups_txt = gsep.join(f'{g["name"]} {group_count(g)}' for g in STAT_GROUPS)
+    lead += TXT["lead_rest"].format(total=total, groups=groups_txt)
 
     map_page = f'''
 <section class="page map-page">
-  <div class="pt-head"><h1 class="page-title">错题地图</h1><span class="pt-en">OVERVIEW</span></div>
+  <div class="pt-head"><h1 class="page-title">{TXT["overview"]}</h1><span class="pt-en">{TXT["overview_en"]}</span></div>
   <p class="lead">{lead}</p>
 
   <div class="map">
     {''.join(map_rows)}
-    <div class="legend"><span class="lg on"></span>已收录错题<span class="lg"></span>未收录</div>
+    <div class="legend"><span class="lg on"></span>{TXT["legend_on"]}<span class="lg"></span>{TXT["legend_off"]}</div>
   </div>
 
   <div class="{grid_cls}">{''.join(stat_cards)}
@@ -417,10 +503,10 @@ def build_html(paper, redo=True):
 
     index_page = f'''
 <section class="page index-page">
-  <div class="pt-head"><h1 class="page-title">错题索引</h1><span class="pt-en">INDEX</span></div>
-  <p class="lead">共 {len(INDEX_ROWS)} 项。每重做一次，在对应圆圈内打勾或填日期。</p>
+  <div class="pt-head"><h1 class="page-title">{TXT["index"]}</h1><span class="pt-en">{TXT["index_en"]}</span></div>
+  <p class="lead">{TXT["index_lead"].format(n=len(INDEX_ROWS))}</p>
   <table class="idx">
-    <thead><tr><th class="c1">题号</th><th class="c2">模块</th><th class="c3">题型 / 考点</th><th class="c4">重做 ①</th><th class="c4">重做 ②</th></tr></thead>
+    <thead><tr><th class="c1">{TXT["th_no"]}</th><th class="c2">{TXT["th_sec"]}</th><th class="c3">{TXT["th_topic"]}</th><th class="c4">{TXT["th_redo1"]}</th><th class="c4">{TXT["th_redo2"]}</th></tr></thead>
     <tbody>
 {idx_rows_html()}
     </tbody>
@@ -449,7 +535,7 @@ def build_html(paper, redo=True):
 </section>''')
 
     return f'''<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{'zh-CN' if zh else 'en'}">
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
@@ -466,7 +552,7 @@ def build_html(paper, redo=True):
 
 
 # ---------------------------------------------------------------------------
-# 渲染 PDF
+# Render to PDF
 # ---------------------------------------------------------------------------
 def render(out_html, out_pdf, footer_text):
     from playwright.sync_api import sync_playwright
@@ -492,19 +578,19 @@ def render(out_html, out_pdf, footer_text):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="通用错题集生成器：任意试卷 JSON → A4 错题集 PDF")
-    ap.add_argument("--data", help="试卷 JSON 路径（任意位置）")
-    ap.add_argument("--paper", "--year", dest="paper", help="试卷名：读取 papers/<name>.json")
-    ap.add_argument("--out", help="输出 PDF 路径（默认 dist/<书名>.pdf）")
-    ap.add_argument("--title", help="覆盖书名")
-    ap.add_argument("--no-redo", action="store_true", help="不排每题下方的重做 / 订正栏")
+    ap = argparse.ArgumentParser(description="Generic mistake-book generator: any paper JSON -> A4 PDF")
+    ap.add_argument("--data", help="path to a paper JSON file")
+    ap.add_argument("--paper", "--year", dest="paper", help="paper name: reads papers/<name>.json")
+    ap.add_argument("--out", help="output PDF path (default: dist/<title>.pdf)")
+    ap.add_argument("--title", help="override the book title")
+    ap.add_argument("--no-redo", action="store_true", help="do not print the redo / correction block under each question")
     a = ap.parse_args()
     if not a.data:
         if not a.paper:
-            ap.error("需要 --paper 或 --data")
+            ap.error("either --paper or --data is required")
         p = os.path.join(PAPERS, a.paper if a.paper.endswith(".json") else a.paper + ".json")
         if not os.path.exists(p):
-            ap.error(f"找不到 {p}")
+            ap.error(f"not found: {p}")
         a.data = p
     raw = json.load(open(a.data, encoding="utf-8"))
     if a.title:
@@ -512,7 +598,7 @@ def main():
     html, footer = build_html(raw, redo=not a.no_redo)
     stem = os.path.splitext(os.path.basename(a.data))[0]
     work = out_dir("book_" + stem)
-    out_html = os.path.join(work, "错题集.html")
+    out_html = os.path.join(work, "book.html")
     out_pdf = a.out or os.path.join(DIST, f"{raw.get('title') or stem}.pdf")
     os.makedirs(os.path.dirname(os.path.abspath(out_pdf)), exist_ok=True)
     open(out_html, "w", encoding="utf-8").write(fix_fonts(html))
@@ -640,7 +726,7 @@ p{margin:0;}
 .sc-split span{display:block; font-family:var(--sans); font-size:7.6pt; color:var(--muted); margin-top:1.2mm; line-height:1.5;}
 .sc-note{font-size:8.2pt; line-height:1.75; color:var(--ink2); margin-top:3.2mm; text-align:justify;}
 .bar-row{display:flex; align-items:center; margin-bottom:1.8mm; font-family:var(--sans); font-size:7.6pt;}
-.bl{width:15mm; flex:none; color:var(--ink2);}
+.bl{min-width:15mm; max-width:32mm; flex:none; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .bar{flex:1; height:2.4mm; background:#f0e9db; margin:0 2.4mm; border-radius:2mm; overflow:hidden;}
 .bar i{display:block; height:100%; background:var(--red); opacity:.85; border-radius:2mm;}
 .bv{width:4mm; text-align:right; font-family:var(--num); font-size:8.4pt; color:var(--ink);}

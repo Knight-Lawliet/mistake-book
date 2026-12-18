@@ -1,157 +1,169 @@
-# 错题集生成器 · AI 错题整理与自动排版
+# Mistake Book · AI mistake collection & print-ready PDF generator
 
-> 拍下错题，交给 AI，一键排成一本可打印、可重做的错题集 —— **不限于管综，任何试卷、任何科目都能用**。
+> Turn photos of your wrong answers into a printable, redo-friendly mistake book with AI — **for any exam, any subject**. Bilingual: English and Chinese.
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Playwright](https://img.shields.io/badge/Playwright-Chromium-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/python/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## 这是什么
+## What is this
 
-一套通用的「错题 → 错题集」工具链，适用于考研各科、四六级、法考、CPA、期末、竞赛等任何笔试：
+A subject-agnostic toolchain that turns **wrong-answer photos** into a **print-ready A4 mistake book**. It works for postgraduate entrance exams, CET-4/6, bar exams, CPA, finals, contests — anything with a written paper.
 
-1. **上传错题照片**：把批改过的试卷、练习册、错题本拍下来；
-2. **AI 提取成结构化数据**：按 [`prompts/01-extract-questions.md`](prompts/01-extract-questions.md) 的提示词，多模态 AI 判断哪些是错题，逐题抄录题干、材料、选项、表格、图形，按试卷实际结构划分板块并标注题型 / 考点，输出一份**试卷 JSON**；
-3. **AI 写答案解析（可选）**：按 [`prompts/02-write-answers.md`](prompts/02-write-answers.md) 让 AI 逐题写「答案 + 要点 + 解析 + 通法 + 示意图」，写回题目；
-4. **一键排版**：`tools/book.py` 把 JSON 排成 A4 错题集 PDF——封面、目录、错题地图、错题索引、分板块题卡（留白重做），**不含答案**。
+1. **Upload photos** of graded papers, workbooks, or your mistake notebook.
+2. **AI extracts structured data**: using [`prompts/01-extract-questions.md`](prompts/01-extract-questions.md), a multimodal AI decides which questions were wrong, transcribes stems / materials / options / tables / figures, splits the paper into its real sections, tags each question with type and topic, and outputs one **paper JSON**.
+3. **AI writes the explanations (optional)**: [`prompts/02-write-answers.md`](prompts/02-write-answers.md) produces answer + key point + full analysis + general method + optional SVG figure for every question, stored in each question's `answer` field.
+4. **One-command layout**: `tools/book.py` renders the JSON into an A4 PDF — cover, contents, overview map, index, and question cards with room to redo. **No answers inside.**
 
-仓库内置 **199 管综 2017–2025 五年 133 题** 的示例数据（`papers/guanzong-*.json`）与成品预览；`legacy/guanzong/` 额外保留了管综精修版脚本（合订做题版、答案册、黑白打印装订版）。
+Built-in examples: five years of China's 199 Management Joint Exam (2017–2025, 133 questions) in `papers/guanzong-*.json`, plus a non-Chinese-subject demo in `papers/demo-english.json`. `legacy/guanzong/` keeps the refined Chinese-only builders (combined workbook, answer key, black-and-white print edition).
 
-## 成品预览（示例：管综）
+## Preview
 
-| 封面（任意科目自动生成） | 题卡：选择题 / 条件题 / 材料题组 |
+| Cover (generated from any paper) | Question cards: multiple choice / conditions / shared-material set |
 |---|---|
-| ![封面](docs/preview/year-cover.png) | ![题卡](docs/preview/workbook-page.png) |
+| ![Cover](docs/preview/year-cover.png) | ![Cards](docs/preview/workbook-page.png) |
 
-| 答案册（详解 + 通法，管综精修版） | 黑白打印成册版（双面装订，管综精修版） |
+| Answer key (explanations + methods, legacy preset) | Black-and-white print edition (legacy preset) |
 |---|---|
-| ![答案册](docs/preview/answer-key-page.png) | ![黑白版](docs/preview/bw-page.png) |
+| ![Answer key](docs/preview/answer-key-page.png) | ![B&W](docs/preview/bw-page.png) |
 
-## 工作流
+## Workflow
 
 ```mermaid
 flowchart LR
-  A[错题照片<br/>任意考试 / 科目] --> B["AI 提取<br/>prompts/01-extract-questions.md"]
-  B --> C["papers/&lt;名字&gt;.json"]
-  C --> D["AI 写解析（可选）<br/>prompts/02-write-answers.md"]
-  C --> E["排版 tools/book.py"]
+  A["Wrong-answer photos<br/>(any exam, any subject)"] --> B["AI extraction<br/>prompts/01-extract-questions.md"]
+  B --> C["papers/&lt;name&gt;.json"]
+  C --> D["AI explanations (optional)<br/>prompts/02-write-answers.md"]
+  C --> E["Layout<br/>tools/book.py"]
   D --> E
-  E --> F["dist/&lt;书名&gt;.pdf"]
+  E --> F["dist/&lt;title&gt;.pdf"]
 ```
 
-## 支持的内容形态
+## What it can typeset
 
-与科目无关，`tools/book.py` 只认字段：
+`tools/book.py` only looks at fields, so it is not tied to any subject:
 
-| 形态 | 写法 | 排版效果 |
+| Content shape | How to write it | Result |
 |---|---|---|
-| 单项选择题 | `options`（2–8 个）+ `optcols` | 自动加 A/B/C… 字母，可按 1–5 列排 |
-| 多项选择 / 判断 | 同上（选项数任意） | 同上 |
-| 条件 / 分项题 | `conds` | 渲染成（1）（2）… 条件块 |
-| 材料 + 提问 | `stem`（多段数组）+ `ask` | 材料分段，提问单独加粗 |
-| 共用材料题组 | `shared` + `subs` | 一张题组卡，多个小题各自带重做栏 |
-| 填空 / 简答 / 论述 | 不写 `options` | 无选项无涂点，只留重做 / 订正栏 |
-| 表格 / 图形 | `extra`（HTML 表格）/ `fig`（内联 SVG） | 表格、示意图直接排进题卡 |
-| 板块统一说明 | `section.rule` | 板块开头放 A–E 定义、评分说明等 |
+| Single-choice question | `options` (2–8 items) + `optcols` | Auto A/B/C… labels, 1–5 columns |
+| Multi-select / true-false | same as above | same |
+| Condition / sub-item question | `conds` | Rendered as a （1）（2）… block |
+| Material + question | `stem` (array of paragraphs) + `ask` | Paragraphs, bold question line |
+| Shared-material set | `shared` + `subs` | One group card, each sub-question with its own redo block |
+| Fill-in / short answer / essay | no `options` | No options or bubbles, redo block only |
+| Table / figure | `extra` (HTML table) / `fig` (inline SVG) | Tables and diagrams inside the card |
+| Section-level note | `section.rule` | Box at the start of the section (e.g. A–E definitions) |
 
-每道题下方都有「重做答案 / 日期 / 用时 / 错因（概念·方法·计算·审题·速度·蒙猜）/ 订正」栏；可用 `--no-redo` 关掉。
+Every card ends with a **Redo answer / Date / Time / Cause (Concept · Method · Calc · Careless · Speed · Guess) / Correction** block — or pass `--no-redo` to omit it.
 
-## 快速开始
+## Quick start
 
 ```bash
-# 1. 安装依赖
+# 1. Install dependencies
 pip install -r requirements.txt
 playwright install chromium
 
-# 2. 字体（装进系统字体目录，或用 GZ_FONT_DIR 指向字体所在目录）
-#    需要 Noto Serif SC、Noto Sans SC（可变字体 TTF）与 Source Han Sans CN（页脚用）
+# 2. Fonts (install into the system font folder, or point GZ_FONT_DIR to a folder)
+#    Needs Noto Serif SC, Noto Sans SC (variable TTF) and Source Han Sans CN (for the footer)
 
-# 3. 生成（以内置的 2025 管综示例为例）
+# 3. Generate (built-in 2025 example)
 python tools/book.py --paper guanzong-2025     # -> dist/2025管综错题集.pdf
-python tools/check.py                          # 校验 papers/ 下全部试卷 JSON
+python tools/check.py                          # validate every paper JSON in papers/
+
+# English demo paper
+python tools/book.py --paper demo-english      # -> dist/2025 English I Mistake Book (demo).pdf
 ```
 
-也可 `make book PAPER=guanzong-2025`、`make check`。
+Or `make book PAPER=guanzong-2025`, `make check`.
 
-可选环境变量：
+Environment variables:
 
-| 变量 | 作用 |
+| Variable | Purpose |
 |---|---|
-| `GZ_FONT_DIR` | 字体目录（默认 `C:/Windows/Fonts`） |
-| `GZ_CHROMIUM` | 指定本机已有的 Chromium 可执行文件（默认用 `playwright install` 的浏览器） |
+| `GZ_FONT_DIR` | Font folder (default `C:/Windows/Fonts`) |
+| `GZ_CHROMIUM` | Path to an existing Chromium executable (default: the browser installed by `playwright install`) |
 
-## 用 AI 整理自己的错题（任意科目）
+## Build your own mistake book (any subject)
 
-1. **拍照**：把错题按题号顺序拍清楚（照片只留在本地，`photos/` 已加入 `.gitignore`）。
-2. **提取**：打开任意支持图片的多模态 AI，复制 [`prompts/01-extract-questions.md`](prompts/01-extract-questions.md) 的提示词，上传照片，告诉 AI 科目 / 试卷来源，得到试卷 JSON，保存为 `papers/my-paper.json`。
-3. **写解析（可选）**：用 [`prompts/02-write-answers.md`](prompts/02-write-answers.md) 让 AI 逐题写答案与解析，填进各题的 `answer` 字段。
-4. **自检**：`python tools/check.py papers/my-paper.json`。
-5. **出书**：`python tools/book.py --paper my-paper` → `dist/<书名>.pdf`，打印即可。
+1. **Take photos** of your wrong questions in question-number order (photos stay local; `photos/` is in `.gitignore`).
+2. **Extract**: open any multimodal AI, paste the prompt from [`prompts/01-extract-questions.md`](prompts/01-extract-questions.md) (Chinese version: [`prompts/zh/01-extract-questions.md`](prompts/zh/01-extract-questions.md)), upload the photos, tell it the exam / subject, and save the returned JSON as `papers/my-paper.json`.
+3. **Explain (optional)**: use [`prompts/02-write-answers.md`](prompts/02-write-answers.md) to fill each question's `answer` field.
+4. **Validate**: `python tools/check.py papers/my-paper.json`.
+5. **Build**: `python tools/book.py --paper my-paper` → `dist/<title>.pdf`. Print and redo.
 
-## 仓库结构
+## Repository layout
 
 ```text
 .
-├─ prompts/                    AI 提示词：提取错题（任意科目）、写答案解析
-├─ papers/                     通用试卷 JSON（内置示例：guanzong-2017 … 2025）
+├─ prompts/                    AI prompts: extract questions, write explanations
+│  └─ zh/                      Chinese versions of both prompts
+├─ papers/                     Paper JSON (examples: guanzong-2017 … 2025, demo-english)
 ├─ tools/
-│  ├─ book.py                  通用错题集生成器：任意试卷 JSON → A4 错题集 PDF
-│  ├─ check.py                 试卷 JSON 自检
-│  └─ paths.py                 路径与字体配置（环境变量可覆盖）
+│  ├─ book.py                  Generic generator: any paper JSON -> A4 mistake book PDF
+│  ├─ check.py                 Paper JSON validator
+│  └─ paths.py                 Paths & fonts (overridable via environment variables)
 ├─ docs/
-│  ├─ paper-format.md          试卷 JSON 字段说明
-│  └─ preview/                 README 预览图
-├─ legacy/guanzong/            管综精修版（专用脚本，见下）
-├─ build/                      中间产物（HTML、pass1 PDF，不入库）
-├─ dist/                       成品 PDF（不入库）
-└─ photos/                     原始错题照片（不入库）
+│  ├─ paper-format.md          Paper JSON schema
+│  └─ preview/                 Preview images for this README
+├─ legacy/guanzong/            Refined Chinese-only preset (see below)
+├─ build/                      Intermediate files (HTML, pass-1 PDF; not tracked)
+├─ dist/                       Output PDFs (not tracked)
+└─ photos/                     Raw photos (not tracked)
 ```
 
-## 试卷 JSON 格式
+## Paper JSON format
 
-一份试卷 = 一个 JSON 文件，字段说明与示例见 [`docs/paper-format.md`](docs/paper-format.md)。最小结构：
+One paper = one JSON file. Full schema and examples: [`docs/paper-format.md`](docs/paper-format.md). Minimal shape:
 
 ```json
 {
-  "title": "2025 考研英语一 错题集",
+  "title": "2025 English I Mistake Book",
   "big": "2025",
-  "exam": "考研英语（一）",
-  "paper": "2025 年全国硕士研究生招生考试",
+  "exam": "Postgraduate Entrance Exam · English I",
+  "paper": "2025 National Entrance Examination",
+  "lang": "en",
   "sections": [
-    {"id": "reading", "title": "阅读理解", "short": "阅读", "desc": "共 {n} 题。", "range": [21, 40], "optcols": "cols-1"}
+    {"id": "reading", "title": "Reading Comprehension", "short": "Reading",
+     "desc": "Collected: {n} questions.", "range": [21, 40], "optcols": "cols-1"}
   ],
   "questions": [
-    {"no": 21, "section": "reading", "type": "细节题", "topic": "阅读理解 · 细节",
-     "stem": ["第一段……"], "ask": "…?", "options": ["…", "…", "…", "…"]}
+    {"no": 21, "section": "reading", "type": "Detail question", "topic": "Reading · Detail",
+     "stem": ["Passage paragraph…"], "ask": "…?", "options": ["…", "…", "…", "…"]}
   ]
 }
 ```
 
-## 管综精修版（legacy）
+## Bilingual support
 
-`legacy/guanzong/` 保留了针对 199 管综五年数据（133 题）精修的脚本与原始数据，可复现 9 份成品——除单年错题集外，还有按题型分组乱序的合订做题版、逐题详解答案册，以及双面打印装订的黑白成册版：
+- **PDF chrome**: English by default. Set `"lang": "zh"` in a paper JSON to render Chinese labels (封面、目录、错题地图、重做栏 etc.). The built-in guanzong papers set `"lang": "zh"`; `demo-english.json` uses the default English UI.
+- **Prompts**: English in `prompts/`, Chinese in `prompts/zh/`.
+- **README / docs**: English.
+
+## Legacy guanzong preset (Chinese only)
+
+`legacy/guanzong/` keeps the refined builders and raw data for the 199 Management Joint Exam (five years, 133 questions). Besides the single-year book, they produce a combined workbook grouped by question type, a full answer key, and black-and-white print editions:
 
 ```bash
-python legacy/guanzong/year_2025.py            # 单年错题集（精修版）
-python legacy/guanzong/workbook.py             # 合订做题版：分组 → 乱序 → 两遍渲染
-python legacy/guanzong/finalize_workbook.py    # 合订版书签与元数据
-python legacy/guanzong/workbook_bw.py          # 做题版 · 黑白打印成册版（4 的倍数页 / 镜像装订边距 / 页脚）
-python legacy/guanzong/answer_key.py           # 答案册（详解 + 通法 + 81 张 SVG 图）
-python legacy/guanzong/answer_key_bw.py        # 答案册 · 黑白打印成册版
-python legacy/guanzong/import_to_papers.py     # 旧数据 → papers/guanzong-*.json
+python legacy/guanzong/year_2025.py            # single-year mistake book (refined)
+python legacy/guanzong/workbook.py             # combined workbook: group -> shuffle -> two-pass render
+python legacy/guanzong/finalize_workbook.py    # bookmarks & metadata
+python legacy/guanzong/workbook_bw.py          # workbook, B&W print edition (multiples of 4 pages, mirrored margins, footers)
+python legacy/guanzong/answer_key.py           # answer key (analysis + methods + 81 SVG figures)
+python legacy/guanzong/answer_key_bw.py        # answer key, B&W print edition
+python legacy/guanzong/import_to_papers.py     # legacy data -> papers/guanzong-*.json
 ```
 
-说明：通用引擎 `tools/book.py` 目前覆盖「单卷错题集」；合订做题版、答案册的通用化仍在进行，暂时以管综精修版保留。
+Note: the generic engine `tools/book.py` currently covers the single-paper mistake book; the combined workbook and answer key are still Chinese-only presets. Generic versions are the next step.
 
-## 技术栈
+## Tech stack
 
-- **AI**：多模态模型（按 `prompts/` 提示词完成识别、抄录、归类与解析撰写）
-- **排版**：手写 HTML + CSS，Playwright（Chromium）打印 A4 PDF
-- **后处理**：PyMuPDF（书签、元数据、页脚、镜像装订边距、补白页）、pypdfium2（取页码）、fontTools（页脚字体子集化）
-- **数据**：JSON，无数据库
+- **AI**: multimodal models (recognition, transcription, tagging and explanations follow the prompts in `prompts/`)
+- **Layout**: hand-written HTML + CSS, printed to A4 PDF by Playwright (Chromium)
+- **Post-processing**: PyMuPDF (bookmarks, metadata, footers, mirrored binding margins, padding pages), pypdfium2 (page lookup), fontTools (footer font subsetting)
+- **Data**: JSON, no database
 
-## 声明
+## License & disclaimer
 
-- 真题原文版权归原命题机构所有。本仓库的题目与解析仅用于个人学习、复习整理，**不得用于商业用途**；如有侵权请联系删除。
-- 原始错题照片与手写批改痕迹属于个人隐私，不随仓库发布（`photos/` 已在 `.gitignore` 中）。
-- 代码以 [MIT](LICENSE) 许可开源；题目内容与解析仅供学习交流。
+- Past exam texts remain the property of their original exam boards. The questions and explanations in this repository are for personal study only and **must not be used commercially**; contact the owner for removal if anything infringes.
+- Raw photos and handwritten marks are private and are not published (`photos/` is ignored).
+- Code is released under the [MIT](LICENSE) license; question content and explanations are for study and discussion only.

@@ -1,52 +1,72 @@
 {
  "id": "demo-english",
- "title": "2025 考研英语一 错题集（示例）",
+ "title": "2025 English I Mistake Book (demo)",
  "big": "2025",
- "exam": "考研英语（一）",
- "paper": "2025 年全国硕士研究生招生考试",
- "paper_label": "2025 年英语一",
- "subtitle": "阅读理解 · 翻译 · 写作 · 错题整理",
- "tagline": "只收错题 · 不附答案 · 留白重做",
+ "exam": "Postgraduate Entrance Exam · English I",
+ "paper": "2025 National Entrance Examination",
+ "paper_label": "2025 English I",
+ "subtitle": "Reading · Translation · Writing · Mistakes only",
+ "tagline": "Wrong answers only · No answers inside · Room to redo",
  "date": "2026.12.18",
- "footer": "2025 考研英语一 · 错题集",
+ "footer": "2025 English I · Mistake Book",
  "pool": 52,
  "sections": [
   {
    "id": "reading",
-   "title": "阅读理解 A 节",
-   "short": "阅读 A",
+   "title": "Reading Comprehension (Part A)",
+   "short": "Reading A",
    "en": "READING COMPREHENSION",
-   "desc": "共 {n} 题，每题 2 分。先看题干定位原文，再比对选项；错误选项常见「偷换概念、过度推断、无中生有」。",
-   "range": [21, 40],
+   "desc": "Collected: {n} questions, 2 points each. Locate the sentence first, then compare options.",
+   "range": [
+    21,
+    40
+   ],
    "optcols": "cols-1"
   },
   {
    "id": "translation",
-   "title": "翻译",
-   "short": "翻译",
+   "title": "Translation",
+   "short": "Translation",
    "en": "TRANSLATION",
-   "desc": "共 {n} 题，10 分。先划分句子结构，再调整语序，最后检查中文是否通顺。",
-   "range": [46, 46]
+   "desc": "Collected: {n} question, 10 points. Parse the sentence, reorder, then polish the Chinese.",
+   "range": [
+    46,
+    46
+   ]
   },
   {
    "id": "writing",
-   "title": "写作",
-   "short": "写作",
+   "title": "Writing",
+   "short": "Writing",
    "en": "WRITING",
-   "desc": "共 {n} 题，20 分。先列提纲再动笔，注意格式、衔接与字数。",
-   "range": [48, 48]
+   "desc": "Collected: {n} question, 20 points. Outline first, mind format, cohesion and word count.",
+   "range": [
+    48,
+    48
+   ]
   }
  ],
  "stats": [
-  {"name": "客观题", "sections": ["reading"]},
-  {"name": "主观题", "sections": ["translation", "writing"]}
+  {
+   "name": "Objective",
+   "sections": [
+    "reading"
+   ]
+  },
+  {
+   "name": "Subjective",
+   "sections": [
+    "translation",
+    "writing"
+   ]
+  }
  ],
  "questions": [
   {
    "no": 23,
    "section": "reading",
-   "type": "细节题",
-   "topic": "阅读理解 · 细节",
+   "type": "Detail question",
+   "topic": "Reading · Detail",
    "stem": [
     "Read the following passage and answer the question.",
     "For decades, urban planners treated parking as an afterthought: build the buildings first, then squeeze in spaces for cars. But a growing number of cities are now reversing the logic. By capping the number of parking spaces in new developments, they hope to make housing cheaper and streets more livable. Critics argue that drivers will simply circle the block, adding congestion and emissions. Early data from one pilot city, however, show that curb parking demand rose only modestly, while the share of trips made on foot and by bike climbed."
@@ -63,8 +83,8 @@
   {
    "no": 24,
    "section": "reading",
-   "type": "主旨题",
-   "topic": "阅读理解 · 主旨",
+   "type": "Main idea",
+   "topic": "Reading · Main idea",
    "stem": [
     "Read the following passage and answer the question.",
     "The pilot city's figures should be read with caution. A single year of data cannot settle a debate that turns on how people will change their habits over a decade. What the numbers do suggest, though, is that the choice between cars and everything else may be less fixed than planners once assumed."
@@ -81,17 +101,16 @@
   {
    "no": 46,
    "section": "translation",
-   "type": "翻译",
-   "topic": "长难句 · 定语从句",
+   "type": "Translation",
+   "topic": "Long sentence · Relative clause",
    "stem": "Translate the following text into Chinese. Write your translation on the answer sheet.",
-   "ask": "By capping the number of parking spaces in new developments, cities hope to make housing cheaper and streets more livable.",
-   "answer_type": "blank"
+   "ask": "By capping the number of parking spaces in new developments, cities hope to make housing cheaper and streets more livable."
   },
   {
    "no": 48,
    "section": "writing",
-   "type": "写作",
-   "topic": "应用文 · 建议信",
+   "type": "Writing",
+   "topic": "Practical writing · Letter of advice",
    "stem": [
     "Directions:",
     "Suppose your university is collecting students' suggestions on how to make the campus more bicycle-friendly. Write a letter to the university administration to",
@@ -100,5 +119,6 @@
     "Write about 100 words. Do not sign your own name at the end of the letter; use \"Li Ming\" instead."
    ]
   }
- ]
+ ],
+ "lang": "en"
 }

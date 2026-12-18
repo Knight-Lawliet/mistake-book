@@ -1,52 +1,52 @@
-# 提示词 02 · 让 AI 写答案、解析与题型通法（任意试卷 / 科目）
+# Prompt 02 · Let AI write answers, explanations and general methods (any exam, any subject)
 
-> 用途：把已整理好的试卷 JSON（或题目清单）交给 AI，逐题生成「答案 + 答案要点 + 解析 + 通法 + 可选配图」，写回每题的 `answer` 字段，供答案册 / 自检使用。
+> Purpose: give a paper JSON (or a list of questions) to an AI and get back, for every question, an answer + key point + full analysis + general method + optional figure, to store in each question's `answer` field.
 
-## 怎么用
+## How to use
 
-1. 把 `papers/<名字>.json` 中的题目（或按题号列出的题干 + 选项）和下面的提示词一起发给 AI，一次 10～25 题。
-2. 要求 AI 只输出 JSON；把结果填进对应题目的 `"answer"` 字段（或保存为单独文件，再合并）。
-3. 数学、逻辑、计算类题目建议让 AI 先独立推导 / 特值验算 / 穷举核对，并把存疑题目标出来人工复核。
+1. Send the questions from `papers/<name>.json` (or stems + options listed by number) together with the prompt below to an AI, 10–25 questions per batch.
+2. Ask for JSON only; paste each result into the matching question's `"answer"` field (or save separately and merge).
+3. For math / logic / calculation questions, ask the AI to solve independently and verify (substitute, test values, brute force); flag uncertain answers for manual review.
 
-## 提示词
+## Prompt
 
 ```text
-你是这门科目的辅导老师。请为下面每一道题写出答案与解析（科目、题型以题目内容为准，不限于选择题）。
+You are a tutor for this subject. Write the answer and a full explanation for every question below (the subject and question types follow the content; do not assume multiple choice).
 
-【一、输出格式】
-只输出一个 JSON 对象（不要解释文字，不要 markdown 代码块），键是题号（字符串），值是答案对象：
+[1. Output format]
+Output ONE JSON object only (no prose, no markdown fences). Keys are question numbers (strings); values are answer objects:
 
 {
   "1": {
     "ans": "E",
-    "why": "一句话答案要点（30 字以内）",
-    "analysis": "<p>第一部分：答案解析</p>",
-    "method": "第二部分：题型通法",
-    "fig": "<svg …>（可选）"
+    "why": "one-line key point (under 30 words)",
+    "analysis": "<p>Part 1: full analysis</p>",
+    "method": "Part 2: general method for this question type",
+    "fig": "<svg …> (optional)"
   }
 }
 
-【二、内容要求】
-1. ans：
-   - 选择题只写一个大写字母（A—E 或 A—D，以该题选项个数为准）；
-   - 填空题写最终答案（多个空用「；」分隔）；
-   - 简答 / 论述 / 计算题写参考答案要点（分条，控制在 80 字以内）。
-2. why：一句话说清「为什么是它 / 关键一步是什么」，如「5r/6，即 r − r/6（只排开下半球）」。
-3. analysis（第一部分 · 答案解析，约 300～700 字）：
-   - 写出完整推理 / 计算 / 论证链，不能只给结论；关键步骤用 <ul class="steps"><li>…</li></ul> 分条列出。
-   - 选择题最后加一个 <div class="tip"><b>易错：</b>…</div>，逐一说明其余选项错在哪，或最容易掉进的坑。
-   - 主观题最后加 <div class="tip"><b>得分点：</b>…</div>，列出阅卷看重的关键步骤 / 关键词。
-   - 可用标签：<p> <b> <i> <ul> <ol> <li> <sub> <sup> <div class="tip"> <br>。不要用 Markdown、LaTeX、$。
-4. method（第二部分 · 题型通法，约 150～400 字）：
-   - 用「识别信号 → 固定步骤 → 易错提醒」的结构，讲这一类题的通用做法，而不是重复本题过程。
-   - 纯文本或简单 HTML 均可，段落之间用换行分隔。
-5. fig（可选）：几何图、函数图、受力图、流程图、论证结构图、表格题等建议配一张内联 SVG 示意图：
-   <svg class="svg-fig" viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg">…</svg>，文字用 <text>，强调色用 #b13a2c，线条用 #222。
-   画不好就省略 fig，不要硬画。
+[2. Content requirements]
+1. ans:
+   - multiple choice: a single uppercase letter (A–E or A–D, matching the number of options);
+   - fill-in-the-blank: the final answer (separate multiple blanks with "; ");
+   - short answer / essay / calculation: the key points of a model answer (bulleted, under 80 words).
+2. why: one sentence explaining "why this one / what the key step is", e.g. "5r/6, i.e. r − r/6 (only the lower hemisphere displaces water)".
+3. analysis (Part 1 · full analysis, about 150–350 words):
+   - give the complete reasoning / calculation / argument chain, not just the conclusion; put key steps in <ul class="steps"><li>…</li></ul>.
+   - for multiple choice, end with <div class="tip"><b>Common trap:</b>…</div> explaining why the other options are wrong, or the easiest trap to fall into.
+   - for subjective questions, end with <div class="tip"><b>Marking points:</b>…</div> listing the steps / keywords examiners look for.
+   - allowed tags: <p> <b> <i> <ul> <ol> <li> <sub> <sup> <div class="tip"> <br>. No Markdown, no LaTeX, no $.
+4. method (Part 2 · general method, about 80–200 words):
+   - structure: "Signal → Fixed steps → Traps"; describe how to solve this whole class of questions, not a repeat of this question.
+   - plain text or simple HTML; separate paragraphs with newlines.
+5. fig (optional): for geometry, function graphs, free-body diagrams, flowcharts, argument maps, tables — add an inline SVG:
+   <svg class="svg-fig" viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg">…</svg>, labels as <text>, accent color #b13a2c, lines #222.
+   If you cannot draw it well, omit "fig"; do not force it.
 
-【三、准确性要求】
-1. 先独立求解，再用另一种方法核对（代入验算、特值、估算、量纲、边界情况）。
-2. 选择题要逐项判断：正确项给出理由，干扰项说明错因；多选题（若有多选）要明确全部正确项。
-3. 若对答案没有把握，不要编造：ans 写最佳判断，并在 why 末尾加「（存疑）」。
-4. 只输出给定题号的条目，不要多写、不要漏写。
+[3. Accuracy requirements]
+1. Solve independently first, then verify by another method (substitution, test values, estimation, units, boundary cases).
+2. For multiple choice, judge every option: justify the correct one and explain why each distractor is wrong; for multi-select questions list all correct options.
+3. If you are unsure, do not make things up: give your best answer and append "(unsure)" to "why".
+4. Output only the requested question numbers — no extras, no omissions.
 ```

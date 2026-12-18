@@ -2,17 +2,17 @@ PY ?= python
 PAPER ?= guanzong-2025
 YEAR ?= 2025
 
-.PHONY: book check legacy-year legacy-workbook legacy-key legacy-key-bw legacy-all clean
+.PHONY: book check legacy-year legacy-workbook legacy-workbook-bw legacy-key legacy-key-bw legacy-all clean
 
-# 通用引擎：任意试卷 JSON → 错题集 PDF
+# Generic engine: any paper JSON -> mistake book PDF
 book:
 	$(PY) tools/book.py --paper $(PAPER)
 
-# 校验 papers/ 下全部试卷 JSON
+# Validate every paper JSON in papers/
 check:
 	$(PY) tools/check.py
 
-# ---- 管综精修版（legacy，仅 199 管综示例数据） ----
+# ---- Guanzong preset (legacy, 199 Management Joint Exam data only) ----
 legacy-year:
 	$(PY) legacy/guanzong/year_$(YEAR).py
 

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""把 legacy/guanzong 下的管综旧数据（questions/*.py + answers + items.json）
-转换为通用试卷 JSON：papers/guanzong-<年份>.json（含题目、板块、答案解析）。
+"""Convert the legacy guanzong data (questions/*.py + answers + items.json)
+into generic paper JSON: papers/guanzong-<year>.json (questions, sections, answers).
 
-转换一次即可；之后通用生成器 tools/book.py 直接读 papers/*.json。
+Run once; afterwards tools/book.py reads papers/*.json directly.
 """
 import os
 import sys
@@ -100,7 +100,7 @@ def conv_group(g):
 
 
 def conv_single_group(g):
-    """只有 1 个小题的题组（如 2024 年第 55 题）：并入普通题，共用材料作为题干。"""
+    """A group with a single sub-question (e.g. Q55 in 2024): fold it into a normal question; shared material becomes the stem."""
     s = g["subs"][0]
     d = dict(no=s["no"], section="logic", type=g.get("kind") or "逻辑推理",
              topic=g.get("topic", ""), stem=g.get("shared", []),
@@ -130,7 +130,7 @@ def main():
         questions += [conv_logic(q) for q in mod.LOGIC]
         questions += [conv_group(g) if len(g["subs"]) > 1 else conv_single_group(g) for g in groups]
 
-        # 把答案解析挂到对应题目 / 小题上（按 items.json 的全册编号）
+        # Attach answers to the matching question / sub-question (by the combined numbering in items.json)
         n_ans = 0
         for it in items:
             if it["year"] != year:
@@ -151,6 +151,7 @@ def main():
 
         paper = dict(
             id=f"guanzong-{year}",
+            lang="zh",
             title=f"{year}管综错题集",
             big=str(year),
             exam="199 管理类联考 · 综合能力",
@@ -168,7 +169,7 @@ def main():
         )
         out = os.path.join(PAPERS, f"guanzong-{year}.json")
         json.dump(paper, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print(f"{year}: 题目 {len(questions)} 项，挂上答案 {n_ans} 条 -> {out}")
+        print(f"{year}: {len(questions)} questions, {n_ans} answers attached -> {out}")
 
 
 if __name__ == "__main__":

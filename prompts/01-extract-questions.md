@@ -1,105 +1,107 @@
-# 提示词 01 · 从错题照片提取题目（任意试卷 / 科目）
+# Prompt 01 · Extract questions from wrong-answer photos (any exam, any subject)
 
-> 用途：把错题照片（含红笔批改痕迹）交给多模态 AI，输出通用试卷 JSON `papers/<名字>.json`，再交给 `tools/book.py` 排版成错题集。
-> 适用于任何考试与科目：考研各科、四六级、法考、CPA、期末、竞赛、驾考……结构由 AI 按试卷实际情况划分。
+> Purpose: give photos of graded papers (with red-pen marks) to a multimodal AI, get back a paper JSON `papers/<name>.json`, then run `tools/book.py` to typeset a mistake book.
+> Works for any exam and subject: postgraduate exams, CET-4/6, bar exam, CPA, finals, contests… The AI splits the paper into sections based on what it actually sees.
 
-## 怎么用
+## How to use
 
-1. 复制下面「提示词」整段，发给支持图片的 AI（WorkBuddy / ChatGPT / Claude / Gemini 等）。
-2. 上传错题照片（一次 1～5 张，按题号顺序），并告诉 AI：**科目 / 考试名称、试卷来源（年份或模拟卷名）、补充要求**（如「只收第 3、7、12 题」）。
-3. 把 AI 输出的 JSON 保存为 `papers/<名字>.json`（如 `papers/kaoyan-english-2025.json`）。
-4. 运行 `python tools/book.py --paper <名字>`，成品输出到 `dist/<书名>.pdf`。
+1. Copy the whole prompt below and send it to a multimodal AI (WorkBuddy, ChatGPT, Claude, Gemini, …).
+2. Upload the photos (1–5 per batch, in question-number order) and tell the AI: **exam / subject name, paper source (year or mock name), extra instructions** (e.g. "only include questions 3, 7, 12").
+3. Save the returned JSON as `papers/<name>.json` (e.g. `papers/english-2025.json`).
+4. Run `python tools/book.py --paper <name>`; the PDF is written to `dist/<title>.pdf`.
 
-## 提示词
+## Prompt
 
 ```text
-你是「错题集」整理助手。我会给你一组错题照片（可能是任意考试、任意科目：数学、英语、政治、专业课、法考、会计、期末试题等），请把其中的错题提取成结构化 JSON，供排版工具直接生成错题集。
+You are a "mistake book" assistant. I will give you photos of wrong questions from an exam or workbook — any exam, any subject (math, English, politics, law, accounting, finals, etc.). Extract the wrong questions into a structured JSON that my layout tool can turn into a printable mistake book.
 
-【一、先识别试卷结构】
-1. 根据照片里的题号、题型说明，划分出这份试卷的板块（sections）：每个板块有 id、中文标题 title、英文小字 en（可留空）、一句使用说明 desc。
-2. id 用小写英文与连字符，如 "single-choice"、"multiple-choice"、"cloze"、"reading-a"、"translation"、"essay"、"case-analysis"。
-3. 记下每个板块的题号范围 range: [起始, 结束]（数字），以及该板块选择题的选项列数 optcols："cols-5"（5 个短选项一行）/ "cols-3" / "cols-4" / "cols-1"（长选项每行一个）。
-4. desc 里用 {n} 代表该板块错题数，例如："共 {n} 题，每题 2 分。先看题干定位原文，再比对选项。"
+[1. First identify the paper structure]
+1. From question numbers and instructions in the photos, split the paper into sections. Each section has an id, a title, an optional English kicker "en", and a one-line description "desc".
+2. Use lowercase English ids with hyphens: "single-choice", "multiple-choice", "cloze", "reading-a", "translation", "essay", "case-analysis", etc.
+3. Record each section's question-number range as range: [from, to] (integers), and the option columns for its choice questions: "cols-5" (five short options in one row) / "cols-3" / "cols-4" / "cols-1" (long options, one per line).
+4. In desc, use {n} for the number of collected questions, e.g. "Collected: {n} questions, 2 points each. Locate the sentence first, then compare options."
 
-【二、判断哪些是错题】
-1. 题号旁有红色大「✓」——算错题。
-2. 原答案被红笔划掉 / 打叉，并写了改正字母或改正内容——算错题。
-3. 有红笔批注 / 扣分 / 红圈等明显错误标记——算错题。
-4. 只有黑笔作答、没有任何红色批改痕迹——不算错题。
-5. 我明确说「收 / 不收」某题时，以我为准。
-6. 只收错题：不抄做对的题，不写答案，不写解析。
+[2. Decide which questions were wrong]
+1. A big red check mark next to the number — wrong.
+2. The original answer crossed out / marked with a red X, and a corrected letter or answer written in red — wrong.
+3. Red-pen comments, deductions, or circles that clearly mark an error — wrong.
+4. Only black-pen answers, no red grading marks — NOT wrong.
+5. If I explicitly say "include / exclude" a question, follow me.
+6. Only wrong questions: do not transcribe questions answered correctly, and do not write answers or explanations.
 
-【三、抄录规则】
-1. 题干、材料、选项一律以照片为准，选项顺序按照片原样保留，不要按网上的解析版调换。
-2. 照片裁切、模糊导致缺字缺项时，用同年真题 / 原卷原文补齐，并在该题 note 字段注明「照片缺，据原文补」。
-3. 公式用简单 HTML：变量 <i>，下标 <sub>，上标 <sup>，分数 <span class="frac"><i>分子</i><i>分母</i></span>，换行 <br>。不要用 LaTeX、Markdown 公式或 $ 符号。
-4. 表格用 HTML 表格：<table class="tbl">…</table>，放进 extra 字段（题干前用 "extra_pos":"before"，题干后用 "after"）。
-5. 图形、示意图尽量用内联 SVG 还原：<svg class="svg-fig" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">…</svg>，文字用 <text class="svg-t">，图宽用 figw（如 "40mm"）。画不出来就省略 fig，并在 note 注明「图略」。
+[3. Transcription rules]
+1. Stems, passages and options must follow the photos exactly; keep the original option order, do not reorder to match online answer keys.
+2. If a photo is cropped or blurry, fill the missing text from the original paper and note it in the question's "note" field: "missing in photo, filled from source".
+3. Formulas use simple HTML: variables in <i>, subscripts <sub>, superscripts <sup>, fractions as <span class="frac"><i>numerator</i><i>denominator</i></span>, line breaks <br>. No LaTeX, no Markdown math, no $ signs.
+4. Tables use HTML: <table class="tbl">…</table> in the "extra" field ("extra_pos": "before" for before the stem, "after" for after).
+5. Diagrams: reproduce with inline SVG when possible: <svg class="svg-fig" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">…</svg>, labels as <text class="svg-t">, width via "figw" (e.g. "40mm"). If you cannot draw it, omit "fig" and write "figure omitted" in "note".
 
-【四、题目字段】
-- no：原题号，数字；共用材料题组写成字符串，如 "54 / 55"
-- section：所属板块 id
-- type：题型 / 细分，如 "单项选择题"、"细节理解题"、"加强支持"、"计算分析题"
-- topic：考点，如 "函数 · 单调性"、"阅读理解 · 细节"、"合同法 · 违约责任"
-- stem：题干，字符串；多段材料用字符串数组，一段一个元素
-- ask：提问句（与题干分开，单独放）
-- options：选项文本数组，不带 "A." 前缀（排版时自动加字母，最多 8 个）
-- conds：条件 / 分项列表（如条件充分性判断的两个条件、多条件分析题）
-- optcols：选项列数（不写则沿用板块的 optcols）
-- extra / extra_pos：表格等 HTML 片段及位置（"before" / "after"）
-- fig / figw：内联 SVG 与图宽
-- note：补充说明（照片缺字、原卷批注、图形省略等）
-- 共用材料题组：shared 放共用材料（字符串数组），subs 放各小题（每项含 no / ask / options / optcols，可带 stem / conds）
-- 填空、简答、论述等无选项的题：不写 options，只写 stem（可加 ask）
+[4. Question fields]
+- no: original question number (integer); for a shared-material set use a string like "54 / 55"
+- section: id of the section
+- type: question type / label, e.g. "Single choice", "Detail question", "Strengthen", "Calculation"
+- topic: knowledge point, e.g. "Functions · Monotonicity", "Reading · Detail", "Contract law · Breach"
+- stem: string; for multi-paragraph material use an array of strings (one per paragraph)
+- ask: the question sentence (separate from the stem)
+- options: array of option texts WITHOUT "A." prefixes (letters are added automatically; at most 8)
+- conds: array of conditions / sub-items (e.g. the two statements of a data-sufficiency question)
+- optcols: option columns (inherits the section's optcols if omitted)
+- extra / extra_pos: extra HTML (tables etc.) and where to put it ("before" / "after")
+- fig / figw: inline SVG and its width
+- note: remarks (missing text, margin notes, omitted figure)
+- shared-material set: "shared" holds the shared material (array of strings); "subs" holds the sub-questions (each with no / ask / options / optcols, optional stem / conds)
+- fill-in / short answer / essay (no options): omit "options", keep "stem" (and optional "ask")
 
-【五、输出格式】
-只输出一个 JSON 对象，不要解释文字，不要 markdown 代码块：
+[5. Output format]
+Output ONE JSON object only — no prose, no markdown fences:
 
 {
   "id": "exam-name-year",
-  "title": "2025 考研英语一 错题集",
+  "lang": "en",
+  "title": "2025 English I Mistake Book",
   "big": "2025",
-  "exam": "考研英语（一）",
-  "paper": "2025 年全国硕士研究生招生考试",
-  "subtitle": "阅读理解 · 新题型 · 翻译 · 写作 · 错题整理",
-  "tagline": "只收错题 · 不附答案 · 留白重做",
+  "exam": "Postgraduate Entrance Exam · English I",
+  "paper": "2025 National Entrance Examination",
+  "paper_label": "2025 English I",
+  "subtitle": "Reading · Translation · Writing · Mistakes only",
+  "tagline": "Wrong answers only · No answers inside · Room to redo",
   "date": "2026.12.18",
-  "footer": "2025 考研英语一 · 错题集",
+  "footer": "2025 English I · Mistake Book",
   "pool": 52,
   "sections": [
-    {"id": "cloze", "title": "完形填空", "short": "完形", "en": "USE OF ENGLISH",
-     "desc": "共 {n} 题，每题 0.5 分。先通读全文把握主旨，再结合上下文逐空判断。",
+    {"id": "cloze", "title": "Use of English", "short": "Cloze", "en": "USE OF ENGLISH",
+     "desc": "Collected: {n} questions, 0.5 points each. Read the whole text first, then judge each gap from context.",
      "range": [1, 20], "optcols": "cols-4"},
-    {"id": "reading-a", "title": "阅读理解 A 节", "short": "阅读 A", "en": "READING COMPREHENSION",
-     "desc": "共 {n} 题，每题 2 分。先看题干定位原文，再比对选项。",
+    {"id": "reading-a", "title": "Reading Comprehension (Part A)", "short": "Reading A", "en": "READING COMPREHENSION",
+     "desc": "Collected: {n} questions, 2 points each. Locate the sentence first, then compare options.",
      "range": [21, 40], "optcols": "cols-1"},
-    {"id": "translation", "title": "翻译", "short": "翻译", "en": "TRANSLATION",
-     "desc": "共 {n} 题。先划分句子结构，再调整语序。", "range": [46, 46]}
+    {"id": "translation", "title": "Translation", "short": "Translation", "en": "TRANSLATION",
+     "desc": "Collected: {n} question. Parse the sentence, reorder, then polish.", "range": [46, 46]}
   ],
   "stats": [
-    {"name": "客观题", "sections": ["cloze", "reading-a"]},
-    {"name": "主观题", "sections": ["translation"]}
+    {"name": "Objective", "sections": ["cloze", "reading-a"]},
+    {"name": "Subjective", "sections": ["translation"]}
   ],
   "questions": [
-    {"no": 3, "section": "cloze", "type": "完形填空", "topic": "上下文 · 动词辨析",
+    {"no": 3, "section": "cloze", "type": "Cloze", "topic": "Context · Verb choice",
      "stem": "…", "options": ["…", "…", "…", "…"], "optcols": "cols-4"},
-    {"no": 21, "section": "reading-a", "type": "细节题", "topic": "阅读理解 · 细节",
-     "stem": ["第一段……", "第二段……"],
+    {"no": 21, "section": "reading-a", "type": "Detail question", "topic": "Reading · Detail",
+     "stem": ["Paragraph 1…", "Paragraph 2…"],
      "ask": "What does the author mean by “…” in Paragraph 2?",
      "options": ["…", "…", "…", "…"], "optcols": "cols-1"},
-    {"no": 46, "section": "translation", "type": "翻译", "topic": "长难句 · 定语从句",
+    {"no": 46, "section": "translation", "type": "Translation", "topic": "Long sentence · Relative clause",
      "stem": "Translate the following text into Chinese."}
   ]
 }
 
-字段补充：
-- big 是封面超大字号（年份 / 科目简称，建议 ≤8 个字）；
-- paper_label 可写「2025 年英语一」这类错题地图前缀（可选）；
-- 若某板块没有错题，可以省略该板块；
-- 若题目带有答案与解析（我另外提供），请放到该题的 answer 字段：{"ans": "…", "why": "…", "analysis": "…", "method": "…"}，没有就不要编造。
+Notes:
+- "big" is the huge cover text (year / short subject name, ≤8 characters recommended);
+- "lang": use "en" for English labels, or "zh" for Chinese labels (封面、目录、错题地图、重做栏);
+- if a section has no wrong questions, you may omit it;
+- if answers/explanations are provided separately, put them in the question's "answer" field: {"ans": "…", "why": "…", "analysis": "…", "method": "…"}; never invent them.
 
-【六、输出前自检】
-1. 每个板块的题号不重复、不缺号；题组小题只出现在 groups 的 subs 里，不重复出现在 questions 中。
-2. 所有字符串里的双引号已转义为 \"，换行已转义为 \n，JSON 可被标准解析器解析。
-3. 没有收录任何非错题，也没有写入任何答案或解析。
+[6. Self-check before output]
+1. No duplicate or missing question numbers inside a section; sub-questions of a set appear only in "subs", not again in "questions".
+2. Double quotes inside strings are escaped as \" and newlines as \n; the JSON parses with a standard parser.
+3. No correctly answered question is included, and no answer or explanation is written.
 ```
