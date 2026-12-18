@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools")
+sys.path.insert(0, _TOOLS)
 from paths import DIST, fix_fonts, out_dir, chromium_kwargs
 from load import load_content
 

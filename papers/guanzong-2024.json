@@ -1,0 +1,672 @@
+{
+ "id": "guanzong-2024",
+ "title": "2024管综错题集",
+ "big": "2024",
+ "exam": "199 管理类联考 · 综合能力",
+ "paper": "2024 年全国硕士研究生招生考试",
+ "paper_label": "2024 年管综",
+ "subtitle": "管理类联考综合能力 · 真题错题整理",
+ "tagline": "只收错题 · 不附答案 · 留白重做",
+ "date": "2026.12.18",
+ "footer": "2024 管综 · 错题集",
+ "pool": 57,
+ "sections": [
+  {
+   "id": "math-a",
+   "title": "数学 · 问题求解",
+   "short": "数学 · 求解",
+   "en": "MATHEMATICS · PROBLEM SOLVING",
+   "desc": "共 {n} 题，每题 3 分。选项较短，建议每题限时 2 分钟，答案与订正直接写在题下留白处。",
+   "range": [
+    1,
+    15
+   ],
+   "optcols": "cols-5"
+  },
+  {
+   "id": "math-b",
+   "title": "数学 · 条件充分性判断",
+   "short": "数学 · 条件",
+   "en": "MATHEMATICS · DATA SUFFICIENCY",
+   "desc": "共 {n} 题，每题 3 分。先看题干结论，再分别检验条件（1）（2）；订正时写清判断依据，而不是只写字母。",
+   "range": [
+    16,
+    25
+   ],
+   "rule": {
+    "title": "条件充分性判断 · 统一选项",
+    "items": [
+     [
+      "A",
+      "条件（1）充分，但条件（2）不充分"
+     ],
+     [
+      "B",
+      "条件（2）充分，但条件（1）不充分"
+     ],
+     [
+      "C",
+      "条件（1）和（2）单独都不充分，但联合起来充分"
+     ],
+     [
+      "D",
+      "条件（1）充分，条件（2）也充分"
+     ],
+     [
+      "E",
+      "条件（1）和（2）单独都不充分，联合起来也不充分"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "logic",
+   "title": "逻辑推理",
+   "short": "逻辑",
+   "en": "LOGIC · CRITICAL REASONING",
+   "desc": "共 {n} 题，每题 2 分。题干较长，先圈出结论与关键词，再逐项比对。",
+   "range": [
+    26,
+    55
+   ],
+   "optcols": "cols-1"
+  }
+ ],
+ "stats": [
+  {
+   "name": "数学",
+   "sections": [
+    "math-a",
+    "math-b"
+   ]
+  },
+  {
+   "name": "逻辑",
+   "sections": [
+    "logic"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "no": 5,
+   "section": "math-a",
+   "type": "问题求解",
+   "topic": "解析几何 · 平行四边形",
+   "stem": "已知点 <i>O</i>(0, 0)，<i>A</i>(<i>a</i>, 1)，<i>B</i>(2, <i>b</i>)，<i>C</i>(1, 2)，若四边形 <i>OABC</i> 为平行四边形，则 <i>a</i> + <i>b</i> =（　　）",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "optcols": "cols-5",
+   "answer": {
+    "ans": "B",
+    "why": "4（a = 1，b = 3）",
+    "analysis": "<p>四边形 OABC 按顶点顺序 O→A→B→C，两条对角线是 OB 与 AC，交于各自中点。</p><ul class=\"steps\"><li>OB 中点坐标 ( (0 + 2)/2, (0 + b)/2 ) = (1, b/2)；AC 中点坐标 ( (a + 1)/2, (1 + 2)/2 ) = ((a + 1)/2, 3/2)。</li><li>对角线互相平分 ⇒ 两中点重合：1 = (a + 1)/2 ⇒ a = 1；b/2 = 3/2 ⇒ b = 3。</li><li>故 a + b = 4，选 B。</li><li>另解（平移向量）：OA = CB，即 (a, 1) = (2 − 1, b − 2) = (1, b − 2)，同样得 a = 1、b = 3。验算：A(1, 1)、B(2, 3)、C(1, 2)，OA = (1, 1) = CB ✓，OC = (1, 2) = AB ✓。</li></ul><div class=\"tip\"><b>易错：</b>A．3 是解 (a + 1)/2 = 1 时忘记两边乘 2（得 a = 0）；C．5、D．6、E．7 多由把对角线认成 OA 与 BC（它们是两条对边）或代错顶点坐标。先按字母顺序确定谁与谁是对角顶点，再用中点重合或对边向量相等。</div>",
+    "method": "<p><b>识别信号：</b>坐标系中给出平行四边形的四个顶点（含参数），求参数或参数的和。</p><ul class=\"steps\"><li>按顶点顺序写出四边形，确定两条对角线（隔一个顶点的连线，如 OB 与 AC）；</li><li>用「对角线互相平分」：两对角线中点坐标相等，列两个方程；</li><li>或选一组对边用向量相等：如 OA = CB，横、纵坐标分别相等；</li><li>解出参数后代回，验证三点不共线、两组对边分别相等。</li></ul><div class=\"tip\">顺序读错（把 OA、BC 当对角线）会得到另一组解；口诀：平行四边形 ABCD 的对角线是 AC 与 BD，起点错开一位。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <defs>\n    <marker id=\"ar14a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#b13a2c\"/></marker>\n    <marker id=\"ar14b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#3c4045\"/></marker>\n  </defs>\n  <line x1=\"70\" y1=\"262\" x2=\"330\" y2=\"262\" stroke=\"#3c4045\" stroke-width=\"1.2\" marker-end=\"url(#ar14b)\"/>\n  <line x1=\"116\" y1=\"290\" x2=\"116\" y2=\"52\" stroke=\"#3c4045\" stroke-width=\"1.2\" marker-end=\"url(#ar14b)\"/>\n  <text x=\"336\" y=\"266\" font-size=\"12\" fill=\"#3c4045\">x</text>\n  <text x=\"104\" y=\"52\" font-size=\"12\" fill=\"#3c4045\">y</text>\n  <polygon points=\"116,262 180,198 246,66 182,130\" fill=\"#f8f4ea\" stroke=\"#1b1c1e\" stroke-width=\"1.6\"/>\n  <line x1=\"116\" y1=\"262\" x2=\"180\" y2=\"198\" stroke=\"#b13a2c\" stroke-width=\"1.7\" marker-end=\"url(#ar14a)\"/>\n  <line x1=\"182\" y1=\"130\" x2=\"246\" y2=\"66\" stroke=\"#b13a2c\" stroke-width=\"1.7\" marker-end=\"url(#ar14b)\"/>\n  <line x1=\"116\" y1=\"262\" x2=\"182\" y2=\"130\" stroke=\"#b13a2c\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\" marker-end=\"url(#ar14a)\"/>\n  <line x1=\"180\" y1=\"198\" x2=\"246\" y2=\"66\" stroke=\"#3c4045\" stroke-width=\"1.4\" stroke-dasharray=\"5 3\" marker-end=\"url(#ar14b)\"/>\n  <circle cx=\"116\" cy=\"262\" r=\"3.5\" fill=\"#1b1c1e\"/>\n  <circle cx=\"180\" cy=\"198\" r=\"4\" fill=\"#b13a2c\"/>\n  <circle cx=\"246\" cy=\"66\" r=\"3.5\" fill=\"#b13a2c\"/>\n  <circle cx=\"182\" cy=\"130\" r=\"3.5\" fill=\"#b13a2c\"/>\n  <text x=\"86\" y=\"282\" font-size=\"13\" fill=\"#1b1c1e\">O(0,0)</text>\n  <text x=\"188\" y=\"212\" font-size=\"13\" fill=\"#b13a2c\">A(a, 1)</text>\n  <text x=\"254\" y=\"66\" font-size=\"13\" fill=\"#b13a2c\">B(2, b)</text>\n  <text x=\"126\" y=\"122\" font-size=\"13\" fill=\"#b13a2c\">C(1, 2)</text>\n  <text x=\"150\" y=\"244\" font-size=\"11.5\" fill=\"#b13a2c\">OA=(a,1)</text>\n  <text x=\"262\" y=\"148\" font-size=\"11.5\" fill=\"#3c4045\">AB=(2−a, b−1)</text>\n  <text x=\"46\" y=\"200\" font-size=\"11.5\" fill=\"#b13a2c\">OC=(1,2)</text>\n  <text x=\"392\" y=\"72\" font-size=\"13.5\" fill=\"#1b1c1e\">条件：四边形 OABC 是平行四边形</text>\n  <text x=\"392\" y=\"100\" font-size=\"13\" fill=\"#3c4045\">⇒ 一组对边平行且相等：</text>\n  <text x=\"406\" y=\"126\" font-size=\"13.5\" fill=\"#b13a2c\">AB = OC = (1, 2)</text>\n  <text x=\"406\" y=\"152\" font-size=\"13.5\" fill=\"#b13a2c\">(2 − a, b − 1) = (1, 2)</text>\n  <text x=\"406\" y=\"180\" font-size=\"13\" fill=\"#1b1c1e\">⇒ a = 1，b = 3</text>\n  <text x=\"406\" y=\"210\" font-size=\"14\" fill=\"#b13a2c\">⇒ a + b = 4（选 B）</text>\n  <text x=\"406\" y=\"238\" font-size=\"11.5\" fill=\"#3c4045\">易错：把 OA 与 AB 当成邻边，</text>\n  <text x=\"406\" y=\"256\" font-size=\"11.5\" fill=\"#3c4045\">或把 OB 当对角线，坐标关系写反。</text>\n</svg>",
+     "caption": "OABC 为平行四边形：AB = OC = (1,2) ⇒ a=1、b=3"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "section": "math-a",
+   "type": "问题求解",
+   "topic": "排列组合 · 隔板法",
+   "stem": "已知 <i>m</i>，<i>n</i>，<i>k</i> 都是正整数，若 <i>m</i> + <i>n</i> + <i>k</i> = 10，则 <i>m</i>，<i>n</i>，<i>k</i> 的取值方法有（　　）种",
+   "options": [
+    "21",
+    "28",
+    "36",
+    "45",
+    "55"
+   ],
+   "optcols": "cols-5",
+   "answer": {
+    "ans": "C",
+    "why": "36 种（C(9, 2)）",
+    "analysis": "<p>m、n、k 都是正整数且 m + n + k = 10，是「正整数解个数」的隔板法模型。</p><ul class=\"steps\"><li>把 10 写成 10 个 1 排成一列：1 1 1 1 1 1 1 1 1 1，相邻两个 1 之间共有 9 个空档。</li><li>在 9 个空档中选 2 个插入隔板，把 10 个 1 分成从左到右 3 段，每段至少 1 个 1；三段中 1 的个数依次就是 m、n、k。</li><li>每种插板方式 ↔ 一组正整数解（一一对应），故 N = C(9, 2) = 9 × 8 / 2 = 36，选 C。</li><li>公式：x₁ + … + x_r = N 的正整数解个数 = C(N − 1, r − 1)；本题 C(10 − 1, 3 − 1) = C(9, 2) = 36。</li></ul><div class=\"tip\"><b>易错：</b>D．45 = C(10, 2) 是把 10 个位置都当空档；E．55 = C(11, 2) 空档数取成 11；A．21 = C(7, 2)、B．28 = C(8, 2) 空档数取少了。若题目改成「非负整数」，答案变为 C(10 + 3 − 1, 3 − 1) = C(12, 2) = 66，不在选项中——这正是「正整数」与「非负整数」的分水岭。</div>",
+    "method": "<p><b>识别信号：</b>「正整数 m、n、k 满足 m + n + k = 10（或其他定和），求取值方法数」——不定方程正整数解计数。</p><ul class=\"steps\"><li>先看未知数个数 r 与和 N：每个 x_i 至少为 1 时，相当于 N 个 1 之间的 N − 1 个空档里选 r − 1 个插板；</li><li>正整数解数 = C(N − 1, r − 1)；</li><li>非负整数解数 = C(N + r − 1, r − 1)（先给每个 x_i 借 1 个再插板）；</li><li>若要求 x_i ≥ a_i，先各减去 a_i 化为正整数或非负整数情形；</li><li>本题 C(9, 2) = 36。</li></ul><div class=\"tip\">空档数是「N − 1」不是 N；「正整数」与「非负整数」差一个「先借 1」的步骤，读题圈出关键词。</div>",
+    "fig": null
+   }
+  },
+  {
+   "no": 9,
+   "section": "math-a",
+   "type": "问题求解",
+   "topic": "应用题 · 泄洪（牛吃草）",
+   "stem": "在雨季，某水库的蓄水量已超警戒水位，同时上游来水均匀注入水库，需要及时泄洪。若开 4 个泄洪闸，则水库的蓄水量降到安全水位需要 8 天；若开 5 个泄洪闸，则水库的蓄水量降到安全水位需要 6 天；若开 7 个泄洪闸，则水库的蓄水量降到安全水位需要（　　）天",
+   "options": [
+    "4.8",
+    "4",
+    "3.6",
+    "3.2",
+    "3"
+   ],
+   "optcols": "cols-5",
+   "answer": {
+    "ans": "B",
+    "why": "4 天（V = 24y，净泄 6y/天）",
+    "analysis": "<p>「牛吃草」模型：设超过安全水位的蓄水量为 V，上游每天来水 x，每个泄洪闸每天泄水 y。</p><ul class=\"steps\"><li>4 闸 8 天降到安全水位：净泄速度 = 闸门总泄水 − 来水 = 4y − x，V = 8(4y − x) = 32y − 8x。</li><li>5 闸 6 天：V = 6(5y − x) = 30y − 6x。</li><li>两式相等：32y − 8x = 30y − 6x ⇒ 2y = 2x ⇒ x = y；代回 V = 8(4y − y) = 24y。</li><li>7 闸 t 天：t(7y − y) = 24y ⇒ 6ty = 24y ⇒ t = 4，选 B。</li><li>验算：7 闸 4 天共泄 7y × 4 = 28y，其中来水 4y，净泄 24y = V ✓。</li></ul><div class=\"tip\"><b>易错：</b>A．4.8、C．3.6、D．3.2、E．3 是漏掉「来水项」或把 V 取错（如误用 24 ÷ (7 − 2) = 4.8）。若忽略来水，4 闸 8 天给出 V = 32y、5 闸 6 天给出 V = 30y，自相矛盾，说明来水项绝不能丢。</div>",
+    "method": "<p><b>识别信号：</b>「原有存量 + 均匀增加（来水 / 长草）+ 若干单元同时消耗，给出两种方案的时间，求第三种方案的时间」。</p><ul class=\"steps\"><li>设原有量 V、每天增加 x、每个单元每天处理 y（可令 y = 1 化简）；</li><li>按「净速度 × 时间 = V」列两式：V = t₁(n₁y − x) = t₂(n₂y − x)；</li><li>联立消去 V 求出 x 与 y 的关系，回代得 V；</li><li>对第三种方案列 V = t(n₃y − x) 解 t；</li><li>验算：总处理量 − 总增加量 = V。</li></ul><div class=\"tip\">净速度 = 闸数 × 单闸速度 − 来水速度，减号别写成加号；求出 t 要检查是否为正、是否合理。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 234\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <defs><marker id=\"ar23\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#b13a2c\"/></marker></defs>\n  <rect x=\"60\" y=\"60\" width=\"140\" height=\"108\" fill=\"#f8f4ea\" stroke=\"#1b1c1e\" stroke-width=\"1.6\"/>\n  <text x=\"130\" y=\"112\" font-size=\"12.5\" fill=\"#1b1c1e\" text-anchor=\"middle\">V（超警戒水量）</text>\n  <text x=\"130\" y=\"138\" font-size=\"14\" fill=\"#b13a2c\" text-anchor=\"middle\">V = 24y</text>\n  <line x1=\"130\" y1=\"18\" x2=\"130\" y2=\"54\" stroke=\"#b13a2c\" stroke-width=\"1.5\" marker-end=\"url(#ar23)\"/>\n  <text x=\"142\" y=\"38\" font-size=\"12.5\" fill=\"#b13a2c\">上游来水 x = y / 天</text>\n  <line x1=\"95\" y1=\"172\" x2=\"95\" y2=\"196\" stroke=\"#b13a2c\" stroke-width=\"1.3\" marker-end=\"url(#ar23)\"/>\n  <line x1=\"130\" y1=\"172\" x2=\"130\" y2=\"196\" stroke=\"#b13a2c\" stroke-width=\"1.3\" marker-end=\"url(#ar23)\"/>\n  <line x1=\"165\" y1=\"172\" x2=\"165\" y2=\"196\" stroke=\"#b13a2c\" stroke-width=\"1.3\" marker-end=\"url(#ar23)\"/>\n  <text x=\"130\" y=\"214\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"middle\">7 个闸门：每天共泄 7y</text>\n  <text x=\"320\" y=\"44\" font-size=\"12.5\" fill=\"#1b1c1e\">设每闸每天泄 y，来水 x，V 为需泄量</text>\n  <text x=\"320\" y=\"72\" font-size=\"12.5\" fill=\"#3c4045\">4 闸 8 天：V = 8(4y − x) = 32y − 8x</text>\n  <text x=\"320\" y=\"100\" font-size=\"12.5\" fill=\"#3c4045\">5 闸 6 天：V = 6(5y − x) = 30y − 6x</text>\n  <text x=\"320\" y=\"128\" font-size=\"12.5\" fill=\"#1b1c1e\">联立：32y − 8x = 30y − 6x ⇒ x = y，V = 24y</text>\n  <text x=\"320\" y=\"156\" font-size=\"12.5\" fill=\"#3c4045\">7 闸 t 天：t(7y − y) = 24y ⇒ 6t = 24</text>\n  <text x=\"320\" y=\"184\" font-size=\"13\" fill=\"#b13a2c\">t = 4 天（选 B）</text>\n  <text x=\"320\" y=\"212\" font-size=\"12.5\" fill=\"#3c4045\">净泄速度 = 闸数×y − 来水 x</text>\n</svg>",
+     "caption": "水库泄洪（牛吃草）：来水 x = 每闸每天泄水 y"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "section": "math-a",
+   "type": "问题求解",
+   "topic": "立体几何 · 球与圆柱体积",
+   "stem": "如下图所示，圆柱形容器的底面半径为 2<i>r</i>，将半径为 <i>r</i> 的铁球放入容器后，液面的高度为 <i>r</i>，则液面原来的高度为（　　）",
+   "options": [
+    "<span class=\"frac\"><i>r</i><i>6</i></span>",
+    "<span class=\"frac\"><i>r</i><i>3</i></span>",
+    "<span class=\"frac\"><i>r</i><i>2</i></span>",
+    "<span class=\"frac\"><i>2r</i><i>3</i></span>",
+    "<span class=\"frac\"><i>5r</i><i>6</i></span>"
+   ],
+   "optcols": "cols-5",
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 232 208\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"圆柱形容器内放入铁球示意图\">\n  <!-- 容器：底面椭圆（后半虚线） -->\n  <ellipse cx=\"104\" cy=\"170\" rx=\"84\" ry=\"18\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 液体：液面以下部分 -->\n  <path d=\"M20,126 L20,170 A84,18 0 0 0 188,170 L188,126 A84,18 0 0 1 20,126 Z\" fill=\"#cfcfcf\" stroke=\"none\"/>\n  <!-- 液体底部前弧 -->\n  <path d=\"M20,170 A84,18 0 0 0 188,170\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 液面椭圆 -->\n  <ellipse cx=\"104\" cy=\"126\" rx=\"84\" ry=\"18\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.1\"/>\n  <!-- 铁球 -->\n  <circle cx=\"104\" cy=\"127\" r=\"42\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 液体覆盖在球体下半部的效果 -->\n  <path d=\"M20,126 L20,170 A84,18 0 0 0 188,170 L188,126 A84,18 0 0 1 20,126 Z\" fill=\"#9a9a9a\" fill-opacity=\"0.38\" stroke=\"none\"/>\n  <path d=\"M20,170 A84,18 0 0 0 188,170\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <path d=\"M20,126 A84,18 0 0 0 188,126\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.1\"/>\n  <!-- 球体下半部被遮挡的后弧 -->\n  <path d=\"M66,140 A42,15 0 0 0 142,140\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"3 2.4\"/>\n  <!-- 容器上口 -->\n  <ellipse cx=\"104\" cy=\"28\" rx=\"84\" ry=\"18\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 容器两侧 -->\n  <line x1=\"20\" y1=\"28\" x2=\"20\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <line x1=\"188\" y1=\"28\" x2=\"188\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.3\"/>\n  <!-- 液面高度标注 r -->\n  <line x1=\"200\" y1=\"126\" x2=\"200\" y2=\"170\" stroke=\"#8a5a3b\" stroke-width=\"0.9\"/>\n  <line x1=\"195\" y1=\"126\" x2=\"204\" y2=\"126\" stroke=\"#8a5a3b\" stroke-width=\"0.9\"/>\n  <line x1=\"195\" y1=\"170\" x2=\"204\" y2=\"170\" stroke=\"#8a5a3b\" stroke-width=\"0.9\"/>\n  <text x=\"210\" y=\"152\" font-family=\"Cambria, Times New Roman, serif\" font-style=\"italic\" font-size=\"15\" fill=\"#8a5a3b\">r</text>\n</svg>\n",
+   "figw": "46mm",
+   "answer": {
+    "ans": "E",
+    "why": "5r/6，即 r − r/6（只排开下半球）",
+    "analysis": "<p>容器底面半径 2r，底面积 S = π(2r)² = 4πr²；铁球沉底后球心到底面的距离等于球的半径 r，而液面高恰为 r，说明液面正好经过球心，浸在液体里的只有<b>下半球</b>。</p><ul class=\"steps\"><li>求浸入部分体积：V浸 = ½ × (4/3)πr³ = (2/3)πr³。</li><li>液面上升所增加的体积 = 浸入体积：Δh = V浸 ÷ S = (2/3)πr³ ÷ 4πr² = r/6。</li><li>现液面高 = 原来高度 + Δh，故原液面高度 = r − r/6 = 5r/6，选 E。</li><li>验算：h原 = 5r/6，h现 = 5r/6 + r/6 = r ✓，且排水体积 4πr²·(r/6) = (2/3)πr³ ✓。</li></ul><div class=\"tip\"><b>易错：</b>A．r/6 求的是液面上升量而非原高度；B．r/3 是把底面积误用成 πr² 算出的；D．2r/3 是把<b>整球</b>体积 (4/3)πr³ 当排水体积（Δh 得 r/3）；C．r/2 是臆测「原液面是现在的一半」。先看液面与球心的位置定浸入半球，再除底面积。</div>",
+    "method": "<p><b>识别信号：</b>容器中放入（或取出）物体后问「液面原来多高 / 上升多少」，物体全部或部分浸没。</p><ul class=\"steps\"><li>画纵截面：看液面与物体的位置关系，判定浸入的是整球、半球还是球缺（球缺按「浸入高度」换算）；</li><li>写出容器底面积 S = πR² 与浸入体积 V浸；</li><li>用「排开体积 = 液面变化体积」：Δh = V浸 ÷ S；</li><li>问原液面：h原 = h现 − Δh；问上升量：直接答 Δh；</li><li>回代验算：h原 + Δh 是否等于 h现，S·Δh 是否等于 V浸。</li></ul><div class=\"tip\">底面积用容器半径 R² 而不是球的 r²；液面不过球心时浸入部分是球冠，要按球冠体积另算。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <defs><marker id=\"ar1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#b13a2c\"/></marker></defs>\n  <path d=\"M182,148 H378 V194 H182 Z\" fill=\"#f8f4ea\"/>\n  <line x1=\"180\" y1=\"148\" x2=\"380\" y2=\"148\" stroke=\"#b13a2c\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"280\" cy=\"148\" r=\"48\" fill=\"#ffffff\" stroke=\"#1b1c1e\" stroke-width=\"1.6\"/>\n  <path d=\"M232,148 A48,48 0 0 0 328,148 Z\" fill=\"#f3e4df\" stroke=\"#1b1c1e\" stroke-width=\"1.4\"/>\n  <line x1=\"232\" y1=\"148\" x2=\"328\" y2=\"148\" stroke=\"#b13a2c\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"280\" cy=\"148\" r=\"3.5\" fill=\"#b13a2c\"/>\n  <text x=\"288\" y=\"140\" font-size=\"12.5\" fill=\"#b13a2c\">O</text>\n  <line x1=\"180\" y1=\"42\" x2=\"180\" y2=\"196\" stroke=\"#1b1c1e\" stroke-width=\"1.6\"/>\n  <line x1=\"380\" y1=\"42\" x2=\"380\" y2=\"196\" stroke=\"#1b1c1e\" stroke-width=\"1.6\"/>\n  <line x1=\"180\" y1=\"196\" x2=\"380\" y2=\"196\" stroke=\"#1b1c1e\" stroke-width=\"1.6\"/>\n  <line x1=\"152\" y1=\"194\" x2=\"152\" y2=\"151\" stroke=\"#b13a2c\" stroke-width=\"1.4\" marker-end=\"url(#ar1)\"/>\n  <text x=\"146\" y=\"178\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"end\">液面高 r</text>\n  <line x1=\"280\" y1=\"196\" x2=\"280\" y2=\"214\" stroke=\"#3c4045\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"280\" y1=\"212\" x2=\"372\" y2=\"212\" stroke=\"#b13a2c\" stroke-width=\"1.4\" marker-end=\"url(#ar1)\"/>\n  <text x=\"330\" y=\"230\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"middle\">底面半径 2r</text>\n  <text x=\"400\" y=\"84\" font-size=\"13\" fill=\"#1b1c1e\">现液面 h = r，恰过球心</text>\n  <text x=\"400\" y=\"110\" font-size=\"12.5\" fill=\"#3c4045\">浸入 = 下半球：V浸 = (2/3)πr³</text>\n  <text x=\"400\" y=\"136\" font-size=\"12.5\" fill=\"#3c4045\">Δh = V浸 ÷ 4πr² = r/6</text>\n  <text x=\"400\" y=\"162\" font-size=\"13\" fill=\"#b13a2c\">原液面 = r − r/6 = 5r/6</text>\n</svg>",
+     "caption": "圆柱剖面与铁球：液面恰过球心，浸入的是下半球"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "section": "math-b",
+   "type": "条件充分性判断",
+   "topic": "代数 · 不等式",
+   "stem": "设 <i>a</i>，<i>b</i>，<i>c</i> ∈ <b>R</b>，则 <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup> ≤ 1。",
+   "conds": [
+    "|<i>a</i>| + |<i>b</i>| + |<i>c</i>| ≤ 1",
+    "<i>ab</i> + <i>bc</i> + <i>ac</i> = 0"
+   ],
+   "answer": {
+    "ans": "A",
+    "why": "|a|+|b|+|c|≤1 时平方和 ≤ 绝对值和平方 ≤1",
+    "analysis": "<p>结论是\"平方和不超过 1\"。条件 (1) 给的是\"绝对值和\"的上界，需要用不等式把平方和与绝对值和联系起来。</p>\n<ul class=\"steps\">\n<li><b>单独（1）：</b>(|a|+|b|+|c|)² = a²+b²+c² + 2(|a||b| + |b||c| + |c||a|) ≥ a²+b²+c²，因为交叉项非负。故 a²+b²+c² ≤ (|a|+|b|+|c|)² ≤ 1。充分。（取等：至多一个非零，如 a=±1、b=c=0。）</li>\n<li><b>单独（2）：</b>ab+bc+ca = 0 等价于 (a+b+c)² = a²+b²+c²，它只把平方和改写为\"和的平方\"，并不限制大小。反例 a = 1，b = 1，c = −1/2：ab+bc+ca = 1 − 1/2 − 1/2 = 0 满足条件；但 a²+b²+c² = 1 + 1 + 1/4 = 2.25 &gt; 1，结论被否定。不充分。</li>\n<li><b>联合：</b>（1）已单独充分，无需联合。</li>\n</ul>\n<p><b>判定：</b>（1）充分、（2）不充分，选 <b>A</b>。</p>\n<div class=\"tip\"><b>易错：</b>以为 ab+bc+ca=0 使\"交叉项消失、平方和变小\"——实际上平方和等于 (a+b+c)²，a, b, c 异号时和可以很大；只有\"绝对值的乘积\"才是非负的。</div>",
+    "method": "<p>「平方和 ≤ 常数」的判定：</p>\n<ul class=\"steps\">\n<li><b>识别信号：</b>结论形如 a²+b²+c² ≤ k，条件是绝对值和、和或交叉项 ab+bc+ca 的关系 → 想两个展开式。</li>\n<li><b>背两个桥梁：</b>① (|a|+|b|+|c|)² = a²+b²+c² + 2(|ab|+|bc|+|ca|) ≥ a²+b²+c²；② (a+b+c)² = a²+b²+c² + 2(ab+bc+ca)。</li>\n<li><b>条件 (1) 型：</b>绝对值和 ≤ 1 ⇒ 平方和 ≤ 绝对值和² ≤ 1。</li>\n<li><b>条件 (2) 型：</b>ab+bc+ca=0 ⇒ 平方和 = (a+b+c)²，无上界；取反例（1, 1, −1/2），验算交叉项和为 0、平方和 2.25。</li>\n<li><b>下结论：</b>A。</li>\n</ul>\n<p>迁移：若 (1) 改为\"a,b,c ≥ 0 且 a+b+c ≤ 1\"，由 (a+b+c)² ≥ 平方和 同样充分。</p>\n<div class=\"tip\"><b>易错：</b>把 |a|+|b|+|c| 的上界误用于 a+b+c；反例不验算 ab+bc+ca 是否真为 0。</div>",
+    "fig": null
+   }
+  },
+  {
+   "no": 20,
+   "section": "math-b",
+   "type": "条件充分性判断",
+   "topic": "函数 · 绝对值",
+   "stem": "设 <i>a</i> 为实数，<i>f</i>(<i>x</i>) = |<i>x</i> − <i>a</i>| − |<i>x</i> − 1|，则 <i>f</i>(<i>x</i>) ≤ 1。",
+   "conds": [
+    "<i>a</i> ≥ 0",
+    "<i>a</i> ≤ 2"
+   ],
+   "answer": {
+    "ans": "C",
+    "why": "联合得 0≤a≤2，即 |a−1|≤1，故 f(x)≤1",
+    "analysis": "<p>结论\"f(x) ≤ 1\"指对一切实数 x 都有 f(x) ≤ 1，所以要求 f(x) 的最大值 ≤ 1。f(x) = |x−a| − |x−1| 是\"差型\"绝对值函数。</p>\n<ul class=\"steps\">\n<li><b>求最大值：</b>由绝对值不等式 |x−a| − |x−1| ≤ |(x−a) − (x−1)| = |1−a| = |a−1|。当 x 在两数外侧时取等：x ≥ max(a,1) 时 f = 1−a，x ≤ min(a,1) 时 f = a−1，其中之一正是 |a−1|。故最大值确为 |a−1|（最小值是 −|a−1|）。</li>\n<li><b>等价转化：</b>f(x) ≤ 1 恒成立 ⇔ |a−1| ≤ 1 ⇔ 0 ≤ a ≤ 2。</li>\n<li><b>单独（1）：</b>a ≥ 0 还包含 a = 3 等。取 a = 3，x = 1：f(1) = |1−3| − 0 = 2 &gt; 1，结论被否定。不充分。</li>\n<li><b>单独（2）：</b>a ≤ 2 还包含 a = −1 等。取 a = −1，x = 1：f(1) = |1+1| − 0 = 2 &gt; 1，结论被否定。不充分。</li>\n<li><b>联合：</b>0 ≤ a ≤ 2 ⇔ |a−1| ≤ 1，此时对一切 x 有 f(x) ≤ |a−1| ≤ 1。充分。（端点 a=0 时最大值为 1，在 x ≥ 1 取到；a=2 时在 x ≤ 1 取到，都满足\"≤1\"。）</li>\n</ul>\n<p><b>判定：</b>（1）（2）单独不充分，联合充分，选 <b>C</b>。</p>\n<div class=\"tip\"><b>易错：</b>把\"差型\"当成\"和型\"去求最小值（|x−a|+|x−1| 才有最小值 |a−1|）；\"对一切 x\"是求最大值的信号。若结论改为 f(x) &lt; 1（严格），则 a=0、2 时取等不成立，联合也不充分，答案变 E。</div>",
+    "method": "<p>「|x−a| ± |x−b| 型最值 + 恒成立」：</p>\n<ul class=\"steps\">\n<li><b>识别信号：</b>式子是\"一个绝对值减（加）另一个绝对值\"，结论\"≤ 某数对一切 x 成立\" → 先判差型还是和型。</li>\n<li><b>背结构：</b>差型 |x−a| − |x−b|：最大值 |a−b|、最小值 −|a−b|，x 落在两数外侧时取到（图像是\"平顶梯形\"）；和型 |x−a| + |x−b|：最小值 |a−b|，x 介于 a, b 之间时取到。</li>\n<li><b>恒成立 ↔ 最值：</b>f(x) ≤ M 恒成立 ⇔ f 的最大值 ≤ M；f(x) ≥ m 恒成立 ⇔ f 的最小值 ≥ m。</li>\n<li><b>解题：</b>|a−1| ≤ 1 ⇒ 0 ≤ a ≤ 2。</li>\n<li><b>否定条件：</b>取解集外的 a（a=3 或 a=−1），在 x=1 处算出 f=2&gt;1 即反例。</li>\n</ul>\n<p>迁移：f(x) ≤ M 有解 ⇔ 最小值 ≤ M；|f(x)| ≤ M 恒成立则要同时控制最大值与最小值。</p>\n<div class=\"tip\"><b>易错：</b>把差型与和型的最值记混；解出 |a−1|≤1 后忘记检查端点 a=0、2 对严格或非严格不等号的影响。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 240\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><defs><marker id=\"ar53\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#3c4045\"/></marker></defs><rect x=\"235\" y=\"118\" width=\"180\" height=\"24\" fill=\"#f3e4df\"/><line x1=\"90\" y1=\"130\" x2=\"580\" y2=\"130\" stroke=\"#3c4045\" stroke-width=\"1.5\" marker-end=\"url(#ar53)\"/><text x=\"586\" y=\"136\" font-size=\"13\" fill=\"#3c4045\">a</text><line x1=\"145\" y1=\"124\" x2=\"145\" y2=\"136\" stroke=\"#3c4045\" stroke-width=\"1.4\"/><text x=\"145\" y=\"151\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#3c4045\">−1</text><line x1=\"235\" y1=\"124\" x2=\"235\" y2=\"136\" stroke=\"#3c4045\" stroke-width=\"1.4\"/><text x=\"235\" y=\"151\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#3c4045\">0</text><line x1=\"325\" y1=\"124\" x2=\"325\" y2=\"136\" stroke=\"#3c4045\" stroke-width=\"1.4\"/><text x=\"325\" y=\"151\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#3c4045\">1</text><line x1=\"415\" y1=\"124\" x2=\"415\" y2=\"136\" stroke=\"#3c4045\" stroke-width=\"1.4\"/><text x=\"415\" y=\"151\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#3c4045\">2</text><line x1=\"505\" y1=\"124\" x2=\"505\" y2=\"136\" stroke=\"#3c4045\" stroke-width=\"1.4\"/><text x=\"505\" y=\"151\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#3c4045\">3</text><line x1=\"235\" y1=\"130\" x2=\"415\" y2=\"130\" stroke=\"#b13a2c\" stroke-width=\"2.6\"/><circle cx=\"235\" cy=\"130\" r=\"4.6\" fill=\"#b13a2c\"/><circle cx=\"415\" cy=\"130\" r=\"4.6\" fill=\"#b13a2c\"/><circle cx=\"145\" cy=\"130\" r=\"4.6\" fill=\"#b13a2c\"/><circle cx=\"505\" cy=\"130\" r=\"4.6\" fill=\"#b13a2c\"/><text x=\"145\" y=\"114\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#b13a2c\">反例</text><text x=\"505\" y=\"114\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#b13a2c\">反例</text><line x1=\"235\" y1=\"54\" x2=\"594\" y2=\"54\" stroke=\"#3c4045\" stroke-width=\"2\" marker-end=\"url(#ar53)\"/><line x1=\"235\" y1=\"49\" x2=\"235\" y2=\"59\" stroke=\"#3c4045\" stroke-width=\"2\"/><text x=\"596\" y=\"44\" font-size=\"13\" text-anchor=\"end\" fill=\"#1b1c1e\">（1）a ≥ 0</text><line x1=\"412\" y1=\"78\" x2=\"78\" y2=\"78\" stroke=\"#3c4045\" stroke-width=\"2\" marker-end=\"url(#ar53)\"/><line x1=\"412\" y1=\"73\" x2=\"412\" y2=\"83\" stroke=\"#3c4045\" stroke-width=\"2\"/><text x=\"84\" y=\"70\" font-size=\"13\" fill=\"#1b1c1e\">（2）a ≤ 2</text><text x=\"325\" y=\"176\" font-size=\"13\" text-anchor=\"middle\" fill=\"#b13a2c\">结论成立 ⇔ |a − 1| ≤ 1 ⇔ 0 ≤ a ≤ 2（阴影带）</text><text x=\"320\" y=\"200\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#1b1c1e\">（1）含 a = 3：f(1) = |1 − 3| − 0 = 2 &gt; 1，不充分 ✗</text><text x=\"320\" y=\"222\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#1b1c1e\">（2）含 a = −1：f(1) = |1 + 1| − 0 = 2 &gt; 1，不充分 ✗</text></svg>",
+     "caption": "a 的数轴：结论要 0≤a≤2，两个条件各含一个反例点"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "section": "math-b",
+   "type": "条件充分性判断",
+   "topic": "解析几何 · 圆与直线",
+   "stem": "设 <i>x</i>，<i>y</i> 为实数，则能确定 <i>x</i> ≥ <i>y</i>。",
+   "conds": [
+    "(<i>x</i> − 6)<sup>2</sup> + <i>y</i><sup>2</sup> = 18",
+    "|<i>x</i> − 4| + |<i>y</i> + 1| = 5"
+   ],
+   "answer": {
+    "ans": "D",
+    "why": "两条件各自都能推出 y−x ≤ 0，即 x ≥ y",
+    "analysis": "<p>\"能确定 x ≥ y\"是指由条件必能推出 x ≥ y，即曲线上所有点都满足 y − x ≤ 0，也就是 y − x 的最大值 ≤ 0。</p>\n<ul class=\"steps\">\n<li><b>单独（1）：</b>(x−6)² + y² = 18 是圆心 (6,0)、半径 r = 3√2 的圆；直线 y = x 即 x−y = 0。圆心到它的距离 = |6−0|/√2 = 3√2 = r，故圆与直线 y = x <b>相切</b>；圆心满足 6 &gt; 0，在 x &gt; y 一侧，所以整个圆位于半平面 x ≥ y 内，切点 (3,3) 取等。充分。也可直接算：y − x = y − (x−6) − 6 ≤ √2·√[(x−6)²+y²] − 6 = √2·3√2 − 6 = 0。</li>\n<li><b>单独（2）：</b>|x−4| + |y+1| = 5 是以 (4,−1) 为中心、顶点为 (9,−1)、(−1,−1)、(4,4)、(4,−6) 的菱形。y − x = (y+1) − (x−4) − 5 ≤ |y+1| + |x−4| − 5 = 5 − 5 = 0，故 x ≥ y 恒成立。取等需 y ≥ −1 且 x ≤ 4，在顶点 (−1,−1) 与 (4,4) 处达到。充分。</li>\n<li><b>联合：</b>两条件各自充分，无需联合。</li>\n</ul>\n<p><b>判定：</b>（1）（2）都充分，选 <b>D</b>。</p>\n<div class=\"tip\"><b>易错：</b>代一两个点不能代替\"最大值 ≤ 0\"的证明：圆要靠切线（或柯西不等式），菱形要靠绝对值放缩。若把 (1) 的 18 改为 20，r = 2√5 &gt; 3√2（圆心到 y=x 的距离），圆与直线相交，就出现 y &gt; x 的点，不再充分。</div>",
+    "method": "<p>「曲线上的恒不等关系（能确定 x ≥ y）」：</p>\n<ul class=\"steps\">\n<li><b>识别信号：</b>条件给一个方程（圆、菱形等），结论是\"能确定 x ≥ y\" → 化为求 y−x 在曲线上的最大值。</li>\n<li><b>圆：</b>几何：圆心到直线 y=x 的距离与半径比较，相切或相离且在 x≥y 一侧则充分；代数：y−x = y−(x−x₀)−x₀ ≤ √2·r − x₀（柯西不等式）。</li>\n<li><b>菱形 |x−a|+|y−b|=c：</b>y−x = (y−b)−(x−a)+(b−a) ≤ c+(b−a)；本题 c=5，b−a=−5，上界为 0，且顶点处能取到。</li>\n<li><b>对照结论：</b>最大值 ≤ 0 ⇔ 恒有 x ≥ y；最大值 &gt; 0 则不充分。</li>\n<li><b>取等定位：</b>切线切点、菱形顶点，用来验证最大值确实能取到。</li>\n</ul>\n<p>迁移：结论换成 x+y ≤ k、2x−y ≥ m 同理，圆用参数或切线，绝对值型用三角不等式。</p>\n<div class=\"tip\"><b>易错：</b>抽样几个点\"验证\"就判充分；把\"能确定 x≥y\"误解为\"能求出 x、y 的值\"。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 302\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><polygon points=\"24,152 140,36 296,36 296,256 24,256\" fill=\"#f8f4ea\"/><polygon points=\"314,175 453,36 628,36 628,256 314,256\" fill=\"#f8f4ea\"/><line x1=\"310\" y1=\"14\" x2=\"310\" y2=\"252\" stroke=\"#3c4045\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"156\" cy=\"152\" r=\"93.3\" fill=\"none\" stroke=\"#1b1c1e\" stroke-width=\"1.8\"/><line x1=\"24\" y1=\"152\" x2=\"150\" y2=\"26\" stroke=\"#b13a2c\" stroke-width=\"1.9\"/><line x1=\"156\" y1=\"152\" x2=\"90\" y2=\"86\" stroke=\"#b13a2c\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><circle cx=\"156\" cy=\"152\" r=\"3.6\" fill=\"#1b1c1e\"/><circle cx=\"90\" cy=\"86\" r=\"4.4\" fill=\"#b13a2c\"/><text x=\"24\" y=\"24\" font-size=\"13\" fill=\"#1b1c1e\">（1）(x−6)² + y² = 18</text><text x=\"158\" y=\"36\" font-size=\"13\" fill=\"#b13a2c\">y = x</text><text x=\"82\" y=\"76\" font-size=\"12.5\" text-anchor=\"end\" fill=\"#b13a2c\">(3,3)</text><text x=\"165\" y=\"166\" font-size=\"12.5\" fill=\"#1b1c1e\">O(6,0)</text><text x=\"123\" y=\"112\" font-size=\"12.5\" fill=\"#b13a2c\">r = 3√2</text><line x1=\"300\" y1=\"189\" x2=\"472\" y2=\"17\" stroke=\"#b13a2c\" stroke-width=\"1.9\"/><polygon points=\"390,99 465,174 390,249 315,174\" fill=\"#f3e4df\" stroke=\"#1b1c1e\" stroke-width=\"1.7\"/><circle cx=\"390\" cy=\"174\" r=\"3.6\" fill=\"#1b1c1e\"/><circle cx=\"315\" cy=\"174\" r=\"4.4\" fill=\"#b13a2c\"/><circle cx=\"390\" cy=\"99\" r=\"4.4\" fill=\"#b13a2c\"/><text x=\"316\" y=\"24\" font-size=\"13\" fill=\"#1b1c1e\">（2）|x−4| + |y+1| = 5</text><text x=\"342\" y=\"58\" font-size=\"13\" fill=\"#b13a2c\">y = x</text><text x=\"378\" y=\"90\" font-size=\"12.5\" text-anchor=\"end\" fill=\"#b13a2c\">(4,4)</text><text x=\"304\" y=\"183\" font-size=\"12.5\" text-anchor=\"end\" fill=\"#b13a2c\">(−1,−1)</text><text x=\"400\" y=\"187\" font-size=\"12.5\" fill=\"#1b1c1e\">中心</text><text x=\"320\" y=\"268\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">（1）圆与 y=x 相切于 (3,3)：全圆在 x ≥ y 一侧，y−x 的最大值 = 0 ✓</text><text x=\"320\" y=\"286\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">（2）菱形顶点 (−1,−1)、(4,4) 在 y=x 上，其余点满足 x &gt; y ✓</text></svg>",
+     "caption": "左：圆与 y=x 相切；右：菱形两顶点落在 y=x 上，全程 x≥y"
+    }
+   }
+  },
+  {
+   "no": 25,
+   "section": "math-b",
+   "type": "条件充分性判断",
+   "topic": "数列 · 等比数列求和",
+   "stem": "已知 {<i>a</i><sub>n</sub>} 是等比数列，<i>S</i><sub>n</sub> 是 {<i>a</i><sub>n</sub>} 的前 <i>n</i> 项和，则能确定 {<i>a</i><sub>n</sub>} 的公比。",
+   "conds": [
+    "<i>S</i><sub>3</sub> = 2",
+    "<i>S</i><sub>9</sub> = 26"
+   ],
+   "answer": {
+    "ans": "E",
+    "why": "q³=3 或 q³=−4 都成立，公比不唯一",
+    "analysis": "<p>设首项 a₁、公比 q。S₃ = a₁(1+q+q²)，S₉ = a₁(1+q+…+q⁸)。注意 1+q+q² = (q³−1)/(q−1)（q≠1），且对一切实数 q 都有 1+q+q² &gt; 0。</p>\n<ul class=\"steps\">\n<li><b>单独（1）：</b>a₁ = 2/(1+q+q²)。对任意实数 q，分母为正，a₁ 都为正数且 S₃ = 2，q 有无穷多种取法。不充分。</li>\n<li><b>单独（2）：</b>a₁ = 26/(1+q+…+q⁸)，分母 1+q+…+q⁸ = (q⁹−1)/(q−1) 对 q&gt;0 为正，对 q&lt;0 分子分母同负也为正，故任意 q 都可配出合法的 a₁。不充分。</li>\n<li><b>联合：</b>若 q = 1，则 S₉ = 3S₃ = 6 ≠ 26，故 q ≠ 1。此时 S₉ = a₁(1+q+q²)(1+q³+q⁶) = S₃(1+q³+q⁶)，即 26 = 2(1+q³+q⁶)，得 q⁶+q³−12 = 0。令 x = q³，x²+x−12 = 0 ⇒ (x+4)(x−3) = 0 ⇒ x = 3 或 x = −4。<br>① q³=3：q = ∛3 ≈ 1.442，a₁ = 2/(1+q+q²) ≈ 0.442 &gt; 0，合法；<br>② q³=−4：q = −∛4 ≈ −1.587，1+q+q² ≈ 1.933 &gt; 0，a₁ ≈ 1.035 &gt; 0，合法，此时 S₉ = 2(1−4+16) = 26 ✓。两个公比都成立，公比不唯一。不充分。</li>\n</ul>\n<p><b>判定：</b>（1）（2）单独不充分，联合也不充分，选 <b>E</b>。</p>\n<div class=\"tip\"><b>易错：</b>由 q³=3 就收手，漏掉 q³=−4；要回代检验 a₁ 是否合法——本题两个公比都给出正的 a₁，都是真解。若附加\"各项为正\"（q&gt;0），则只剩 q=∛3，答案会变 C。</div>",
+    "method": "<p>「等比数列求和：块和 + 换元」：</p>\n<ul class=\"steps\">\n<li><b>识别信号：</b>已知 S₃、S₉（下标成倍数）求公比 → 用\"块和\"消去 a₁。</li>\n<li><b>记块和公式：</b>S₂ₙ = Sₙ(1 + qⁿ)，S₃ₙ = Sₙ(1 + qⁿ + q²ⁿ)；本题 S₉ = S₃(1+q³+q⁶)，先说明 q≠1（否则 S₉ = 3S₃ = 6 ≠ 26）。</li>\n<li><b>换元：</b>令 x = q³，得 x²+x+1 = 13 即 x²+x−12 = 0，x = 3 或 −4。q³ 是奇次，每个 x 只对应一个实 q，但两个 x 给出两个 q。</li>\n<li><b>回代验合法性：</b>a₁ = S₃/(1+q+q²)，分母须非零；若要求各项为正还需 a₁&gt;0。两个 q 的分母都 &gt;0 ⇒ 都是真解。</li>\n<li><b>判充分：</b>两个公比 ⇒ 不充分 ⇒ E。</li>\n</ul>\n<p>迁移：若下标不成倍数（如 S₃、S₄），用 S₄ = S₃ + a₁q³ 仍可化到 a₁ 与 q。</p>\n<div class=\"tip\"><b>易错：</b>设 x=q³ 后只取正根；忘记先排除 q=1；不检验 a₁ 是否合法（分母为零、a₁=0 等假根）。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><defs><marker id=\"ar59\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#3c4045\"/></marker></defs><polyline points=\"44.4,101.5 45.7,105.4 47.0,109.2 48.3,113.0 49.6,116.7 50.9,120.4 52.2,124.1 53.5,127.7 54.8,131.2 56.1,134.8 57.4,138.2 58.7,141.7 60.0,145.0 61.3,148.4 62.6,151.7 63.9,154.9 65.2,158.1 66.5,161.3 67.8,164.4 69.1,167.4 70.4,170.4 71.7,173.4 73.0,176.4 74.3,179.2 75.6,182.1 76.9,184.9 78.2,187.6 79.5,190.3 80.8,193.0 82.1,195.6 83.4,198.2 84.7,200.7 86.0,203.2 87.3,205.6 88.6,208.0 89.9,210.3 91.2,212.6 92.5,214.9 93.8,217.1 95.1,219.3 96.4,221.4 97.7,223.5 99.0,225.5 100.3,227.5 101.6,229.4 102.9,231.3 104.2,233.2 105.5,235.0 106.8,236.7 108.1,238.4 109.4,240.1 110.7,241.7 112.0,243.3 113.3,244.8 114.6,246.3 115.9,247.8 117.2,249.2 118.5,250.5 119.8,251.8 121.1,253.1 122.4,254.3 123.7,255.5 125.0,256.6 126.3,257.7 127.6,258.8 128.9,259.8 130.2,260.7 131.5,261.6 132.8,262.5 134.1,263.3 135.4,264.0 136.7,264.8 138.0,265.5 139.3,266.1 140.6,266.7 141.9,267.2 143.2,267.7 144.5,268.2 145.8,268.6 147.1,269.0 148.4,269.3 149.7,269.5 151.0,269.8 152.3,270.0 153.6,270.1 154.9,270.2 156.2,270.2 157.5,270.2 158.8,270.2 160.1,270.1 161.4,270.0 162.7,269.8 164.0,269.6 165.3,269.3 166.6,269.0 167.9,268.7 169.2,268.3 170.5,267.8 171.8,267.3 173.1,266.8 174.4,266.2 175.7,265.6 177.0,264.9 178.3,264.2 179.6,263.4 180.9,262.6 182.2,261.8 183.5,260.9 184.8,259.9 186.1,259.0 187.4,257.9 188.7,256.9 190.0,255.7 191.3,254.6 192.6,253.4 193.9,252.1 195.2,250.8 196.5,249.5 197.8,248.1 199.1,246.6 200.4,245.1 201.7,243.6 203.0,242.1 204.3,240.4 205.6,238.8 206.9,237.1 208.2,235.3 209.5,233.5 210.8,231.7 212.1,229.8 213.4,227.9 214.7,225.9 216.0,223.9 217.3,221.8 218.6,219.7 219.9,217.5 221.2,215.3 222.5,213.1 223.8,210.8 225.1,208.5 226.4,206.1 227.7,203.7 229.0,201.2 230.3,198.7 231.6,196.1 232.9,193.5 234.2,190.9 235.5,188.2 236.8,185.4 238.1,182.6 239.4,179.8 240.7,176.9 242.0,174.0 243.3,171.0 244.6,168.0 245.9,165.0 247.2,161.9 248.5,158.7 249.8,155.5 251.1,152.3 252.4,149.0 253.7,145.7 255.0,142.3 256.3,138.9 257.6,135.5 258.9,132.0 260.2,128.4 261.5,124.8 262.8,121.2 264.1,117.5 265.4,113.7 266.7,110.0 268.0,106.2 269.3,102.3\" fill=\"none\" stroke=\"#1b1c1e\" stroke-width=\"1.9\"/><line x1=\"24\" y1=\"160\" x2=\"292\" y2=\"160\" stroke=\"#3c4045\" stroke-width=\"1.4\" marker-end=\"url(#ar59)\"/><line x1=\"170\" y1=\"300\" x2=\"170\" y2=\"88\" stroke=\"#3c4045\" stroke-width=\"1.4\" marker-end=\"url(#ar59)\"/><text x=\"297\" y=\"164\" font-size=\"13\" fill=\"#3c4045\">x</text><text x=\"178\" y=\"82\" font-size=\"13\" fill=\"#3c4045\">y</text><circle cx=\"66\" cy=\"160\" r=\"4.6\" fill=\"#b13a2c\"/><circle cx=\"248\" cy=\"160\" r=\"4.6\" fill=\"#b13a2c\"/><text x=\"58\" y=\"182\" font-size=\"13\" text-anchor=\"end\" fill=\"#b13a2c\">−4</text><text x=\"256\" y=\"182\" font-size=\"13\" fill=\"#b13a2c\">3</text><text x=\"24\" y=\"34\" font-size=\"13\" fill=\"#1b1c1e\">令 x = q³：</text><text x=\"24\" y=\"54\" font-size=\"13\" fill=\"#1b1c1e\">x² + x − 12 = 0</text><text x=\"24\" y=\"290\" font-size=\"12\" fill=\"#3c4045\">两根都对应合法公比</text><line x1=\"312\" y1=\"14\" x2=\"312\" y2=\"300\" stroke=\"#3c4045\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"330\" y1=\"160\" x2=\"618\" y2=\"160\" stroke=\"#3c4045\" stroke-width=\"1.5\" marker-end=\"url(#ar59)\"/><text x=\"620\" y=\"152\" font-size=\"13\" text-anchor=\"end\" fill=\"#3c4045\">q</text><line x1=\"420\" y1=\"155\" x2=\"420\" y2=\"165\" stroke=\"#3c4045\" stroke-width=\"1.3\"/><text x=\"420\" y=\"180\" font-size=\"12\" text-anchor=\"middle\" fill=\"#3c4045\">−1</text><line x1=\"480\" y1=\"155\" x2=\"480\" y2=\"165\" stroke=\"#3c4045\" stroke-width=\"1.3\"/><text x=\"480\" y=\"180\" font-size=\"12\" text-anchor=\"middle\" fill=\"#3c4045\">0</text><line x1=\"540\" y1=\"155\" x2=\"540\" y2=\"165\" stroke=\"#3c4045\" stroke-width=\"1.3\"/><text x=\"540\" y=\"180\" font-size=\"12\" text-anchor=\"middle\" fill=\"#3c4045\">1</text><circle cx=\"384.8\" cy=\"160\" r=\"5\" fill=\"#b13a2c\"/><circle cx=\"566.5\" cy=\"160\" r=\"5\" fill=\"#b13a2c\"/><text x=\"384.8\" y=\"140\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#b13a2c\">q = −∛4 ≈ −1.59</text><text x=\"566.5\" y=\"140\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#b13a2c\">q = ∛3 ≈ 1.44</text><text x=\"326\" y=\"34\" font-size=\"13\" fill=\"#1b1c1e\">q³ = −4 或 q³ = 3</text><text x=\"326\" y=\"54\" font-size=\"13\" fill=\"#3c4045\">→ 两个不同的实公比 q</text><text x=\"470\" y=\"206\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">q = −∛4：1 + q + q² ≈ 1.93 &gt; 0 ✓</text><text x=\"470\" y=\"226\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">a₁ = 2/(1+q+q²) ≈ 1.03 &gt; 0，合法</text><text x=\"470\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">q = ∛3：a₁ ≈ 0.44 &gt; 0，也合法</text><text x=\"470\" y=\"266\" font-size=\"12\" text-anchor=\"middle\" fill=\"#b13a2c\">两公比都得 S₉ = 2(1+q³+q⁶) = 2×13 = 26 ✓</text></svg>",
+     "caption": "左：x=q³ 的方程两根为 −4、3；右：对应的两个实公比都合法"
+    }
+   }
+  },
+  {
+   "no": 27,
+   "section": "logic",
+   "type": "分析推理",
+   "topic": "分析推理 · 值班排序",
+   "stem": [
+    "某大学管理学院安排甲、乙、丙、丁、戊、己 6 位院务会成员暑期值班 6 周，每人值班一周。已知：",
+    "（1）乙第四周值班。",
+    "（2）丁和戊的值班时间都早于己。",
+    "（3）甲值班的时间早于乙，但晚于丙。"
+   ],
+   "ask": "根据以上信息，第三周可以安排的值班人员有哪些？",
+   "options": [
+    "仅甲、丁。",
+    "仅甲、戊。",
+    "仅丁、戊。",
+    "仅甲、丁、戊。",
+    "仅丁、戊、己。"
+   ],
+   "optcols": "cols-2",
+   "answer": {
+    "ans": "D",
+    "why": "第三周可以是甲、丁或戊",
+    "analysis": "<p><b>先把确定的位置填死。</b>由（1）乙在第 4 周。（3）丙＜甲＜乙＝4：丙只能第 1 或第 2 周，甲只能第 2 或第 3 周。（2）丁、戊都早于己。</p>\n<p><b>逐人考察能否排在第 3 周：</b></p>\n<ul class=\"steps\"><li><b>甲：可以。</b>排法 丙①、丁②、甲③、乙④、戊⑤、己⑥——丙＜甲＜4 ✓，丁、戊都早于己 ✓。</li><li><b>丁：可以。</b>丙①、甲②、丁③、乙④、戊⑤、己⑥ ✓。</li><li><b>戊：可以。</b>丙①、甲②、戊③、乙④、丁⑤、己⑥ ✓。</li><li><b>丙：不行。</b>丙＜甲＜4 ⇒ 丙最多第 2 周，到不了第 3 周。</li><li><b>己：不行。</b>若己在第 3 周，丁、戊都要排在己之前，只能占第 1、2 周；而丙也必须占第 1 或第 2 周——三人抢两个位置，排不下。（事实上己只能排第 6 周：第 4 周已是乙，第 3 周刚证不行；若在第 5 周，丁、戊与丙、甲四人要挤进前 3 周，同样不可能。）</li></ul>\n<p>乙已定在第 4 周。所以第 3 周只可能是甲、丁、戊，选 D。</p>\n<p><b>选项对照。</b>A「仅甲、丁」漏了戊；B「仅甲、戊」漏了丁；C「仅丁、戊」漏了甲；E「仅丁、戊、己」把不可能的己列了进来，同时漏了甲。</p>\n<div class=\"tip\"><b>易错：</b>「可以是谁」类选项必须每个都亲手排一张完整表；只验证「甲、丁可以」就选 A，漏掉戊。</div>",
+    "method": "<p>「排班／排序」题：先把确定位置钉死，把条件化成不等式链，再<b>为每个候选人构造一张完整排法</b>。</p>\n<ol class=\"steps\"><li><b>写不等式链。</b>丙＜甲＜乙＝4；丁＜己、戊＜己。</li><li><b>由链读区间。</b>丙∈{1,2}，甲∈{2,3}；乙固定第 4 周。</li><li><b>排除区间外的。</b>丙、甲不到的位置直接划掉；乙已占第 4 周也不可能再占第 3 周。</li><li><b>对「靠前约束多」的人做反证。</b>己若在第 3 周，要求丁、戊、丙三人都挤进第 1、2 周 → 不可能。</li><li><b>对其余人各排一张表。</b>排得出即「可以」；选项里少写一个就错。</li></ol>\n<p>变式：问「第 5 周可以是谁」，逐个试排，答案只有丁、戊；「第 6 周一定是谁」，答案是己。</p>\n<div class=\"tip\"><b>易错：</b>只做正向推导（「丙、甲到不了第 3 周」）而不试排，容易漏掉戊。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 222\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><defs><marker id=\"ar120\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#3c4045\"/></marker></defs><rect x=\"48\" y=\"54\" width=\"84\" height=\"56\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"90\" y=\"74\" font-size=\"12\" fill=\"#3c4045\" text-anchor=\"middle\">第 1 周</text><text x=\"90\" y=\"98\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">？</text><rect x=\"140\" y=\"54\" width=\"84\" height=\"56\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"182\" y=\"74\" font-size=\"12\" fill=\"#3c4045\" text-anchor=\"middle\">第 2 周</text><text x=\"182\" y=\"98\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">？</text><rect x=\"232\" y=\"54\" width=\"84\" height=\"56\" fill=\"#f3e4df\" stroke=\"#b13a2c\" stroke-width=\"1.6\"/><text x=\"274\" y=\"74\" font-size=\"12\" fill=\"#3c4045\" text-anchor=\"middle\">第 3 周</text><text x=\"274\" y=\"98\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"middle\">甲/丁/戊</text><rect x=\"324\" y=\"54\" width=\"84\" height=\"56\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.3\"/><text x=\"366\" y=\"74\" font-size=\"12\" fill=\"#3c4045\" text-anchor=\"middle\">第 4 周</text><text x=\"366\" y=\"98\" font-size=\"15\" fill=\"#1b1c1e\" text-anchor=\"middle\">乙</text><rect x=\"416\" y=\"54\" width=\"84\" height=\"56\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"458\" y=\"74\" font-size=\"12\" fill=\"#3c4045\" text-anchor=\"middle\">第 5 周</text><text x=\"458\" y=\"98\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">？</text><rect x=\"508\" y=\"54\" width=\"84\" height=\"56\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"550\" y=\"74\" font-size=\"12\" fill=\"#3c4045\" text-anchor=\"middle\">第 6 周</text><text x=\"550\" y=\"98\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">？</text><line x1=\"90\" y1=\"42\" x2=\"364\" y2=\"42\" stroke=\"#3c4045\" stroke-width=\"1.3\" marker-end=\"url(#ar120)\"/><text x=\"228\" y=\"32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">丙 ＜ 甲 ＜ 乙＝4</text><text x=\"48\" y=\"138\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"start\">乙＝4；丙＜甲＜4 ⇒ 丙∈{1,2}，甲∈{2,3}</text><text x=\"48\" y=\"160\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"start\">丁＜己 且 戊＜己</text><text x=\"48\" y=\"182\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"start\">若己在第 3 周 ⇒ 丁、戊、丙 三人都要挤进第 1、2 周，不可能</text><text x=\"48\" y=\"204\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"start\">第 3 周可为：甲 √　丁 √　戊 √（各排一表即可验证）</text></svg>",
+     "caption": "六周值班轴：乙在第 4 周，第 3 周可为甲、丁、戊"
+    }
+   }
+  },
+  {
+   "no": 29,
+   "section": "logic",
+   "type": "综合推理",
+   "topic": "综合推理 · 假言选言",
+   "stem": [
+    "某部门拟在甲、乙、丙、丁、戊 5 个乡镇中选择 3 个进行调研。调研要求如下：",
+    "（1）乙、丁至多调研其一；",
+    "（2）若选择丙，则选择乙而不选择甲；",
+    "（3）若甲、戊中至少有一个不选择，则不选择丙。"
+   ],
+   "ask": "根据以上信息，可以得出以下哪项？",
+   "options": [
+    "甲、戊均不选。",
+    "甲、戊恰选其一。",
+    "乙、丙均不选。",
+    "乙、丙、丁恰选其一。",
+    "乙、丙、丁恰选其二。"
+   ],
+   "optcols": "cols-2",
+   "answer": {
+    "ans": "D",
+    "why": "乙、丙、丁中恰选其一",
+    "analysis": "<p><b>读题：</b>5 个乡镇选 3 个。（1）乙、丁至多选 1 个；（2）选丙 → 选乙 且 不选甲；（3）甲、戊中至少 1 个不选 → 不选丙。</p>\n<p><b>第一步：先排除丙。</b>（3）的逆否是「选丙 → 甲、戊都选」。假设选丙：由（3）的逆否得选甲；由（2）得选乙 且 不选甲。同一个甲既选又不选，矛盾。所以<b>丙不选</b>。</p>\n<p><b>第二步：数名额。</b>3 个名额全部落在甲、乙、丁、戊 4 个乡镇里。（1）说乙、丁至多 1 个，于是若甲、戊中再有任何一个不选，最多只能选出 1＋1＝2 个，凑不齐 3 个。所以<b>甲、戊必须都选</b>，乙、丁中恰选 1 个。</p>\n<p><b>第三步：列出全部方案并回代。</b>方案只有两组：{甲、戊、乙} 与 {甲、戊、丁}。检验：两组中丙都未选，故（2）前件为假；两组的（3）原前件「甲、戊至少一个不选」为假（两者都选），（3）的逆否前件「选丙」也假；乙、丁各只出现 1 个，合（1）。两组都合法。</p>\n<p><b>第四步：对照选项。</b>两组中乙、丙、丁合计都恰好 1 个入选（{乙} 或 {丁}），D 正确。A「甲、戊均不选」与「甲、戊都选」相反；B「甲、戊恰选其一」错；C「乙、丙均不选」中乙可能入选（方案一）；E「恰选其二」不可能，丙已被排除，乙、丁又至多其一的缘故。</p>\n<div class=\"tip\"><b>易错：</b>（3）的逆否写成「不选丙 → 甲、戊至少一个不选」写成了否命题（错的）；正确逆否是「选丙 → 甲、戊都选」。</div>",
+    "method": "<p>「N 个对象选 k 个 ＋ 假言选言」题，核心是<b>逆否排雷 ＋ 名额核算</b>。</p>\n<ol class=\"steps\"><li><b>把「至少一个不」译成「不都」。</b>「甲、戊至少一个不选」＝¬(甲∧戊)，其否定就是「甲、戊都选」。</li><li><b>试选「会踩雷」的对象。</b>把某对象设为选中，看是否同时触发两条后件互相打架（本题选丙 ⇒ 要选甲又不要甲）⇒ 该对象必不选。</li><li><b>数剩余名额。</b>k 个名额减去已排除的对象，再用「至多选一」的上限逼出「必须全选」的对象。</li><li><b>列全方案回代。</b>通常 2–3 组；前件为假的假言自动成立，也要顺手核一遍。</li><li><b>按「每组都成立」选答案。</b>如「乙、丙、丁恰选其一」在两组都真。</li></ol>\n<div class=\"tip\"><b>易错：</b>只看「选丙会矛盾」就停手，忘了排除后还要用（1）的上限把甲、戊补成必选。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 264\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"320\" y=\"24\" font-size=\"12.5\" fill=\"#1b1c1e\" text-anchor=\"middle\">5 选 3：丙被逆否排除；乙、丁至多其一 ⇒ 甲、戊必选</text><rect x=\"75\" y=\"38\" width=\"90\" height=\"32\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"120\" y=\"58.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">乡镇</text><rect x=\"165\" y=\"38\" width=\"130\" height=\"32\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"230\" y=\"58.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">方案一 甲·戊·乙</text><rect x=\"295\" y=\"38\" width=\"130\" height=\"32\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"360\" y=\"58.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">方案二 甲·戊·丁</text><rect x=\"425\" y=\"38\" width=\"140\" height=\"32\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"495\" y=\"58.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">结论</text><rect x=\"75\" y=\"70\" width=\"90\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"120\" y=\"90.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">甲</text><rect x=\"165\" y=\"70\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"230\" y=\"91.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"295\" y=\"70\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"360\" y=\"91.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"425\" y=\"70\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"495\" y=\"90.5\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"middle\">必选</text><rect x=\"75\" y=\"102\" width=\"90\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"120\" y=\"122.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">乙</text><rect x=\"165\" y=\"102\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"230\" y=\"123.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"295\" y=\"102\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"360\" y=\"123.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"425\" y=\"102\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"495\" y=\"122.5\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"middle\">不必然</text><rect x=\"75\" y=\"134\" width=\"90\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"120\" y=\"154.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丙</text><rect x=\"165\" y=\"134\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"230\" y=\"155.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"295\" y=\"134\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"360\" y=\"155.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"425\" y=\"134\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"495\" y=\"154.5\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"middle\">必不选</text><rect x=\"75\" y=\"166\" width=\"90\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"120\" y=\"186.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丁</text><rect x=\"165\" y=\"166\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"230\" y=\"187.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"295\" y=\"166\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"360\" y=\"187.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"425\" y=\"166\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"495\" y=\"186.5\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"middle\">不必然</text><rect x=\"75\" y=\"198\" width=\"90\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"120\" y=\"218.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">戊</text><rect x=\"165\" y=\"198\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"230\" y=\"219.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"295\" y=\"198\" width=\"130\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"360\" y=\"219.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"425\" y=\"198\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"495\" y=\"218.5\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"middle\">必选</text><text x=\"320\" y=\"252\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"middle\">两组都可行 ⇒ 乙、丙、丁合计恰选 1 个（D）</text></svg>",
+     "caption": "两组可行方案：甲、戊必选，乙丙丁恰选其一"
+    }
+   }
+  },
+  {
+   "no": 31,
+   "section": "logic",
+   "type": "削弱质疑",
+   "topic": "削弱质疑 · 质疑专家观点",
+   "stem": [
+    "纸箱是邮寄快递的主要包装材料之一，初次使用的纸箱大都可重复使用。目前大部分旧纸箱仍被当作生活垃圾处理，不利于资源的利用和环境的保护。其实，我们寄快递时所用的新纸箱快递点一般都要收费。有专家就此认为，即使从自身利益角度出发，快递点对纸箱回收也应具有积极性。"
+   ],
+   "ask": "以下哪项如果为真，最能质疑上述专家的观点？",
+   "options": [
+    "有些人在收到快递后习惯将包装纸箱留存，积攒到一定数量后，再送到附近废品收购站卖掉。",
+    "快递员回收纸箱的意愿并不高，为了赶时间，他们不会等客户拆封后再带走空纸箱。",
+    "旧纸箱一般是以往客户丢下的，快递点并未花钱回购，在为客户提供旧纸箱时也不会收费。",
+    "为了“有面子”，有些人在寄快递时宁愿花钱购买新纸箱，也不愿使用旧纸箱，哪怕免费使用也不行。",
+    "快递点大多设有纸箱回收处，让客户拿到快递后自己决定是否将快递当场拆封，并将纸箱留下。"
+   ],
+   "answer": {
+    "ans": "C",
+    "why": "旧纸箱系客户丢下、回收与提供均不涉及收费，无利可图",
+    "analysis": "<p><b>论证结构。</b>专家理据：旧纸箱多被当生活垃圾，而新纸箱在快递点一般要收费。隐含假设：回收旧箱 → 省下买新箱的钱或可收费 → <b>合于自身利益 → 快递点应有积极性</b>。要削弱，最有力的是切断“回收 → 自身利益”这一环。</p>\n<ul class=\"steps\">\n<li>C．旧纸箱一般是客户丢下的，快递点并未花钱回购，为客户提供旧纸箱时也不收费——收进来不花钱（无成本可省）、送出去也不收钱（无收益），回收旧箱既不省钱也不赚钱，“从自身利益出发”的前提直接崩塌。</li>\n<li>A．有些人把纸箱积攒后送到废品收购站卖掉——只说明一部分旧箱的流向，未涉及快递点回收是否有利可图。</li>\n<li>B．快递员为赶时间不愿等客户拆封——主体是<b>快递员</b>而非快递点，说的是工作效率，不是利益有无。</li>\n<li>D．有些人为了“有面子”宁愿花钱买新箱也不用旧箱——只是部分客户的偏好；即便客户不用旧箱，也不等于快递点回收旧箱无利可图。</li>\n<li>E．快递点大多设有回收处，让客户自行决定是否拆封留下纸箱——说明回收已是既有做法、操作上可行，反而带有支持意味。</li>\n</ul>\n<p>只有 C 打掉“利己”这一动力来源（见配图断链处）。故选 C。</p>\n<div class=\"tip\"><b>易错：</b>B 把“快递点”换成“快递员”，是偷换主体：结论讨论的是快递点的利益，不是个别员工的工作习惯。</div>",
+    "method": "<p><b>识别信号：</b>提问“最能质疑专家的观点”，观点常写成“即使从自身利益出发，X 也应有积极性”，即“有利可图 → 主体会做”。</p>\n<ol class=\"steps\">\n<li><b>圈主体与结论：</b>主体是“快递点”，结论是“应有积极性”，前提是“对自身有利”。</li>\n<li><b>三条削弱路径：</b>①其实无利可图（C）；②有利但做不到或有代价；③做了反而有反效果。</li>\n<li><b>查主体与范围：</b>排除偷换主体（B 快递员）、只说“有些人”或部分现象的（A、D）。</li>\n<li><b>辨反面：</b>已经在做、做得到（E）是支持而非质疑。</li>\n</ol>\n<p>本题 C 用“不回购、不收费”证明回收无收益，正走路径①。</p>\n<p><b>变式：</b>若问“最能支持”，则选能证明“回收可省新箱成本或可收费用、且快递点已在做”的选项。</p>\n<div class=\"tip\"><b>易错：</b>看到“不愿回收”就想选，先核对做这件事的人是不是结论里的主体。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 216\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <defs><marker id=\"ar86\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#3c4045\"/></marker>\n    <marker id=\"ar86r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#b13a2c\"/></marker></defs>\n  <text x=\"104\" y=\"24\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">论据</text>\n  <text x=\"310\" y=\"24\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">隐含的收益环节</text>\n  <text x=\"528\" y=\"24\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">专家结论</text>\n  <rect x=\"20\" y=\"34\" width=\"168\" height=\"56\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <text x=\"104\" y=\"58\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">旧纸箱多被当垃圾</text>\n  <text x=\"104\" y=\"76\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">新纸箱在快递点收费</text>\n  <line x1=\"190\" y1=\"62\" x2=\"224\" y2=\"62\" stroke=\"#3c4045\" stroke-width=\"1.5\" marker-end=\"url(#ar86)\"/>\n  <rect x=\"228\" y=\"34\" width=\"164\" height=\"56\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <text x=\"310\" y=\"58\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">回收旧箱：省下新箱钱</text>\n  <text x=\"310\" y=\"76\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">或可向客户收费？</text>\n  <line x1=\"394\" y1=\"62\" x2=\"430\" y2=\"62\" stroke=\"#3c4045\" stroke-width=\"1.5\" marker-end=\"url(#ar86)\"/>\n  <line x1=\"405\" y1=\"55\" x2=\"419\" y2=\"69\" stroke=\"#b13a2c\" stroke-width=\"2\"/>\n  <line x1=\"419\" y1=\"55\" x2=\"405\" y2=\"69\" stroke=\"#b13a2c\" stroke-width=\"2\"/>\n  <rect x=\"436\" y=\"34\" width=\"184\" height=\"56\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <text x=\"528\" y=\"58\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">合于自身利益</text>\n  <text x=\"528\" y=\"76\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">故应有回收积极性</text>\n  <rect x=\"176\" y=\"134\" width=\"288\" height=\"68\" fill=\"#f3e4df\" stroke=\"#b13a2c\" stroke-width=\"1.6\"/>\n  <text x=\"320\" y=\"154\" font-size=\"12\" text-anchor=\"middle\" fill=\"#b13a2c\">C：旧纸箱是客户丢下的</text>\n  <text x=\"320\" y=\"172\" font-size=\"12\" text-anchor=\"middle\" fill=\"#b13a2c\">不花钱回购，提供时也不收费</text>\n  <text x=\"320\" y=\"190\" font-size=\"12\" text-anchor=\"middle\" fill=\"#b13a2c\">⇒ 既无成本可省，也无钱可收</text>\n  <line x1=\"412\" y1=\"134\" x2=\"412\" y2=\"78\" stroke=\"#b13a2c\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\" marker-end=\"url(#ar86r)\"/>\n</svg>",
+     "caption": "因果链断开：C项说明回收旧箱无利可图"
+    }
+   }
+  },
+  {
+   "no": 33,
+   "section": "logic",
+   "type": "加强支持",
+   "topic": "加强支持 · 选非",
+   "stem": [
+    "人们常常听到这样的说法：“天气凉了，大家要小心着凉感冒。”然而着凉未必意味着感冒。“着凉”仅仅指没有穿够保暖的衣物时体温过低的情况，而感冒的原因是病毒或细菌感染。但有研究人员分析了过去 5 年流感疫情监测数据后发现，流感的频繁活动通常发生在当年 11 月至次年 3 月期间。由此他们断定，寒冷天气确实更容易让人感染流行性感冒。"
+   ],
+   "ask": "以下各项如果为真，则除哪项外均能支持上述研究人员的观点？",
+   "options": [
+    "各种病毒在低温且干燥的环境中更稳定，而且繁殖得更快。",
+    "寒冷的天气里，人们更愿意待在温暖的室内，而不愿进行户外活动。",
+    "在通风不良的室内供暖环境中，人体抵御细菌感染的机能会有所减弱。",
+    "温度大幅降低会导致人体温度下降，妨碍呼吸系统和消化系统的正常运转。",
+    "当人体处于紧张状态比如承受低温时，其代谢系统和免疫系统的正常运转将会受到影响。"
+   ],
+   "answer": {
+    "ans": "B",
+    "why": "只说明天冷人们待在室内，未联系到感染流感",
+    "analysis": "<p><b>问法方向：</b>「除哪项外均能支持」是选非题。论据：流感频繁活动通常发生在 11 月至次年 3 月，即寒冷季节（相关）。结论：寒冷天气确实更容易让人感染流行性感冒（因果）。要把相关升为因果，支持项须给出「寒冷 → 更易感染」的机制，路径有两条：病毒端更活跃，或人体端抵抗力下降。</p>\n<p><b>B 项不能支持：</b>寒冷天气里人们更愿意待在温暖的室内，而不愿进行户外活动。这只说明天冷改变了人的活动场所，室内是否拥挤、是否易传播都没说，与「感染流感」没有搭上线，属话题中断，为答案。</p>\n<p><b>其余各项均支持：</b>A 病毒在低温干燥环境中更稳定、繁殖更快，是病毒端机制；C 通风不良的室内供暖环境中，人体抵御感染的机能减弱，是人体端机制（原文说「细菌感染」，但同属抵御感染的机能，与流感同向）；D 温度大幅降低使体温下降，妨碍呼吸系统和消化系统正常运转；E 处于低温紧张状态时，代谢系统和免疫系统的正常运转受影响。D、E 都说寒冷削弱了人体防线。</p>\n<div class=\"tip\"><b>易错：</b>C 说的是「细菌」，不要抠字面排除——它讲的是「抵御感染的机能减弱」，是机制项。</div>",
+    "method": "<p><b>识别信号：</b>论据是「现象 A 与现象 B 同期出现」（统计相关），结论是「A 导致 B」（因果），问支持且为选非。</p>\n<ol class=\"steps\"><li>写因果：寒冷 → 更易感染流感。</li><li>划两条机制通道：病原体端（A）与人体端（C、D、E）。</li><li>查是否「接线」：B 只走到「天冷待在室内」，没走到「感染」，属断线。</li><li>补全检验：若 B 后加「室内人群密集、空气不流通易传播」才算支持。</li></ol>\n<p>本题第 3 步锁定 B。变式：若问「最能支持」，A 直接给病原体机制且无附加条件，通常最优；若换成「哪项不能支持」，仍回到「有没有接上感染」这一条。</p>\n<div class=\"tip\"><b>易错：</b>「相关不等于因果」，支持题的任务正是补一条把两者连起来的机制。</div>",
+    "fig": null
+   }
+  },
+  {
+   "no": 37,
+   "section": "logic",
+   "type": "加强支持",
+   "topic": "加强支持 · 方法可行",
+   "stem": [
+    "脉冲星是银河系中难得的定位点，对导航极为有用。通过测量来自 3 颗或更多脉冲星每个脉冲的微小变化，航天器可以利用三角测量法确定自己在银河系中的位置。1972 年，科学家在一台宇宙探测器上安装了刻有 14 颗脉冲星的铭牌，这些脉冲星被当作一组特殊的宇宙路标，科学家试图以此引导外星人来到地球。但有专家断言，地球人制作的这一“脉冲星地图”很难实现预想的目标。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述专家的观点？",
+   "options": [
+    "科学家曾向太空发射载有地球信息的无线电波，但至今一无所获。",
+    "我们并不了解外星人，贸然邀请并指引他们来地球是非常危险的。",
+    "外星人即使获取铭牌，也可能看不懂铭牌，从而发现不了那 14 颗脉冲星。",
+    "任何先进到足以发现并获取“脉冲星地图”的智慧生物，都能看懂这张地图。",
+    "外星人捕获人类探测器的时间还很遥远，到那时 14 颗脉冲星的位置已发生很大变化，他们即使看懂铭牌，也只能“受骗上当”了。"
+   ],
+   "answer": {
+    "ans": "E",
+    "why": "届时脉冲星位置已大变，外星人即使看懂也受误导",
+    "analysis": "<p><b>论证结构：</b>论据（事实）：1972 年科学家在探测器上安装刻有 14 颗脉冲星的铭牌，把它们当作宇宙路标，试图引导外星人来到地球。专家结论：「脉冲星地图」很难实现预想目标。要支持「难成」，就要指出地图在「被读懂 → 能定位 → 来地球」这条链上有硬伤。</p>\n<p><b>E 项成立：</b>外星人捕获探测器要到很遥远的将来，到那时 14 颗脉冲星的位置已发生很大变化。脉冲星导航靠「每个脉冲的微小变化」去比对坐标，坐标本身漂移了，即使读懂铭牌也只会被引向错误方位，目标落空（见图）。这是原理层面、必然发生的失效。</p>\n<p><b>其余选项：</b>A 是另一套方案（无线电波）至今无果，他方案的失败推不出本方案失败，且「至今」时间太短，与 E 的「遥远将来」不在同一尺度；B 讲贸然邀请外星人的危险，是「该不该做」而非「能不能实现」；C「可能看不懂」只是弱可能性，且 D 恰好说够先进的文明一定看得懂——D 排除了理解障碍，不能支持「很难实现」。</p>\n<div class=\"tip\"><b>易错：</b>D 与 E 的「即使看懂」并不矛盾：E 承认看得懂也照样失败，D 只说看得懂，二者都不支持「目标难成」，但方向不同——D 是反向，C 是弱可能。</div>",
+    "method": "<p><b>识别信号：</b>题干「提出某方案/方法 + 断言它难以达成某目的」，问「最能支持」——属「方法可行」型，要打方案的目的链。</p>\n<ol class=\"steps\"><li>画目的链：看懂铭牌 → 读出脉冲星坐标并定位 → 找到地球。</li><li>逐项问：是否使链上某一环必然断掉？E 说坐标随时间漂移，直接断在定位环。</li><li>降级：讲副作用（B）是价值判断；讲他方案失败（A）是类比；「可能」（C）力度弱。</li><li>辨反向：D 说看得懂，打消「看不懂」的疑虑，与「难成」无关甚至相反。</li></ol>\n<p>本题第 2 步锁定 E。变式：若问「最能质疑」，则找说明该方案能达成目的的项（如 D 加上「且坐标铭牌可长期读出」）。</p>\n<div class=\"tip\"><b>易错：</b>「至今一无所获」只说明过去短时间、另一方式的结果，不能等同于脉冲星地图在遥远将来失效。</div>",
+    "fig": {
+     "caption": "目的链在「定位」处断裂：脉冲星坐标随时间漂移",
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 212\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <defs><marker id=\"ar65\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#3c4045\"/></marker>\n  <marker id=\"ar65r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#b13a2c\"/></marker></defs>\n  <rect x=\"20\" y=\"20\" width=\"170\" height=\"58\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <text x=\"105\" y=\"45\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1b1c1e\">① 看懂铭牌</text>\n  <text x=\"105\" y=\"66\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">14 颗脉冲星＝路标</text>\n  <rect x=\"216\" y=\"20\" width=\"168\" height=\"58\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <text x=\"300\" y=\"45\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1b1c1e\">② 定出地球方位</text>\n  <text x=\"300\" y=\"66\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">比对每次脉冲的微小变化</text>\n  <rect x=\"440\" y=\"20\" width=\"170\" height=\"58\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <text x=\"525\" y=\"45\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1b1c1e\">③ 找到地球</text>\n  <text x=\"525\" y=\"66\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">预想目标达成</text>\n  <line x1=\"190\" y1=\"49\" x2=\"212\" y2=\"49\" stroke=\"#3c4045\" stroke-width=\"1.4\" marker-end=\"url(#ar65)\"/>\n  <line x1=\"384\" y1=\"49\" x2=\"436\" y2=\"49\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <line x1=\"403\" y1=\"42\" x2=\"417\" y2=\"56\" stroke=\"#b13a2c\" stroke-width=\"1.9\"/>\n  <line x1=\"417\" y1=\"42\" x2=\"403\" y2=\"56\" stroke=\"#b13a2c\" stroke-width=\"1.9\"/>\n  <rect x=\"110\" y=\"104\" width=\"420\" height=\"58\" fill=\"#f3e4df\" stroke=\"#b13a2c\" stroke-width=\"1.4\"/>\n  <text x=\"320\" y=\"128\" font-size=\"13\" text-anchor=\"middle\" fill=\"#b13a2c\">E：外星人捕获探测器时已很遥远</text>\n  <text x=\"320\" y=\"150\" font-size=\"13\" text-anchor=\"middle\" fill=\"#b13a2c\">届时 14 颗脉冲星已移位，坐标失效</text>\n  <line x1=\"410\" y1=\"104\" x2=\"410\" y2=\"64\" stroke=\"#b13a2c\" stroke-width=\"1.5\" marker-end=\"url(#ar65r)\"/>\n  <text x=\"320\" y=\"194\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1b1c1e\">目标链断在「定位」一环 ⇒ 地图很难实现预想目标</text>\n</svg>"
+    }
+   }
+  },
+  {
+   "no": 40,
+   "section": "logic",
+   "type": "分析推理",
+   "topic": "分析推理 · 比赛胜负",
+   "stem": [
+    "某单位举办两轮羽毛球单打表演赛，共有甲、乙、丙、丁、戊、己 6 位选手参加。每轮表演赛都按以下组合进行了 5 场比赛：甲对乙、甲对丁、丙对戊、丙对丁、戊对己。已知：",
+    "（1）每场比赛均决出胜负。",
+    "（2）每轮比赛中，各参赛选手均至多输一场。",
+    "（3）每轮比赛决出的冠军在该轮比赛中未有败绩，甲在第一轮比赛中获冠军。",
+    "（4）只有一组选手在第二轮比赛中的胜负结果与第一轮相同，其余任一组选手的两轮比赛结果均不同。"
+   ],
+   "ask": "根据上述信息，可以得出第二轮表演赛的冠军是：",
+   "options": [
+    "乙。",
+    "丙。",
+    "丁。",
+    "戊。",
+    "己。"
+   ],
+   "optcols": "cols-5",
+   "answer": {
+    "ans": "E",
+    "why": "第二轮冠军是己（己全胜）",
+    "analysis": "<p><b>第一轮：由「甲未输」一路推。</b>甲是第一轮冠军且在该轮未有败绩 ⇒ 甲胜乙、甲胜丁。</p>\n<ul class=\"steps\"><li>乙只与甲交手，已负 1 场。</li><li>丁负于甲，已负 1 场；每人至多负 1 场 ⇒ 丁对其余的丙必须胜：丁＞丙。</li><li>丙负于丁 ⇒ 丙对其余的戊必须胜：丙＞戊。</li><li>戊负于丙 ⇒ 戊对其余的己必须胜：戊＞己。</li></ul>\n<p>第一轮：甲＞乙、甲＞丁、丁＞丙、丙＞戊、戊＞己。败场：甲 0、乙 1、丙 1、丁 1、戊 1、己 1。</p>\n<p><b>第二轮：恰有一组与第一轮相同，按「哪组不变」分 5 类。</b></p>\n<ul class=\"steps\"><li><b>甲—乙不变：</b>第二轮为 甲＞乙、丁＞甲、戊＞丙、丙＞丁、己＞戊。败场：甲 1（负丁）、乙 1、丙 1（负戊）、丁 1（负丙）、戊 1（负己）、己 0。全部 ≤1，己两场全胜，是冠军。</li><li><b>甲—丁不变：</b>第二轮 乙＞甲、甲＞丁、戊＞丙、丙＞丁、己＞戊，丁负于甲、丙两场，超出 1 场，淘汰。</li><li><b>丙—戊不变：</b>第二轮 乙＞甲、丁＞甲、丙＞戊、丙＞丁、己＞戊，甲负于乙、丁两场，淘汰。</li><li><b>丙—丁不变：</b>第二轮 乙＞甲、丁＞甲、戊＞丙、丁＞丙、己＞戊，甲仍负两场，淘汰。</li><li><b>戊—己不变：</b>第二轮 乙＞甲、丁＞甲、戊＞丙、丙＞丁、戊＞己，甲仍负两场，淘汰。</li></ul>\n<p>只有第 1 类成立，此时己无败绩，第二轮冠军是己，选 E。</p>\n<div class=\"tip\"><b>易错：</b>「恰有一组相同」意味着其余四组<b>全部反转</b>；检验时要把每个人的败场都数一遍，不能只看冠军候选。</div>",
+    "method": "<p>「部分对阵的胜负推理」题，抓住<b>「每人至多输一场」的传递链</b>与<b>唯一分类变量</b>。</p>\n<ol class=\"steps\"><li><b>把冠军翻译成「全胜」。</b>冠军在该轮无败绩 ⇒ 他参加的比赛全部获胜：第一轮甲是冠军 ⇒ 甲＞乙、甲＞丁。</li><li><b>顺着败场传下去。</b>某人已负 1 场，则其余比赛必须全胜：丁＞丙、丙＞戊、戊＞己，整轮结果被钉死。</li><li><b>把「恰有一组不变」当分类轴。</b>5 组对阵就有 5 种可能，逐一假设。</li><li><b>每类填满表并数败场。</b>有人 2 败即淘汰；只有 1 类存活。</li><li><b>在存活类中找 0 败者。</b>即冠军。</li></ol>\n<p>变式：若改为「恰有两组相同」，同样分类，只是每类要核对两组是否都与第一轮一致。</p>\n<div class=\"tip\"><b>易错：</b>只验证候选冠军是否全胜，忘了检查其他选手有没有超过 1 败。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 280\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"110\" y=\"20\" width=\"140\" height=\"32\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"180\" y=\"40.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">对阵</text><rect x=\"250\" y=\"20\" width=\"120\" height=\"32\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"310\" y=\"40.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">第一轮胜者</text><rect x=\"370\" y=\"20\" width=\"160\" height=\"32\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"450\" y=\"40.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">第二轮（设甲乙不变）</text><rect x=\"110\" y=\"52\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"180\" y=\"72.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">甲 — 乙</text><rect x=\"250\" y=\"52\" width=\"120\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"310\" y=\"72.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">甲</text><rect x=\"370\" y=\"52\" width=\"160\" height=\"32\" fill=\"#f3e4df\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"450\" y=\"72.68\" font-size=\"13\" fill=\"#b13a2c\" text-anchor=\"middle\">甲（不变）</text><rect x=\"110\" y=\"84\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"180\" y=\"104.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">甲 — 丁</text><rect x=\"250\" y=\"84\" width=\"120\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"310\" y=\"104.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">甲</text><rect x=\"370\" y=\"84\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"450\" y=\"104.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丁</text><rect x=\"110\" y=\"116\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"180\" y=\"136.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丙 — 戊</text><rect x=\"250\" y=\"116\" width=\"120\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"310\" y=\"136.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丙</text><rect x=\"370\" y=\"116\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"450\" y=\"136.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">戊</text><rect x=\"110\" y=\"148\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"180\" y=\"168.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丙 — 丁</text><rect x=\"250\" y=\"148\" width=\"120\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"310\" y=\"168.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丁</text><rect x=\"370\" y=\"148\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"450\" y=\"168.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丙</text><rect x=\"110\" y=\"180\" width=\"140\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"180\" y=\"200.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">戊 — 己</text><rect x=\"250\" y=\"180\" width=\"120\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"310\" y=\"200.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">戊</text><rect x=\"370\" y=\"180\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"450\" y=\"200.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">己</text><text x=\"40\" y=\"228\" font-size=\"11.5\" fill=\"#3c4045\" text-anchor=\"start\">第一轮：甲＞乙、甲＞丁、丁＞丙、丙＞戊、戊＞己（甲 0 败）</text><text x=\"40\" y=\"246\" font-size=\"11.5\" fill=\"#3c4045\" text-anchor=\"start\">第二轮（甲乙不变）：甲＞乙、丁＞甲、戊＞丙、丙＞丁、己＞戊</text><text x=\"40\" y=\"264\" font-size=\"11.5\" fill=\"#b13a2c\" text-anchor=\"start\">负场：甲1 乙1 丙1 丁1 戊1 己0 ⇒ 己全胜；其余 4 种「不变」均有人 2 败</text></svg>",
+     "caption": "两轮胜负对照：甲乙不变时己全胜夺冠"
+    }
+   }
+  },
+  {
+   "no": 43,
+   "section": "logic",
+   "type": "综合推理",
+   "topic": "综合推理 · 规则定义",
+   "stem": [
+    "曼特洛编码是只能按照如下 3 条规则生成的符号串：",
+    "（1）曼特洛图形只有三个：▲、▽、☆。",
+    "（2）一对圆括号中若只含有 0 个、1 个或者 2 个不同的曼特洛图形，则为曼特洛编码。",
+    "（3）一对圆括号中若只含有 1 个或 2 个曼特洛编码且不含其他符号，则也为曼特洛编码。"
+   ],
+   "ask": "根据上述规定，以下哪项符号串是曼特洛编码？",
+   "options": [
+    "(()(▲☆)(☆▽))。",
+    "((▲☆)(☆(▽)))。",
+    "((▲)(☆())(☆▽))。",
+    "((▲)(((☆▽)())))。",
+    "((▲)(☆)(▽())☆)。"
+   ],
+   "optcols": "cols-2",
+   "answer": {
+    "ans": "D",
+    "why": "((▲)(((☆▽)()))) 是曼特洛编码",
+    "analysis": "<p><b>先翻译规则。</b>一对括号要成为「曼特洛编码」，必须走通两条路之一：（2）里面只有 0 个、1 个或 2 个<b>不同</b>的图形（▲、▽、☆），不能有括号；（3）里面只有 1 个或 2 个<b>编码</b>，且不含任何图形。两处都要点：图形个数上限 2 且须两两不同；编码个数上限 2；图形与编码不能混装。</p>\n<ul class=\"steps\"><li><b>A．(()(▲☆)(☆▽))：</b>最外层含 ()、（▲☆)、（☆▽) 三个编码，规则（3）只许 1–2 个 ✗。</li><li><b>B．((▲☆)(☆(▽)))：</b>(▲☆) 合法；但 (☆(▽)) 里既有图形 ☆ 又有编码 (▽)，规则（2）（3）都不合，本身不是编码，外层也就凑不成 ✗。</li><li><b>C．((▲)(☆())(☆▽))：</b>外层含 (▲)、（☆()）、（☆▽) 三个部分，其中 (☆()) 又是「图形＋编码」混装，双重犯规 ✗。</li><li><b>D．((▲)(((☆▽)())))：</b>逐层看：() 含 0 个图形 ✓；☆▽ 两个不同图形 → (☆▽) ✓；(☆▽) 与 () 两个编码 → ((☆▽)()) ✓；再套一层只含 1 个编码 → (((☆▽)())) ✓；(▲) 含 1 个图形 ✓；最外层恰含 (▲) 与 (((☆▽)())) 两个编码，不含别的 ✓。整串合法。</li><li><b>E．((▲)(☆)(▽())☆)：</b>外层含 (▲)、（☆)、（▽()) 三个编码，还多出一个图形 ☆；且 (▽()) 是图形＋编码混装，✗。</li></ul>\n<p>选 D。</p>\n<div class=\"tip\"><b>易错：</b>把（▲▲) 这类「两个相同图形」当合法——规则要求 2 个图形<b>不同</b>；以及把 (☆(▽)) 误判为「1 个图形加 1 个编码所以是 2 个」。</div>",
+    "method": "<p>递归定义（曼特洛编码、合法括号串、表达式）题，用<b>由内向外逐层判定</b>，把每个合法括号整体折算成「1 个编码」向上贡献。</p>\n<ol class=\"steps\"><li><b>抄清两种基本情形与递归情形。</b>括号内要么是 0–2 个不同图形，要么是 1–2 个编码，两者不能混装。</li><li><b>从最内层括号开始。</b>空括号合法；单图形合法；两图形须不同；只含编码则数个数，超过 2 个即非法；图形与编码并存即非法。</li><li><b>一层合法后整体记作 1 个编码</b>，向外传递，逐层外推。</li><li><b>选项题优先查两类硬伤：</b>外层个数超限（3 个以上）；图形与编码混装。</li></ol>\n<p>变式：若规则改成「2 个不同编码」，则只含 2 个编码的括号才合法，单编码的 ((▲)) 会变成非法。</p>\n<div class=\"tip\"><b>易错：</b>把两个相同图形 (▲▲) 当合法；把含 3 个编码的外层当「不到 2 个」漏看。</div>",
+    "fig": null
+   }
+  },
+  {
+   "no": 45,
+   "section": "logic",
+   "type": "分析推理",
+   "topic": "分析推理 · 五谷方阵",
+   "stem": [
+    "下面有一 5×5 的方阵，它所含的每个小方格中均可填入“稻”“黍”“稷”“麦”“豆”五谷名称之一，有部分方格已经填入。要求该方阵每行、每列的五个小方格中均含有五谷名称，不能重复也不能遗漏。"
+   ],
+   "ask": "根据上述要求，以下哪项是方阵①空格中应填入的五谷名称？",
+   "options": [
+    "麦。",
+    "豆。",
+    "稻。",
+    "稷。",
+    "黍。"
+   ],
+   "optcols": "cols-5",
+   "fig": "\n<svg class=\"svg-fig\" viewBox=\"0 0 250 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"5×5 五谷方阵\">\n  <rect x=\"8\" y=\"8\" width=\"234\" height=\"216\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n  <g stroke=\"#222\" stroke-width=\"0.9\">\n    <line x1=\"54.8\" y1=\"8\" x2=\"54.8\" y2=\"224\"/>\n    <line x1=\"101.6\" y1=\"8\" x2=\"101.6\" y2=\"224\"/>\n    <line x1=\"148.4\" y1=\"8\" x2=\"148.4\" y2=\"224\"/>\n    <line x1=\"195.2\" y1=\"8\" x2=\"195.2\" y2=\"224\"/>\n    <line x1=\"8\" y1=\"51.2\" x2=\"242\" y2=\"51.2\"/>\n    <line x1=\"8\" y1=\"94.4\" x2=\"242\" y2=\"94.4\"/>\n    <line x1=\"8\" y1=\"137.6\" x2=\"242\" y2=\"137.6\"/>\n    <line x1=\"8\" y1=\"180.8\" x2=\"242\" y2=\"180.8\"/>\n  </g>\n  <g font-family=\"NSerif, SimSun, serif\" font-size=\"25\" fill=\"#222\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"31.4\" y=\"29.6\">稷</text>\n    <text x=\"78.2\" y=\"29.6\">麦</text>\n    <text x=\"218.6\" y=\"29.6\">黍</text>\n    <text x=\"31.4\" y=\"72.8\">麦</text>\n    <text x=\"78.2\" y=\"72.8\">豆</text>\n    <text x=\"218.6\" y=\"72.8\">稷</text>\n    <text x=\"218.6\" y=\"116\">豆</text>\n    <text x=\"125\" y=\"159.2\">黍</text>\n    <text x=\"218.6\" y=\"159.2\">麦</text>\n    <text x=\"78.2\" y=\"202.4\">稷</text>\n    <text x=\"218.6\" y=\"202.4\">稻</text>\n  </g>\n  <!-- ① 标记 -->\n  <circle cx=\"172\" cy=\"116\" r=\"10.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.2\"/>\n  <text x=\"172\" y=\"117\" font-family=\"Cambria, Times New Roman, serif\" font-size=\"15\" fill=\"#222\" text-anchor=\"middle\" dominant-baseline=\"central\">1</text>\n</svg>\n",
+   "figw": "52mm",
+   "answer": {
+    "ans": "A",
+    "why": "①（第3行第4列）填“麦”",
+    "analysis": "<p>每行、每列五谷各一次，是五阶拉丁方，只用行列排除；记格为（行,列）。</p>\n<ul class=\"steps\"><li><b>第 2 列</b>已有麦(1,2)、豆(2,2)、稷(5,2)，只缺稻、黍，落在 (3,2)、(4,2)。第 4 行已有黍(4,3)，故 (4,2)＝稻、(3,2)＝黍。</li>\n<li><b>第 2 行</b>缺稻、黍，落在 (2,3)、(2,4)；第 3 列已有黍(4,3)，故 (2,3)＝稻、(2,4)＝黍。</li>\n<li><b>第 1 行</b>缺稻、豆，落在 (1,3)、(1,4)；第 3 列已有稻(2,3)，故 (1,3)＝豆、(1,4)＝稻。</li>\n<li><b>第 3 列</b>现有豆(1,3)、稻(2,3)、黍(4,3)，缺稷、麦，落在 (3,3)、(5,3)。第 5 行已有稷(5,2)、稻(5,5)，缺黍、麦、豆，与 {稷,麦} 取交只得麦 → (5,3)＝麦、(3,3)＝稷。</li>\n<li><b>第 3 行</b>已有黍(3,2)、稷(3,3)、豆(3,5)，缺稻、麦，落在 (3,1)、(3,4)。第 1 列已有麦(2,1)，故 (3,1)＝稻，(3,4)＝麦。</li></ul>\n<p>所以 ①＝麦，选 A。</p>\n<p><b>回填验算：</b>第 1 列剩 (4,1)＝豆、(5,1)＝黍；第 4 行 (4,4)＝稷；第 5 行 (5,4)＝豆。全阵为 稷麦豆稻黍／麦豆稻黍稷／稻黍稷麦豆／豆稻黍稷麦／黍稷麦豆稻，逐行逐列检查均五味齐全、无重复。</p>\n<p><b>其余选项：</b>豆出现在 (1,3)、(4,1)、(5,4)，稻出现在 (1,4)、(2,3)、(3,1)，稷出现在 (2,5)、(3,3)、(4,4)，黍出现在 (1,5)、(2,4)、(3,2)，都不在 ① 的位置上。</p>",
+    "method": "<p><b>识别信号：</b>n×n 方格填 n 个符号，“每行每列不重复”，只问某一格。</p>\n<p><b>操作：</b></p><ol class=\"steps\"><li>给每行、每列写“缺哪几个”，先挑已填最多的行或列（本题第 2 列、第 2 行）。</li><li>取“行候选 ∩ 列候选”只剩 1 个的交叉格，立即定值并回填更新。</li><li>连锁推进：每定一格，删去同行同列的该候选。</li><li>只问某格时不必全解：① 靠“第 3 行缺稻、麦，而 (3,1) 受第 1 列已有麦限制”收窄到唯一。</li></ol>\n<p><b>迁移：</b>数独式方阵一律“候选＋唯一交叉”；若题干加“对角线也不重复”，多两条候选约束即可。</p>\n<div class=\"tip\"><b>易错：</b>只按行列互斥，别凭“看起来对称”猜；每填一格都要同行同列同时核对。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 278\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#1b1c1e\">五谷方阵：浅底＝已给，红字＝推得，①＝(第3行,第4列)</text>\n  <rect x=\"140\" y=\"56\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"176\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">稷</text>\n  <rect x=\"212\" y=\"56\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"248\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">麦</text>\n  <text x=\"320\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">豆</text>\n  <text x=\"392\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">稻</text>\n  <rect x=\"428\" y=\"56\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"464\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">黍</text>\n  <rect x=\"140\" y=\"94\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"176\" y=\"118\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">麦</text>\n  <rect x=\"212\" y=\"94\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"248\" y=\"118\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">豆</text>\n  <text x=\"320\" y=\"118\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">稻</text>\n  <text x=\"392\" y=\"118\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">黍</text>\n  <rect x=\"428\" y=\"94\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"464\" y=\"118\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">稷</text>\n  <text x=\"176\" y=\"156\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">稻</text>\n  <text x=\"248\" y=\"156\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">黍</text>\n  <text x=\"320\" y=\"156\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">稷</text>\n  <rect x=\"356\" y=\"132\" width=\"72\" height=\"38\" fill=\"#f3e4df\" stroke=\"#b13a2c\" stroke-width=\"1.3\"/>\n  <text x=\"392\" y=\"156\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">麦</text>\n  <rect x=\"428\" y=\"132\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"464\" y=\"156\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">豆</text>\n  <text x=\"176\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">豆</text>\n  <text x=\"248\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">稻</text>\n  <rect x=\"284\" y=\"170\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"320\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">黍</text>\n  <text x=\"392\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">稷</text>\n  <rect x=\"428\" y=\"170\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"464\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">麦</text>\n  <text x=\"176\" y=\"232\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">黍</text>\n  <rect x=\"212\" y=\"208\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"248\" y=\"232\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">稷</text>\n  <text x=\"320\" y=\"232\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">麦</text>\n  <text x=\"392\" y=\"232\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b13a2c\">豆</text>\n  <rect x=\"428\" y=\"208\" width=\"72\" height=\"38\" fill=\"#f8f4ea\"/>\n  <text x=\"464\" y=\"232\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1c1e\">稻</text>\n  <rect x=\"140\" y=\"56\" width=\"360\" height=\"190\" fill=\"none\" stroke=\"#1b1c1e\" stroke-width=\"1.5\"/>\n  <line x1=\"212\" y1=\"56\" x2=\"212\" y2=\"246\" stroke=\"#3c4045\" stroke-width=\"1\"/>\n  <line x1=\"140\" y1=\"94\" x2=\"500\" y2=\"94\" stroke=\"#3c4045\" stroke-width=\"1\"/>\n  <line x1=\"284\" y1=\"56\" x2=\"284\" y2=\"246\" stroke=\"#3c4045\" stroke-width=\"1\"/>\n  <line x1=\"140\" y1=\"132\" x2=\"500\" y2=\"132\" stroke=\"#3c4045\" stroke-width=\"1\"/>\n  <line x1=\"356\" y1=\"56\" x2=\"356\" y2=\"246\" stroke=\"#3c4045\" stroke-width=\"1\"/>\n  <line x1=\"140\" y1=\"170\" x2=\"500\" y2=\"170\" stroke=\"#3c4045\" stroke-width=\"1\"/>\n  <line x1=\"428\" y1=\"56\" x2=\"428\" y2=\"246\" stroke=\"#3c4045\" stroke-width=\"1\"/>\n  <line x1=\"140\" y1=\"208\" x2=\"500\" y2=\"208\" stroke=\"#3c4045\" stroke-width=\"1\"/>\n  <text x=\"176\" y=\"50\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">列1</text>\n  <text x=\"248\" y=\"50\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">列2</text>\n  <text x=\"320\" y=\"50\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">列3</text>\n  <text x=\"392\" y=\"50\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">列4</text>\n  <text x=\"464\" y=\"50\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">列5</text>\n  <text x=\"132\" y=\"80\" font-size=\"11\" text-anchor=\"end\" fill=\"#3c4045\">行1</text>\n  <text x=\"132\" y=\"118\" font-size=\"11\" text-anchor=\"end\" fill=\"#3c4045\">行2</text>\n  <text x=\"132\" y=\"156\" font-size=\"11\" text-anchor=\"end\" fill=\"#3c4045\">行3</text>\n  <text x=\"132\" y=\"194\" font-size=\"11\" text-anchor=\"end\" fill=\"#3c4045\">行4</text>\n  <text x=\"132\" y=\"232\" font-size=\"11\" text-anchor=\"end\" fill=\"#3c4045\">行5</text>\n  <text x=\"144\" y=\"144\" font-size=\"10\" fill=\"#b13a2c\">①</text>\n  <text x=\"140\" y=\"266\" font-size=\"11\" fill=\"#1b1c1e\">①：第 3 行缺稻、麦；第 1 列已有麦 → (3,1)＝稻，①＝麦（A）</text>\n</svg>",
+     "caption": "五谷方阵全部已知格与推得的解，①为第3行第4列"
+    }
+   }
+  },
+  {
+   "no": 47,
+   "section": "logic",
+   "type": "综合推理",
+   "topic": "综合推理 · 假言推理",
+   "stem": [
+    "某大学从候选人甲、乙、丙、丁、戊、己、庚 7 人中选出 3 人作为本年度优秀教师。已知：",
+    "（1）甲、丙、丁、戊、己中至多有 2 人入选。",
+    "（2）若戊、己都没有入选，则丁、庚也都没有入选。",
+    "（3）若乙、庚中至少有 1 人没入选，则甲、丙都入选。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "options": [
+    "甲入选。",
+    "乙入选。",
+    "丙入选。",
+    "戊入选。",
+    "庚入选。"
+   ],
+   "optcols": "cols-5",
+   "answer": {
+    "ans": "B",
+    "why": "乙必定入选，其他选项均不必然",
+    "analysis": "<p><b>读条件。</b>7 人选 3 人。（1）甲、丙、丁、戊、己这 5 人中至多入选 2 人，换言之 3 个名额里至少有 1 个要给乙、庚；（2）若戊、己都落选，则丁、庚也落选；（3）若乙、庚中至少 1 人落选，则甲、丙都入选。</p>\n<p><b>突破口：问「谁必然入选」，就先假设他不入选。</b>设乙不入选。</p>\n<ul class=\"steps\"><li>（3）的前件「乙、庚中至少 1 人没入选」已成立（乙就没入选），故甲、丙都入选，已占 2 个名额。</li><li>第 3 人只能从丁、戊、己、庚中产生；但甲、丙已在（1）的 5 人名单里占满 2 个位置，丁、戊、己再入选就会使这 5 人中达到 3 人，违反（1）。所以第 3 人只能是庚，入选者被逼成 {甲、丙、庚}。</li><li>在这个组合里戊、己都没入选，（2）的前件成立，推出丁、庚也都没有入选——与「庚入选」矛盾。</li></ul>\n<p>于是假设不成立，<b>乙必然入选</b>，选 B。</p>\n<p><b>验证其余不必然。</b>穷举得到三组可行方案：① {乙、庚、戊}：5 人名单里只有戊入选（合（1））；（2）前件假（戊入选）；（3）前件假（乙、庚都入选）。② {乙、庚、己}：5 人名单里只有己入选，（2）前件假（己入选），（3）前件假。③ {甲、乙、丙}：5 人名单里甲、丙恰 2 人（合（1））；戊、己落选且丁、庚也落选，合（2）；（3）前件真（庚落选）而甲、丙确已入选。对照三组：甲、丙在①②落选，戊在②③落选，庚在③落选，丁从未入选——A、C、D、E 都不必然。</p>\n<div class=\"tip\"><b>易错：</b>举出「乙入选」的一个可行例子就选 B，那只是验证不是证明；必然性要靠排除「乙不入选」，其余选项要逐一给出反例。</div>",
+    "method": "<p>「N 选 k ＋ 假言」问「必然入选／必然不入选」，标准打法是<b>反证前件 ＋ 穷举可行方案</b>。</p>\n<ol class=\"steps\"><li><b>先算人数账。</b>「某 5 人中至多 2 人」＝剩下 2 人中至少 1 人入选，这决定了名额的「来源」。</li><li><b>反证：假设结论的否定。</b>问「乙必然入选」，就设乙不入选；问「乙必然不入选」，就设乙入选。</li><li><b>补齐假言前件。</b>把假设代进「至少 1 人怎样」的条件：否定式假设天然满足「至少一个」，前件一真，后件立刻可用。</li><li><b>用上限截断。</b>由（1）的上限锁定第 3 人只能是庚，再让（2）出面打矛盾。</li><li><b>构造全部可行组。</b>把 3 人组合找全（通常 2–4 组），每组回代三条条件，未在每组出现的选项即不必然。</li></ol>\n<div class=\"tip\"><b>易错：</b>（2）这种「两人都不入选 → 另两人也不入选」的条件最容易被跳过，反证时恰好是它给出矛盾。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 306\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"320\" y=\"20\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">三种可行方案（√ 入选，× 落选）：每种都满足（1）（2）（3）</text><rect x=\"62\" y=\"30\" width=\"80\" height=\"34\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"102\" y=\"51.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">人选</text><rect x=\"142\" y=\"30\" width=\"105\" height=\"34\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"194.5\" y=\"51.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">方案① 乙庚戊</text><rect x=\"247\" y=\"30\" width=\"105\" height=\"34\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"299.5\" y=\"51.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">方案② 乙庚己</text><rect x=\"352\" y=\"30\" width=\"105\" height=\"34\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"404.5\" y=\"51.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">方案③ 甲乙丙</text><rect x=\"457\" y=\"30\" width=\"135\" height=\"34\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"524.5\" y=\"51.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">每组都入选？</text><rect x=\"62\" y=\"64\" width=\"80\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"102\" y=\"83.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">甲</text><rect x=\"142\" y=\"64\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"194.5\" y=\"84.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"247\" y=\"64\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"299.5\" y=\"84.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"352\" y=\"64\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"404.5\" y=\"84.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"457\" y=\"64\" width=\"135\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"524.5\" y=\"83.5\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"middle\">不必然</text><rect x=\"62\" y=\"94\" width=\"80\" height=\"30\" fill=\"#f3e4df\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"102\" y=\"113.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">乙</text><rect x=\"142\" y=\"94\" width=\"105\" height=\"30\" fill=\"#f3e4df\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"194.5\" y=\"114.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"247\" y=\"94\" width=\"105\" height=\"30\" fill=\"#f3e4df\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"299.5\" y=\"114.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"352\" y=\"94\" width=\"105\" height=\"30\" fill=\"#f3e4df\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"404.5\" y=\"114.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"457\" y=\"94\" width=\"135\" height=\"30\" fill=\"#f3e4df\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"524.5\" y=\"113.5\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"middle\">必然入选</text><rect x=\"62\" y=\"124\" width=\"80\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"102\" y=\"143.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丙</text><rect x=\"142\" y=\"124\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"194.5\" y=\"144.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"247\" y=\"124\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"299.5\" y=\"144.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"352\" y=\"124\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"404.5\" y=\"144.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"457\" y=\"124\" width=\"135\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"524.5\" y=\"143.5\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"middle\">不必然</text><rect x=\"62\" y=\"154\" width=\"80\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"102\" y=\"173.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丁</text><rect x=\"142\" y=\"154\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"194.5\" y=\"174.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"247\" y=\"154\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"299.5\" y=\"174.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"352\" y=\"154\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"404.5\" y=\"174.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"457\" y=\"154\" width=\"135\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"524.5\" y=\"173.5\" font-size=\"12.5\" fill=\"#b13a2c\" text-anchor=\"middle\">必不入选</text><rect x=\"62\" y=\"184\" width=\"80\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"102\" y=\"203.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">戊</text><rect x=\"142\" y=\"184\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"194.5\" y=\"204.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"247\" y=\"184\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"299.5\" y=\"204.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"352\" y=\"184\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"404.5\" y=\"204.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"457\" y=\"184\" width=\"135\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"524.5\" y=\"203.5\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"middle\">不必然</text><rect x=\"62\" y=\"214\" width=\"80\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"102\" y=\"233.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">己</text><rect x=\"142\" y=\"214\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"194.5\" y=\"234.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"247\" y=\"214\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"299.5\" y=\"234.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"352\" y=\"214\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"404.5\" y=\"234.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"457\" y=\"214\" width=\"135\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"524.5\" y=\"233.5\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"middle\">不必然</text><rect x=\"62\" y=\"244\" width=\"80\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"102\" y=\"263.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">庚</text><rect x=\"142\" y=\"244\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"194.5\" y=\"264.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"247\" y=\"244\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"299.5\" y=\"264.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">√</text><rect x=\"352\" y=\"244\" width=\"105\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"404.5\" y=\"264.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"457\" y=\"244\" width=\"135\" height=\"30\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"524.5\" y=\"263.5\" font-size=\"12.5\" fill=\"#3c4045\" text-anchor=\"middle\">不必然</text><text x=\"320\" y=\"294\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">只有乙在三种方案中都入选；其余每人至少有一种方案落选</text></svg>",
+     "caption": "三种可行方案对照：只有乙在每组中都入选"
+    }
+   }
+  },
+  {
+   "no": 49,
+   "section": "logic",
+   "type": "综合推理",
+   "topic": "综合推理 · 假言选言",
+   "stem": [
+    "某省举办运动会。该省 H 市参加的跳水、射箭、体操、篮球和短跑等项目所获金牌情况如下：",
+    "（1）跳水、射箭至少有一项获得金牌。",
+    "（2）若射箭、短跑中至少有一项获得金牌，则体操也获得金牌。",
+    "（3）若短跑、篮球中至少有一项未获金牌，则跳水也未获金牌。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "options": [
+    "跳水获得金牌。",
+    "篮球未获金牌。",
+    "射箭未获金牌。",
+    "体操获得金牌。",
+    "短跑未获金牌。"
+   ],
+   "optcols": "cols-2",
+   "answer": {
+    "ans": "D",
+    "why": "体操必定获得金牌，其余不一定",
+    "analysis": "<p><b>符号化。</b>记 跳、箭、操、篮、短 分别表示「跳水、射箭、体操、篮球、短跑获得金牌」。（1）跳∨箭；（2）(箭∨短)→操；（3）(¬短∨¬篮)→¬跳。</p>\n<p><b>关键：把（3）逆否。</b>（3）的逆否是「跳 → 短∧篮」：只要跳水拿了金牌，短跑、篮球就都拿了金牌。目标是凑出（2）的前件「箭∨短」。</p>\n<ul class=\"steps\"><li><b>情形一：跳获金牌。</b>由（3）的逆否得短获金牌，于是「箭∨短」为真；由（2）得操获金牌。</li><li><b>情形二：跳未获金牌。</b>由（1）「跳∨箭」至少一项真，得箭获金牌，同样「箭∨短」为真；由（2）得操获金牌。</li></ul>\n<p>两种情形穷尽且都推出体操获金牌，选 D。</p>\n<p><b>其余选项为什么不必然。</b>A「跳水获金牌」、E「短跑未获金牌」：取 跳假、箭真、短真、篮真、操真——（1）真（箭）；（2）前件真且操真；（3）前件「¬短∨¬篮」为假，条件全满足，但跳未获金牌、短跑获了金牌，A、E 都不成立。B「篮球未获金牌」、C「射箭未获金牌」：取 跳真、箭真、短真、篮真、操真——（1）（2）（3）均满足（（3）前件假），而篮球、射箭都获了金牌，B、C 不成立。</p>\n<div class=\"tip\"><b>易错：</b>（3）的逆否要把「且」写全：「跳 → 短跑获金牌 <b>且</b> 篮球获金牌」；只写前半句虽然够推出操，却会漏判 B。</div>",
+    "method": "<p>「若干事件真假 ＋ 假言选言」题，若两条分支能汇到同一结论，用<b>二难推理</b>。</p>\n<ol class=\"steps\"><li><b>逐条翻译。</b>「至少一项未获金牌」写成 ¬A∨¬B，当前件时先取逆否：「后件否定 → A 与 B 都获金牌」。</li><li><b>找要证的结论，倒推需要哪个前件。</b>本题要证操，只需证出「箭∨短」。</li><li><b>挑一个是非命题二分。</b>「跳是否获金牌」：跳真 → 短真（逆否）；跳假 → 箭真（用（1））。两支都给出「箭∨短」。</li><li><b>两支都推出同一结论，该结论必然成立。</b></li><li><b>否掉其余选项：</b>各给一组满足全部条件的赋值即可。</li></ol>\n<p>变式：若问「哪些项目可能未获金牌」，同样用赋值法逐个检验。</p>\n<div class=\"tip\"><b>易错：</b>只讨论「跳获金牌」一支就结束；不检查「跳未获金牌」时（1）会把箭推出来。</div>",
+    "fig": null
+   }
+  },
+  {
+   "no": 50,
+   "section": "logic",
+   "type": "分析推理",
+   "topic": "分析推理 · 岗位匹配",
+   "stem": [
+    "甲、乙、丙、丁、戊 5 人参加某单位招聘，他们分别应聘市场部、人事部和外联部 3 个岗位。已知每人都选择了 2 个岗位应聘，其中 1 个岗位 5 人都选择应聘。另外，还知道：",
+    "（1）选择市场部的人数比选择外联部的多 1 人。",
+    "（2）若甲、丙、丁中至少有 1 人选择了市场部，则只有甲和戊选择了外联部。"
+   ],
+   "ask": "根据以上信息，可以得出以下哪项？",
+   "options": [
+    "甲选择了市场部和外联部。",
+    "乙选择了市场部和人事部。",
+    "丙选择了人事部和外联部。",
+    "丁选择了市场部和外联部。",
+    "戊选择了市场部和人事部。"
+   ],
+   "optcols": "cols-2",
+   "answer": {
+    "ans": "B",
+    "why": "乙选择了市场部和人事部",
+    "analysis": "<p>5 人各选 2 岗 → 总人次 10。设市场、人事、外联的人数分别为 m、h、w，则 m＋h＋w＝10，由（1）m＝w＋1；另有一岗被 5 人全选（人数为 5）。</p>\n<p><b>先找“5 人全选”的岗位：</b></p>\n<ul class=\"steps\"><li>若 w＝5（外联全员）：则 m＝6＞5，不可能（总共只有 5 人）。</li><li>若 m＝5（市场全员）：则 w＝4、h＝1。此时甲、丙、丁都选了市场，（2）前件成立，应有“只有甲和戊选外联”即 w＝2，与 w＝4 矛盾。</li><li>故只能是<b>人事 h＝5</b>（人人选人事）。于是 m＋w＝5 且 m＝w＋1 → m＝3，w＝2。</li></ul>\n<p><b>再用（2）：</b>每人已选人事，只需在“市场／外联”中二选一，且市场 3 人、外联 2 人。若（2）前件不成立，即甲、丙、丁都不选市场 → 三人都选外联 → w≥3，与 w＝2 矛盾。故前件成立，后件为真：<b>外联只有甲、戊两人</b>。</p>\n<p><b>落定：</b>外联＝{甲，戊}，市场＝{乙，丙，丁}，方案唯一：甲＝人事＋外联，乙＝人事＋市场，丙＝人事＋市场，丁＝人事＋市场，戊＝人事＋外联。故 B 正确；A（甲市场）、C（丙外联）、D（丁外联）、E（戊市场）都与唯一方案不符。</p>\n<div class=\"tip\"><b>易错：</b>“某岗 5 人全选”要分三种情况检验，别默认是人事；用“人数 ≤ 5”和差值条件淘汰后才唯一。</div>",
+    "method": "<p><b>识别信号：</b>n 人各选固定个数，“有一个岗位全员选”，另给人数差与一条“若……则……”。</p>\n<p><b>操作：</b></p><ol class=\"steps\"><li>列总量方程：m＋h＋w＝n×每人选数（本题 10）。</li><li>对“全员选的岗位”逐个假设，用“人数 ≤ n”“差值条件”“若……则……”的后件校验，淘汰到只剩 1 个。</li><li>得各岗人数后处理“若……则……”：假设前件不成立，看是否与已定人数矛盾；矛盾则前件必真。</li><li>前件真 → 后件真 → 逐人分配唯一落定。</li></ol>\n<p><b>本题：</b>全员选人事 → h＝5、m＝3、w＝2；若甲丙丁都不选市场 → 外联≥3，矛盾 → 外联＝甲、戊。</p>\n<p><b>迁移：</b>“只有甲和戊选 X”既给“谁选 X”，也给“X 共 2 人”，两个方向都要用。</p>\n<div class=\"tip\"><b>易错：</b>“若 P 则 Q”为假只在“P 真 Q 假”时成立，反推人数时不要写反。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 240\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#1b1c1e\">总人次 10＝m＋h＋w，m＝w＋1，且有一岗 5 人全选 → 解唯一</text>\n  <text x=\"100\" y=\"65\" font-size=\"12\" text-anchor=\"end\" fill=\"#1b1c1e\">人事部</text>\n  <text x=\"100\" y=\"103\" font-size=\"12\" text-anchor=\"end\" fill=\"#1b1c1e\">市场部</text>\n  <text x=\"100\" y=\"141\" font-size=\"12\" text-anchor=\"end\" fill=\"#1b1c1e\">外联部</text>\n  <rect x=\"110\" y=\"46\" width=\"300\" height=\"28\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.3\"/>\n  <rect x=\"110\" y=\"84\" width=\"180\" height=\"28\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.3\"/>\n  <rect x=\"110\" y=\"122\" width=\"120\" height=\"28\" fill=\"#f3e4df\" stroke=\"#b13a2c\" stroke-width=\"1.3\"/>\n  <line x1=\"170\" y1=\"46\" x2=\"170\" y2=\"74\" stroke=\"#3c4045\" stroke-width=\"0.7\"/>\n  <line x1=\"230\" y1=\"46\" x2=\"230\" y2=\"74\" stroke=\"#3c4045\" stroke-width=\"0.7\"/>\n  <line x1=\"290\" y1=\"46\" x2=\"290\" y2=\"74\" stroke=\"#3c4045\" stroke-width=\"0.7\"/>\n  <line x1=\"350\" y1=\"46\" x2=\"350\" y2=\"74\" stroke=\"#3c4045\" stroke-width=\"0.7\"/>\n  <line x1=\"170\" y1=\"84\" x2=\"170\" y2=\"112\" stroke=\"#3c4045\" stroke-width=\"0.7\"/>\n  <line x1=\"230\" y1=\"84\" x2=\"230\" y2=\"112\" stroke=\"#3c4045\" stroke-width=\"0.7\"/>\n  <line x1=\"170\" y1=\"122\" x2=\"170\" y2=\"150\" stroke=\"#b13a2c\" stroke-width=\"0.7\"/>\n  <text x=\"140\" y=\"65\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">甲</text>\n  <text x=\"200\" y=\"65\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">乙</text>\n  <text x=\"260\" y=\"65\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">丙</text>\n  <text x=\"320\" y=\"65\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">丁</text>\n  <text x=\"380\" y=\"65\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">戊</text>\n  <text x=\"140\" y=\"103\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">乙</text>\n  <text x=\"200\" y=\"103\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">丙</text>\n  <text x=\"260\" y=\"103\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1b1c1e\">丁</text>\n  <text x=\"140\" y=\"141\" font-size=\"12\" text-anchor=\"middle\" fill=\"#b13a2c\">甲</text>\n  <text x=\"200\" y=\"141\" font-size=\"12\" text-anchor=\"middle\" fill=\"#b13a2c\">戊</text>\n  <text x=\"420\" y=\"65\" font-size=\"11\" fill=\"#1b1c1e\">5 人（全员）</text>\n  <text x=\"300\" y=\"103\" font-size=\"11\" fill=\"#1b1c1e\">3 人</text>\n  <text x=\"240\" y=\"141\" font-size=\"11\" fill=\"#b13a2c\">2 人</text>\n  <text x=\"24\" y=\"176\" font-size=\"11\" fill=\"#1b1c1e\">每人已人人选人事，只需在 市场／外联 中再选 1 个：市场 3 人、外联 2 人</text>\n  <text x=\"24\" y=\"200\" font-size=\"11\" fill=\"#b13a2c\">若甲、丙、丁都不选市场 → 3 人全挤外联，超过 2 人 →（2）前件必真</text>\n  <text x=\"24\" y=\"224\" font-size=\"11\" fill=\"#1b1c1e\">→ 外联＝甲、戊；市场＝乙、丙、丁　⇒　乙＝人事＋市场（B）</text>\n</svg>",
+     "caption": "三岗位人数：人事 5 人全员选，外联仅甲、戊 2 人"
+    }
+   }
+  },
+  {
+   "no": 51,
+   "section": "logic",
+   "type": "推论题",
+   "topic": "推论题 · 语义推论",
+   "stem": [
+    "在航空公司眼中，旅客大体分为两类：“时间敏感而价格不敏感”且多在工作日出行的群体，“时间不敏感而价格敏感”且多在周末出行的群体。去年，为改善低客流状况，S 航空公司推出了“周末随心飞”特惠产品：用户只需花 3 000 元即可在本年度的任意周六和周日，不限次数乘坐该航空公司除飞往港澳台以外的任意国内航班。据统计，在 S 航的大本营 H 市，多个航班的“周末随心飞”旅客占比超过 90%，且这些旅客大多是从 H 市飞往成都、深圳、三亚、昆明等热点城市的。"
+   ],
+   "ask": "根据上述信息，可以得出以下哪项？",
+   "options": [
+    "有些“周末随心飞”旅客以往并不曾飞往成都。",
+    "去年 S 航推出的“周末随心飞”产品可以跨年兑换使用。",
+    "没有“时间不敏感而价格敏感”的旅客会选择工作日出行。",
+    "有些“时间敏感而价格不敏感”的旅客会乘坐 S 航的周末航班。",
+    "去年乘坐 S 航航班飞往香港的旅客，使用的不是“周末随心飞”特惠产品。"
+   ],
+   "answer": {
+    "ans": "E",
+    "why": "产品不含飞往港澳台航班，飞香港的旅客不可能使用它",
+    "analysis": "<p><b>梳理题干。</b>两类旅客：Ⅰ“时间敏感、价格不敏感、多在工作日出行”；Ⅱ“时间不敏感、价格敏感、多在周末出行”。产品“周末随心飞”：3000 元，限<b>本年度</b>任意周六、周日，不限次数，适用于<b>除飞往港澳台以外</b>的任意国内航班。H 市多个该产品航班旅客占比超 90%，且多从 H 飞往成都、深圳、三亚、昆明等。要求选<b>必然能得出</b>的。</p>\n<ul class=\"steps\">\n<li>E．产品范围明确排除“飞往港澳台”的航班，中国香港属港澳台之列，故去年乘坐 S 航航班飞往香港的旅客不可能使用“周末随心飞”——由范围直接逆否成立。</li>\n<li>A．有些“周末随心飞”旅客以往没飞过成都——统计只说如今多从 H 飞往成都等地，是当下的流向，推不出这些人的过往经历。</li>\n<li>B．可以跨年兑换——产品写明限“本年度”任意周末，跨年不可用，与原文相反。</li>\n<li>C．没有“时间不敏感、价格敏感”的旅客会在工作日出行——原文说这类旅客“多在周末出行”，“多”是趋势而非“全部”，不能推出“没有人在工作日出行”。</li>\n<li>D．有些“时间敏感、价格不敏感”的旅客会乘坐周末航班——“多在工作日出行”同样推不出“有人坐周末航班”；“有些”属或然，不必然成立。</li>\n</ul>\n<p>故选 E。</p>\n<div class=\"tip\"><b>易错：</b>“多在周末”只说明概率高，不能推出“有些在周末”，更不能推出“没有人在工作日”；推论题只认必然。</div>",
+    "method": "<p><b>识别信号：</b>题干是一条产品说明或统计材料，含多处限定词，问“根据上述信息可以得出”。</p>\n<ol class=\"steps\">\n<li><b>圈限定词：</b>时间（去年／本年度）、范围（除港澳台以外）、数量（超过 90%、多、大多）。</li>\n<li><b>逐项对表：</b>把选项与限定词逐一核对——越界（A 的过往）、反向（B）、绝对化（C、D）都排除。</li>\n<li><b>用逆否找必然：</b>适用范围排除港澳台 ⇒ 飞香港者一定没用该产品（E），这是唯一硬约束。</li>\n<li><b>“有些”陷阱：</b>“多”不能推“有些”，也不能推“没有”；或然选项一律不选。</li>\n</ol>\n<p>本题只有 E 从“范围排除”直接逆否得到，其余都犯了把趋势当必然或把现状推过往的错。</p>\n<p><b>变式：</b>若产品改成“含飞香港航班”，E 便不成立，需转而核对时间限定等硬条件。</p>\n<div class=\"tip\"><b>易错：</b>“本年度”的使用规则只管当年，跨年兑换是典型的时态超出。</div>",
+    "fig": null
+   }
+  },
+  {
+   "no": 53,
+   "section": "logic",
+   "type": "加强支持",
+   "topic": "加强支持 · 因果解释",
+   "stem": [
+    "很多迹象表明，三星堆文化末期发生过重大变故，比如，三星堆两个器物坑的出土文物就留有不少被砸过和烧过的残损痕迹。关于三星堆王国衰亡的原因，一种说法认为是外敌入侵，但也有学者认为，衰亡很可能是内部权力冲突导致的。他们的理由是，三星堆出土的文物显示，三星堆王国是由笄发的神权贵族和辫发的世俗贵族联合执政；而金沙遗址出土的文物显示，三星堆王国衰亡之后继起的金沙王国仅由三星堆王国中辫发的世俗贵族单独执政。"
+   ],
+   "ask": "以下哪项如果为真，最能支持上述学者的观点？",
+   "options": [
+    "三星堆出土的文物并不完整，使得三星堆王国因外敌入侵而衰亡的说法备受质疑。",
+    "有证据显示，从三星堆文化到金沙文化，金沙王国延续了三星堆王国的主要族群和传统。",
+    "一个古代王国中不同势力的联合执政意味着政治权力的平衡，这种平衡一旦被打破就会出现内部冲突。",
+    "根据古蜀国的史料记载，三星堆文化晚期曾出现宗教势力过大、财富大多集中到神权贵族一方的现象。",
+    "三星堆城池遭到严重破坏很可能是外部入侵在先、内部冲突在后，迫使三星堆人迁都金沙，重建都城。"
+   ],
+   "answer": {
+    "ans": "C",
+    "why": "联合执政意味权力平衡，平衡被打破即出现内部冲突",
+    "analysis": "<p><b>论证结构：</b>论据是两组现象对比：三星堆王国由笄发的神权贵族与辫发的世俗贵族联合执政；衰亡后金沙王国仅由辫发的世俗贵族单独执政，即执政结构由「联合」变为「单一」。学者结论：三星堆衰亡很可能是内部权力冲突导致的。缺口在于：结构变化为什么等于内部冲突？</p>\n<p><b>C 项成立：</b>古代王国中不同势力联合执政意味着政治权力的平衡，平衡一旦被打破就会出现内部冲突。它给出一般原理：「联合」对应平衡，而「只剩一方单独执政」恰是平衡被打破的标志，于是结构变化 → 平衡打破 → 内部冲突 → 衰亡，论据与结论被接通（见图）。</p>\n<p><b>其余选项：</b>A 说外敌入侵说备受质疑，是否定他因，否定他因不等于证实内因；B 说金沙延续了三星堆主要族群与传统，讲文化传承，与衰亡原因无关；D 说晚期宗教势力过大、财富集中于神权贵族，只能提示平衡可能被打破，并未说明发生过冲突，还隔一步；E 说外部入侵在先、内部冲突在后，把外因放首位，是另有他因，反而削弱。</p>\n<div class=\"tip\"><b>易错：</b>「质疑外敌入侵」≠「证明内部冲突」，A 是典型的「否定他因冒充支持本因」。</div>",
+    "method": "<p><b>识别信号：</b>论据是「前后两个时期的对比」，结论是「某变化由某种内部原因造成」——优先用搭桥法。</p>\n<ol class=\"steps\"><li>写差异：联合执政 → 单独执政，谁被排除出去了。</li><li>写结论：内部权力冲突导致衰亡。</li><li>搭桥：找同时含「结构变化」与「冲突」的普遍命题，C 的「平衡被打破 → 内部冲突」即桥。</li><li>排干扰：否定他因（A）、讲文化延续（B）、只给苗头（D）、另建外因链（E）都不补这座桥。</li></ol>\n<p>本题第 3 步锁定 C。变式：若选项说「联合执政的两派长期争夺主导权」，也能加强，但不如 C 把「变化」与「冲突」直接挂钩完整。</p>\n<div class=\"tip\"><b>易错：</b>D 的「宗教势力过大」听着像失衡，但没有落到「冲突」，只是苗头，力度弱。</div>",
+    "fig": {
+     "caption": "C 补上「联合执政＝权力平衡，失衡即冲突」这座桥",
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 240\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <defs><marker id=\"ar70\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#b13a2c\"/></marker>\n  <marker id=\"ar70k\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#3c4045\"/></marker></defs>\n  <rect x=\"20\" y=\"24\" width=\"250\" height=\"78\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <text x=\"145\" y=\"46\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1b1c1e\">三星堆王国：联合执政</text>\n  <rect x=\"30\" y=\"56\" width=\"106\" height=\"28\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/>\n  <text x=\"83\" y=\"75\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1b1c1e\">神权贵族·笄发</text>\n  <rect x=\"154\" y=\"56\" width=\"106\" height=\"28\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/>\n  <text x=\"207\" y=\"75\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1b1c1e\">世俗贵族·辫发</text>\n  <text x=\"145\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" fill=\"#3c4045\">＋</text>\n  <rect x=\"370\" y=\"24\" width=\"250\" height=\"78\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.4\"/>\n  <text x=\"495\" y=\"46\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1b1c1e\">金沙王国：单独执政</text>\n  <rect x=\"430\" y=\"56\" width=\"130\" height=\"28\" fill=\"#f3e4df\" stroke=\"#b13a2c\" stroke-width=\"1.3\"/>\n  <text x=\"495\" y=\"75\" font-size=\"11\" text-anchor=\"middle\" fill=\"#b13a2c\">世俗贵族·辫发</text>\n  <text x=\"495\" y=\"121\" font-size=\"11\" text-anchor=\"middle\" fill=\"#3c4045\">（神权贵族被排除）</text>\n  <line x1=\"270\" y1=\"66\" x2=\"366\" y2=\"66\" stroke=\"#3c4045\" stroke-width=\"1.5\" marker-end=\"url(#ar70k)\"/>\n  <text x=\"320\" y=\"56\" font-size=\"12\" text-anchor=\"middle\" fill=\"#3c4045\">衰亡后</text>\n  <rect x=\"60\" y=\"140\" width=\"520\" height=\"46\" fill=\"#f3e4df\" stroke=\"#b13a2c\" stroke-width=\"1.4\"/>\n  <text x=\"320\" y=\"169\" font-size=\"13\" text-anchor=\"middle\" fill=\"#b13a2c\">C：联合执政＝权力平衡；平衡一旦被打破 → 内部冲突</text>\n  <line x1=\"320\" y1=\"140\" x2=\"320\" y2=\"74\" stroke=\"#b13a2c\" stroke-width=\"1.5\" marker-end=\"url(#ar70)\"/>\n  <text x=\"320\" y=\"216\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1b1c1e\">结构之变（联合 → 单独）＝平衡被打破 → 内部冲突 → 衰亡</text>\n</svg>"
+    }
+   }
+  },
+  {
+   "no": 55,
+   "section": "logic",
+   "type": "分析推理",
+   "topic": "分析推理 · 访谈匹配",
+   "stem": [
+    "甲、乙、丙、丁 4 位记者对张、陈、王、李 4 位市民就民生问题进行了访谈。每次访谈均是 1 对 1 进行，每个人均进行或接受了至少 1 次访谈，访谈共进行了 6 次。已知：",
+    "（1）若甲、丙至少有 1 人访谈了陈，则乙分别访谈了王、李各 2 次。",
+    "（2）若乙、丁至少有 1 人访谈了陈，则王只分别接受了丙、丁各 1 次访谈。"
+   ],
+   "ask": "若丙访谈了张和李，则可以得出以下哪项？",
+   "options": [
+    "张只接受了 1 次访谈。",
+    "丙只进行了 2 次访谈。",
+    "陈只接受了 1 次访谈。",
+    "丁只进行了 2 次访谈。",
+    "李只接受了 1 次访谈。"
+   ],
+   "optcols": "cols-2",
+   "answer": {
+    "ans": "C",
+    "why": "陈只接受了 1 次访谈",
+    "analysis": "<p><b>把题读成一张表。</b>4 位记者、4 位市民，每人至少参与 1 次，共 6 次访谈，即表里恰有 6 个「1」。已知丙访谈了张、李（丙已用 2 次）。</p>\n<p><b>第一步：甲、丙都没访谈陈。</b>反设甲或丙访谈了陈，（1）的前件成立，则乙要访谈王 2 次、李 2 次，共 4 次；加上丙访谈张、李这 2 次；再加上「访谈陈」这 1 次（若由丙做则丙共 3 次，若由甲做则甲 1 次），总次数至少 4＋2＋1＝7＞6，矛盾。故甲、丙均未访谈陈。</p>\n<p><b>第二步：陈只能由乙或丁访谈，触发（2）。</b>陈必须被访谈，于是（2）的前件成立：王只接受了丙、丁各 1 次访谈，即王只受访于丙、丁，甲、乙都没访谈过王。已确定的访谈：丙–张、丙–李、丙–王、丁–王，共 4 次。</p>\n<p><b>第三步：数剩下的 2 次。</b>甲、乙还一次都没出现，而每人至少 1 次，所以余下 2 次正好是甲 1 次、乙 1 次。此时陈还没被任何人访谈，它只能落在余下 2 次里；甲不访陈，故<b>乙的那 1 次就是访谈陈</b>，甲的那 1 次给张或李（不能给王，王只受访于丙、丁）。</p>\n<p><b>结论。</b>陈只接受了乙的 1 次访谈，选 C。</p>\n<p><b>逐项核对。</b>记者次数：甲 1、乙 1、丙 3、丁 1，合计 6，故 B「丙只 2 次」、D「丁只 2 次」都错。市民次数：张＝丙＋（甲是否访张），李＝丙＋（甲是否访李），二者一为 2、一为 1，谁多谁少不定，A、E 都不必然。</p>\n<div class=\"tip\"><b>易错：</b>只算记者一侧的次数；或忘记「每个人均进行或接受了至少 1 次访谈」——正是它逼出「余下 2 次＝甲 1 次＋乙 1 次」。</div>",
+    "method": "<p>「访谈／配对 ＋ 总次数」题，核心是<b>计数守恒</b>：总次数固定，每条确定信息都在消耗次数，访谈者与被访者两侧都要记账。</p>\n<ol class=\"steps\"><li><b>写出总次数与每人下限。</b>6 次；4 位记者、4 位市民各至少 1 次。</li><li><b>把「若…则某人要做 4 次」当炸弹。</b>先加：触发后的次数＋已确定的次数是否已超总额；超了说明前件为假（本题得甲、丙都没访陈）。</li><li><b>用存在性触发另一条。</b>陈必须被访，访陈的人只剩乙、丁 →（2）成立 → 锁死「王只由丙、丁各访 1 次」。</li><li><b>余额按人头分。</b>算出已用次数，余下的次数先补给「一次都没出现」的人，再安置还没着落的对象（陈）。</li><li><b>回代核对总数。</b>记者侧合计应等于 6，被访者侧也应等于 6。</li></ol>\n<div class=\"tip\"><b>易错：</b>忘记被访者「每人至少 1 次」也消耗次数，误以为余下 2 次可都给同一人。</div>",
+    "fig": {
+     "svg": "<svg class=\"fig\" viewBox=\"0 0 640 216\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"71\" y=\"20\" width=\"92\" height=\"30\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"117\" y=\"39.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">记者</text><rect x=\"163\" y=\"20\" width=\"80\" height=\"30\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"203\" y=\"39.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">张</text><rect x=\"243\" y=\"20\" width=\"80\" height=\"30\" fill=\"#f3e4df\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"283\" y=\"39.68\" font-size=\"13\" fill=\"#b13a2c\" text-anchor=\"middle\">陈</text><rect x=\"323\" y=\"20\" width=\"80\" height=\"30\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"363\" y=\"39.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">王</text><rect x=\"403\" y=\"20\" width=\"80\" height=\"30\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"443\" y=\"39.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">李</text><rect x=\"483\" y=\"20\" width=\"86\" height=\"30\" fill=\"#f8f4ea\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"526\" y=\"39.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">次数</text><rect x=\"71\" y=\"50\" width=\"92\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"117\" y=\"70.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">甲</text><rect x=\"163\" y=\"50\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"203\" y=\"70.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">1 或</text><rect x=\"243\" y=\"50\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"283\" y=\"71.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"323\" y=\"50\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"363\" y=\"71.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"403\" y=\"50\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"443\" y=\"70.32\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">1 或</text><rect x=\"483\" y=\"50\" width=\"86\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"526\" y=\"70.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">1</text><rect x=\"71\" y=\"82\" width=\"92\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"117\" y=\"102.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">乙</text><rect x=\"163\" y=\"82\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"203\" y=\"103.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"243\" y=\"82\" width=\"80\" height=\"32\" fill=\"#f3e4df\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"283\" y=\"103.4\" font-size=\"15\" fill=\"#b13a2c\" text-anchor=\"middle\">1</text><rect x=\"323\" y=\"82\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"363\" y=\"103.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"403\" y=\"82\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"443\" y=\"103.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"483\" y=\"82\" width=\"86\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"526\" y=\"102.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">1</text><rect x=\"71\" y=\"114\" width=\"92\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"117\" y=\"134.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丙</text><rect x=\"163\" y=\"114\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"203\" y=\"134.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">1</text><rect x=\"243\" y=\"114\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"283\" y=\"135.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"323\" y=\"114\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"363\" y=\"134.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">1</text><rect x=\"403\" y=\"114\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"443\" y=\"134.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">1</text><rect x=\"483\" y=\"114\" width=\"86\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"526\" y=\"134.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">3</text><rect x=\"71\" y=\"146\" width=\"92\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"117\" y=\"166.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">丁</text><rect x=\"163\" y=\"146\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"203\" y=\"167.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"243\" y=\"146\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"283\" y=\"167.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"323\" y=\"146\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"363\" y=\"166.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">1</text><rect x=\"403\" y=\"146\" width=\"80\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"443\" y=\"167.04\" font-size=\"14\" fill=\"#3c4045\" text-anchor=\"middle\">×</text><rect x=\"483\" y=\"146\" width=\"86\" height=\"32\" fill=\"#ffffff\" stroke=\"#3c4045\" stroke-width=\"1.2\"/><text x=\"526\" y=\"166.68\" font-size=\"13\" fill=\"#1b1c1e\" text-anchor=\"middle\">1</text><text x=\"320\" y=\"200\" font-size=\"12\" fill=\"#1b1c1e\" text-anchor=\"middle\">合计 6 次：丙 3＋丁 1＋乙 1＋甲 1（给张或李）；陈只被乙访谈 1 次</text></svg>",
+     "caption": "访谈配对表：丙 3 次、丁 1 次，陈只由乙访 1 次"
+    }
+   }
+  }
+ ]
+}

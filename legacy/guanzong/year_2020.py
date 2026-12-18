@@ -1,21 +1,20 @@
 # -*- coding: utf-8 -*-
-import os, sys, json
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools")
+sys.path.insert(0, _TOOLS)
 from paths import DIST, fix_fonts, out_dir, chromium_kwargs
 from load import load_content
 
-_mod = load_content(2017)
-MATH_A, MATH_B, LOGIC, GROUP_54_55 = _mod.MATH_A, _mod.MATH_B, _mod.LOGIC, _mod.GROUP_54_55
+_mod = load_content(2020)
+MATH_A, MATH_B, LOGIC = _mod.MATH_A, _mod.MATH_B, _mod.LOGIC
 
-BASE = out_dir("year_2017")
+BASE = out_dir("year_2020")
 OUT_HTML = os.path.join(BASE, "错题集.html")
-OUT_PDF = os.path.join(DIST, "2017管综错题集.pdf")
+OUT_PDF = os.path.join(DIST, "2020管综错题集.pdf")
 
-TOTAL = len(MATH_A) + len(MATH_B) + len(LOGIC) + 2  # +54/55 group
-
-
-def esc(s):
-    return s
+TOTAL = len(MATH_A) + len(MATH_B) + len(LOGIC)
+assert TOTAL == 19 and len(MATH_A) == 7 and len(MATH_B) == 5 and len(LOGIC) == 7
 
 
 def opt_html(i, text):
@@ -56,18 +55,25 @@ def tags_html(q):
 
 
 def card(q, mode="logic"):
-    fig = f'<figure class="fig" style="width:{q.get("figw","40mm")}">{q["fig"]}</figure>' if q.get("fig") else ""
-    page_cls = " q-pb" if q["no"] in (11,) else ""
+    page_cls = ""
     if mode == "mathA":
-        body = f'<p class="stem">{q["stem"]}</p>'
+        if "<table" in q["stem"]:
+            body = f'<div class="stem">{q["stem"]}</div>'
+        else:
+            body = f'<p class="stem">{q["stem"]}</p>'
         opts = opts_block(q["opts"], q.get("optcols", "cols-5"))
     elif mode == "mathB":
         conds = "".join(f'<div class="cond"><span class="cl">（{i+1}）</span><span>{c}</span></div>' for i, c in enumerate(q["conds"]))
         body = f'<p class="stem">{q["stem"]}</p><div class="conds">{conds}</div>'
         opts = ""
     else:
-        paras = "".join(f'<p class="sp">{p}</p>' for p in q["stem"])
-        body = f'<div class="stem">{paras}</div><p class="ask">{q["ask"]}</p>'
+        parts = []
+        for p in q["stem"]:
+            if p.lstrip().startswith("<"):
+                parts.append(p)
+            else:
+                parts.append(f'<p class="sp">{p}</p>')
+        body = f'<div class="stem">{"".join(parts)}</div><p class="ask">{q["ask"]}</p>'
         opts = opts_block(q["opts"], q.get("optcols", "cols-1"))
     return f'''
 <article class="q{page_cls}">
@@ -75,59 +81,9 @@ def card(q, mode="logic"):
     <div class="q-no"><span class="n">{q["no"]:02d}</span><span class="u">题</span></div>
     <div class="q-tags">{tags_html(q)}</div>
   </div>
-  <div class="q-content">{fig}{body}</div>
+  <div class="q-content">{body}</div>
   {opts}
   {redo_block()}
-</article>'''
-
-
-def group_card(g):
-    shared = "".join(f'<p class="sp">{p}</p>' for p in g["shared"])
-    subs = []
-    for s in g["subs"]:
-        subs.append(f'''
-  <div class="sub">
-    <div class="sub-head"><span class="sub-no">{s["no"]}</span><span class="sub-ask">{s["ask"]}</span></div>
-    {opts_block(s["opts"], s.get("optcols", "cols-3"))}
-    {redo_block()}
-  </div>''')
-    return f'''
-<article class="q q-group">
-  <div class="q-head">
-    <div class="q-no"><span class="n">54·55</span><span class="u">题组</span></div>
-    <div class="q-tags">{tags_html(g)}</div>
-  </div>
-  <div class="shared"><div class="shared-tag">共用题干</div>{shared}</div>
-  {''.join(subs)}
-</article>'''
-
-
-def writing_card(w):
-    paras = "".join(f'<p>{p}</p>' for p in w["paras"])
-    hint = f'<p class="w-hint">{w["hint"]}</p>' if w.get("hint") else ""
-    score = f'<span class="tag tag-score">{w["score"]}</span>' if w.get("score") else ""
-    return f'''
-<article class="q q-writing">
-  <div class="q-head">
-    <div class="q-no"><span class="n">{w["no"]:02d}</span><span class="u">题</span></div>
-    <div class="q-tags"><span class="tag tag-mod">{w["mod"]}</span>{score}</div>
-  </div>
-  <p class="w-prompt">{w["prompt"]}</p>
-  {hint}
-  <div class="material">
-    <div class="mat-label">材料</div>
-    {paras}
-  </div>
-  <div class="rw">
-    <div class="rw-title">重写记录</div>
-    <div class="rw-row"><span class="k">拟题</span><span class="blank grow"></span></div>
-    <div class="rw-row"><span class="k">立意 / 分论点</span><span class="blank grow"></span></div>
-    <div class="rw-row"><span class="k"></span><span class="blank grow"></span></div>
-    <div class="rw-row"><span class="k"></span><span class="blank grow"></span></div>
-    <div class="rw-row"><span class="k"></span><span class="blank grow"></span></div>
-    <div class="rw-row"><span class="k"></span><span class="blank grow"></span></div>
-    <div class="rw-row"><span class="k">用时 / 得分</span><span class="blank" style="width:20mm"></span><span class="k2">min</span><span class="blank" style="width:18mm;margin-left:8mm"></span><span class="k2">分</span></div>
-  </div>
 </article>'''
 
 
@@ -141,21 +97,12 @@ for q in MATH_B:
     index_rows.append((q["no"], "数学 · 条件", q["topic"]))
 for q in LOGIC:
     index_rows.append((q["no"], "逻辑", q["topic"]))
-for s in GROUP_54_55["subs"]:
-    index_rows.append((s["no"], "逻辑", "分析推理 · 排片"))
 index_rows.sort(key=lambda r: r[0])
 
 WRONG = set(r[0] for r in index_rows)
 
-# 逻辑题型统计
-from collections import Counter
-logic_kinds = Counter()
-for q in LOGIC:
-    logic_kinds[q["kind"]] += 1
-for s in GROUP_54_55["subs"]:
-    logic_kinds["分析推理"] += 1
-LOGIC_BARS = [("加强支持", 4), ("分析推理", 3), ("解释评价", 3), ("推论题", 3), ("综合推理", 2), ("削弱质疑", 1), ("形式逻辑", 1)]
-assert sum(v for _, v in LOGIC_BARS) == 17
+LOGIC_BARS = [("综合推理", 4), ("削弱质疑", 1), ("推论题", 1), ("加强支持", 1)]
+assert sum(v for _, v in LOGIC_BARS) == len(LOGIC)
 
 
 def cells(a, b):
@@ -182,10 +129,10 @@ cover = f'''
 <section class="cover">
   <div class="cv-top">
     <span class="cv-top-l">199 管理类联考 · 综合能力</span>
-    <span class="cv-top-r">2017 年全国硕士研究生招生考试</span>
+    <span class="cv-top-r">2020 年全国硕士研究生招生考试</span>
   </div>
   <div class="cv-mid">
-    <div class="cv-year">2017</div>
+    <div class="cv-year">2020</div>
     <div class="cv-title-row">
       <h1 class="cv-title">错题集</h1>
       <div class="cv-stamp"><span>错</span><span>题</span><span>重</span><span>做</span></div>
@@ -196,11 +143,11 @@ cover = f'''
   <div class="cv-bottom">
     <div class="cv-stats">
       <div class="cv-stat"><b>12</b><span>数学</span></div>
-      <div class="cv-stat"><b>17</b><span>逻辑</span></div>
-      <div class="cv-stat cv-stat-total"><b>29</b><span>合计</span></div>
+      <div class="cv-stat"><b>7</b><span>逻辑</span></div>
+      <div class="cv-stat cv-stat-total"><b>19</b><span>合计</span></div>
     </div>
     <div class="cv-meta">
-      <span>原卷：2017 年管理类专业学位联考综合能力试题（科目代码 199）</span>
+      <span>原卷：2020 年管理类专业学位联考综合能力试题（科目代码 199）</span>
       <span>整理于 2026.12.18</span>
     </div>
   </div>
@@ -212,18 +159,18 @@ toc = '''
   <div class="toc">
     <div class="toc-row">
       <span class="toc-no">01</span>
-      <div class="toc-body"><div class="toc-name">数学 · 问题求解</div><div class="toc-desc">第 05、09、10、11、14 题</div></div>
-      <span class="toc-count"><b>5</b> 题</span>
-    </div>
-    <div class="toc-row">
-      <span class="toc-no">02</span>
-      <div class="toc-body"><div class="toc-name">数学 · 条件充分性判断</div><div class="toc-desc">第 17、20、21、22、23、24、25 题</div></div>
+      <div class="toc-body"><div class="toc-name">数学 · 问题求解</div><div class="toc-desc">第 02、07、08、09、11、13、15 题</div></div>
       <span class="toc-count"><b>7</b> 题</span>
     </div>
     <div class="toc-row">
+      <span class="toc-no">02</span>
+      <div class="toc-body"><div class="toc-name">数学 · 条件充分性判断</div><div class="toc-desc">第 16、17、19、22、24 题</div></div>
+      <span class="toc-count"><b>5</b> 题</span>
+    </div>
+    <div class="toc-row">
       <span class="toc-no">03</span>
-      <div class="toc-body"><div class="toc-name">逻辑推理</div><div class="toc-desc">第 28、29、30、31、32、35、36、37、44、45、47、48、49、50、53、54、55 题</div></div>
-      <span class="toc-count"><b>17</b> 题</span>
+      <div class="toc-body"><div class="toc-name">逻辑推理</div><div class="toc-desc">第 27、32、34、39、41、45、54 题</div></div>
+      <span class="toc-count"><b>7</b> 题</span>
     </div>
   </div>
 
@@ -250,7 +197,7 @@ bars = "".join(
 map_page = f'''
 <section class="page map-page">
   <div class="pt-head"><h1 class="page-title">错题地图</h1><span class="pt-en">OVERVIEW</span></div>
-  <p class="lead">2017 年管综共 57 题。下图中实心题号为本次依据原卷批改痕迹整理出的错题，空心为未收录。共 <b>29</b> 项：数学 12 题、逻辑 17 题。</p>
+  <p class="lead">2020 年管综共 57 题。下图中实心题号为本次依据原卷批改痕迹整理出的错题，空心为未收录。共 <b>19</b> 项：数学 12 题、逻辑 7 题。</p>
 
   <div class="map">
     <div class="map-row">
@@ -272,11 +219,11 @@ map_page = f'''
   <div class="stats-grid">
     <div class="stat-card">
       <div class="sc-title">数学 <em>12</em></div>
-      <div class="sc-split"><div><b>5</b><span>问题求解</span></div><div><b>7</b><span>条件充分性判断</span></div></div>
-      <p class="sc-note">失分集中在「条件充分性判断」：10 题中收录 7 题（17、20—25）。重做时优先练这一题型，把「单独 / 联合」的判断依据写清楚。</p>
+      <div class="sc-split"><div><b>7</b><span>问题求解</span></div><div><b>5</b><span>条件充分性判断</span></div></div>
+      <p class="sc-note">问题求解收录 7 题（2、7、8、9、11、13、15）；条件充分性判断 10 题中错 5 题（16、17、19、22、24）。重做时优先把「单独 / 联合」的判断依据写清楚。</p>
     </div>
     <div class="stat-card">
-      <div class="sc-title">逻辑 <em>17</em></div>
+      <div class="sc-title">逻辑 <em>7</em></div>
       <div class="sc-bars">{bars}</div>
     </div>
   </div>
@@ -310,7 +257,7 @@ def sec_head(idx, en, title, desc, count, unit="题"):
 
 sec1 = f'''
 <section class="section">
-{sec_head("01", "MATHEMATICS · PROBLEM SOLVING", "数学 · 问题求解", "共 5 题，每题 3 分。选项较短，建议每题限时 2 分钟，答案与订正直接写在题下留白处。", 5)}
+{sec_head("01", "MATHEMATICS · PROBLEM SOLVING", "数学 · 问题求解", "共 7 题，每题 3 分。选项较短，建议每题限时 2 分钟，答案与订正直接写在题下留白处。", 7)}
 {"".join(card(q, "mathA") for q in MATH_A)}
 </section>'''
 
@@ -328,16 +275,15 @@ rule_box = '''
 
 sec2 = f'''
 <section class="section">
-{sec_head("02", "MATHEMATICS · DATA SUFFICIENCY", "数学 · 条件充分性判断", "共 7 题，每题 3 分。先看题干结论，再分别检验条件（1）（2）；订正时写清判断依据，而不是只写字母。", 7)}
+{sec_head("02", "MATHEMATICS · DATA SUFFICIENCY", "数学 · 条件充分性判断", "共 5 题，每题 3 分。先看题干结论，再分别检验条件（1）（2）；订正时写清判断依据，而不是只写字母。", 5)}
 {rule_box}
 {"".join(card(q, "mathB") for q in MATH_B)}
 </section>'''
 
 sec3 = f'''
 <section class="section">
-{sec_head("03", "LOGIC · CRITICAL REASONING", "逻辑推理", "共 17 题，每题 2 分，是本次错题最集中的部分。题干较长，先圈出结论与关键词，再逐项比对。", 17)}
+{sec_head("03", "LOGIC · CRITICAL REASONING", "逻辑推理", "共 7 题，每题 2 分。题干较长，先圈出结论与关键词，再逐项比对。", 7)}
 {"".join(card(q, "logic") for q in LOGIC)}
-{group_card(GROUP_54_55)}
 </section>'''
 
 CSS = r'''
@@ -358,6 +304,7 @@ html,body{margin:0;padding:0;}
 body{font-family:var(--serif); color:var(--ink); font-size:10.3pt; line-height:1.74; background:#fff;}
 i{font-family:var(--math); font-style:italic; padding:0 .04em;}
 sup{font-size:.68em; line-height:0; vertical-align:super; font-family:var(--math); font-style:normal;}
+sub{font-size:.66em; line-height:0; vertical-align:sub; font-family:var(--num); font-style:normal;}
 b{font-weight:700;}
 p{margin:0;}
 
@@ -508,10 +455,6 @@ th.c4{width:17mm;}
 .tag-note{color:var(--red-deep); border-color:#dcb3a9; border-style:dashed; background:#fbf1ee;}
 .tag-score{color:var(--red-deep); border-color:#dcb3a9; background:#fbf1ee;}
 .q-content{overflow:hidden;}
-.fig{float:right; margin:.6mm 0 2mm 6mm; text-align:center;}
-.svg-fig{width:100%; height:auto; display:block;}
-.svg-t{font-family:var(--serif); font-size:12px; fill:#222;}
-.svg-s{font-family:var(--sans); font-size:9px; fill:#222;}
 .stem{text-align:justify; line-height:1.66;}
 .stem .sp{margin-bottom:1.1mm; text-align:justify;}
 .stem .sp:last-child{margin-bottom:0;}
@@ -529,6 +472,14 @@ th.c4{width:17mm;}
 .ot{flex:1; text-align:justify; padding-top:.2mm;}
 .cols-5 .ot{flex:none;}
 
+/* ---------------- 数据表 ---------------- */
+.dtbl{width:100%; border-collapse:collapse; margin:2.4mm 0 1.8mm; font-size:9.4pt; line-height:1.5;}
+.dtbl th,.dtbl td{border:.6pt solid #b9b1a2; padding:1.2mm 2mm; text-align:center;}
+.dtbl th{font-family:var(--sans); font-weight:500; background:var(--tint); font-size:8.8pt; letter-spacing:.04em;}
+.dtbl td:first-child{font-family:var(--sans); font-size:8.8pt; background:#fbf8f1;}
+.dtbl td{font-family:var(--num);}
+.dtbl-q54 td:last-child{font-family:var(--sans); font-size:8.8pt;}
+
 /* ---------------- 重做栏 ---------------- */
 .redo{margin-top:1.9mm; border-top:.6pt dashed #d6cbb7; padding-top:1.5mm; font-family:var(--sans); font-size:7.4pt; color:var(--muted); line-height:1.45;}
 .redo-line{display:flex; flex-wrap:wrap; align-items:center; gap:1mm 6.5mm; min-height:4.1mm;}
@@ -542,52 +493,13 @@ th.c4{width:17mm;}
 .cb{display:inline-flex; align-items:center; gap:1mm; margin-right:1.6mm; color:var(--ink2);}
 .cb::before{content:""; width:2.5mm; height:2.5mm; border:.6pt solid #a9a08f; display:inline-block; border-radius:.4mm;}
 .causes{gap:1.4mm;}
-
-/* ---------------- 题组 ---------------- */
-.q-group .shared{background:var(--tint); border-left:2pt solid #d9c6a4; padding:2.2mm 4mm 1.8mm; margin-bottom:2.4mm;}
-.shared-tag{font-family:var(--sans); font-size:7.2pt; letter-spacing:.16em; color:var(--red-deep); margin-bottom:1.4mm;}
-.shared .sp{margin-bottom:.6mm; font-size:10pt; line-height:1.6;}
-.sub{border-top:.6pt solid var(--line2); padding-top:2mm;}
-.sub + .sub{margin-top:2mm;}
-.sub-head{display:flex; align-items:baseline; gap:2.4mm;}
-.sub-no{font-family:var(--num); font-size:13pt; font-weight:700; color:var(--red); line-height:1; flex:none;}
-.sub-ask{font-weight:700; text-align:justify;}
-.sub .opts{margin-top:1.4mm;}
-
-/* ---------------- 写作 ---------------- */
-.w-prompt{font-weight:700; text-align:justify;}
-.w-hint{font-size:8.6pt; color:var(--muted); line-height:1.7; margin-top:1mm; text-align:justify;}
-.material{margin-top:3.4mm; border:1px solid var(--line); background:#fdfbf5; padding:4.6mm 6mm 4mm; position:relative;}
-.mat-label{position:absolute; top:-2.6mm; left:4mm; background:#fdfbf5; padding:0 2mm; font-family:var(--sans);
-  font-size:7.2pt; letter-spacing:.24em; color:var(--red-deep);}
-.material p{text-indent:2em; text-align:justify; line-height:1.9; font-size:10.1pt; margin-bottom:1.2mm;}
-.material p:last-child{margin-bottom:0;}
-.rw{margin-top:4mm; border-top:.6pt dashed #d6cbb7; padding-top:3mm;}
-.rw-title{font-family:var(--sans); font-size:7.6pt; letter-spacing:.16em; color:var(--red-deep); margin-bottom:2.4mm;}
-.rw-row{display:flex; align-items:flex-end; gap:2.4mm; min-height:8.2mm; font-family:var(--sans); font-size:7.6pt; color:var(--muted);}
-.rw-row .k{width:23mm; flex:none; padding-bottom:1mm;}
-.rw-row .blank{height:4mm;}
-.rw-row .blank.grow{flex:1;}
-
-/* ---------------- 分页控制 / 写作自检 ---------------- */
-.q-pb{break-before:page;}
-.selfcheck{margin-top:4mm; border:1px solid var(--line); background:var(--card); padding:4.4mm 6mm 4mm; break-inside:avoid;}
-.sc2-head{display:flex; align-items:baseline; justify-content:space-between; border-bottom:.6pt solid var(--line2); padding-bottom:2.2mm; margin-bottom:1.4mm;}
-.sc2-head span{font-family:var(--sans); font-size:8.4pt; font-weight:500; letter-spacing:.12em; color:var(--ink2);}
-.sc2-head em{font-family:var(--sans); font-style:normal; font-size:7.4pt; color:var(--muted);}
-.sc2-row{display:flex; align-items:center; padding:1.5mm 0; border-bottom:.5pt dotted #e2d9c8; font-size:9.2pt;}
-.sc2-row .c1{flex:1; color:var(--ink);}
-.sc2-row .rt{width:24mm; text-align:right; font-family:var(--sans); font-size:8pt; color:var(--muted);}
-.sc2-memo{margin-top:3.6mm;}
-.sc2-memo-title{font-family:var(--sans); font-size:7.6pt; letter-spacing:.15em; color:var(--red-deep); margin-bottom:3.2mm;}
-.sc2-line{border-bottom:.6pt solid #c9c0b0; height:7.8mm;}
 '''
 
 HTML = f'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>2017 管综错题集</title>
+<title>2020 管综错题集</title>
 <style>{CSS}</style>
 </head>
 <body>
@@ -612,7 +524,7 @@ from playwright.sync_api import sync_playwright
 FOOTER = """
 <div style="width:100%; font-family:'NSans','Microsoft YaHei',sans-serif; font-size:7pt; color:#8d8a82;
             padding:0 15mm; display:flex; justify-content:space-between; align-items:center; letter-spacing:.08em;">
-  <span>2017 管综 · 错题集</span>
+  <span>2020 管综 · 错题集</span>
   <span style="font-family:Georgia,serif; font-size:8pt; letter-spacing:.04em;">
     <span class="pageNumber"></span><span style="color:#c9c2b4;"> / </span><span class="totalPages"></span>
   </span>

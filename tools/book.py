@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
-"""通用单年错题集生成器：把任意符合格式的错题数据（JSON / Python）排版成 A4 PDF。
+"""通用错题集生成器：把任意试卷的错题数据（JSON）排版成 A4 错题集 PDF。
+
+一份试卷 = 一个 JSON 文件，结构见 docs/paper-format.md：
+  meta（书名、考试、试卷、页脚）
+  sections（题型 / 部分：标题、说明、题号范围、统一选项框）
+  questions（题目：题干、选项、条件、题组、图形、表格、可选答案）
 
 用法：
-  python tools/book.py --year 2026                 # 自动找 data/questions/2026.json 或 .py
-  python tools/book.py --data my.json              # 任意数据文件
-  python tools/book.py --data my.json --out dist/我的错题集.pdf
-  python tools/book.py --year 2025 --title "2025 管综错题集（二刷）"
-
-数据格式见 docs/data-format.md 与 prompts/01-extract-questions.md。
+  python tools/book.py --paper guanzong-2025          # 读 papers/guanzong-2025.json
+  python tools/book.py --data papers/my-paper.json    # 任意路径
+  python tools/book.py --paper my-paper --out dist/我的错题集.pdf --no-redo
 """
 import os
 import sys
@@ -16,18 +18,26 @@ import argparse
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from paths import DIST, QUESTIONS, fix_fonts, out_dir, chromium_kwargs
+from paths import DIST, PAPERS, fix_fonts, out_dir, chromium_kwargs
 
-# 由 build_html() 填充的全局状态（供 cells / idx_rows_html 等模板函数使用）
-YEAR = ""
-TITLE = ""
-SOURCE = ""
-POOL = 57
-MATH_A, MATH_B, LOGIC, GROUPS = [], [], [], []
-LOGIC_TOTAL = TOTAL = 0
-index_rows = []
+PAPER = {}
+SECTIONS = []
+BY_ID = {}
+QUESTIONS = []
+INDEX_ROWS = []          # (no, section_short, topic)
 WRONG = set()
-LOGIC_BARS = []
+STAT_GROUPS = []         # [{"name":..., "sections":[...]}]
+
+
+def fmt_no(no):
+    return f"{no:02d}" if isinstance(no, int) else str(no)
+
+
+def q_nos(q):
+    """一道题（或题组）包含的题号列表。"""
+    if q.get("subs"):
+        return [s["no"] for s in q["subs"]]
+    return [q.get("no")]
 
 
 def opt_html(i, text):
@@ -56,69 +66,86 @@ def redo_block():
     </div>'''
 
 
-def tags_html(q):
-    out = [f'<span class="tag tag-mod">{q["mod"]}</span>']
-    if q.get("kind") and q["kind"] not in q["mod"]:
-        out.append(f'<span class="tag">{q["kind"]}</span>')
-    if q.get("topic") and q["topic"] != q.get("kind"):
+def tags_html(q, sec):
+    out = []
+    t = q.get("type") or ""
+    if t:
+        out.append(f'<span class="tag tag-mod">{t}</span>')
+    else:
+        out.append(f'<span class="tag tag-mod">{sec.get("title", "")}</span>')
+    if q.get("topic") and q["topic"] != t:
         out.append(f'<span class="tag tag-topic">{q["topic"]}</span>')
     if q.get("note"):
         out.append(f'<span class="tag tag-note">原批注 · {q["note"]}</span>')
     return "".join(out)
 
 
-def card(q, mode="logic"):
+def _stem_block(stem):
+    if isinstance(stem, list):
+        return '<div class="stem">' + "".join(f'<p class="sp">{p}</p>' for p in stem) + "</div>"
+    return f'<p class="stem">{stem}</p>'
+
+
+def _conds_block(conds):
+    c = "".join(f'<div class="cond"><span class="cl">（{i+1}）</span><span>{x}</span></div>' for i, x in enumerate(conds))
+    return f'<div class="conds">{c}</div>'
+
+
+def card(q, sec, redo=True):
+    if q.get("subs"):
+        return group_card(q, sec, redo)
     fig = f'<figure class="fig" style="width:{q.get("figw","40mm")}">{q["fig"]}</figure>' if q.get("fig") else ""
-    if mode == "mathA":
-        body = f'<p class="stem">{q["stem"]}</p>'
-        opts = opts_block(q["opts"], q.get("optcols", "cols-5"))
-    elif mode == "mathB":
-        conds = "".join(f'<div class="cond"><span class="cl">（{i+1}）</span><span>{c}</span></div>' for i, c in enumerate(q["conds"]))
-        body = f'<p class="stem">{q["stem"]}</p><div class="conds">{conds}</div>'
-        opts = ""
-    else:
-        extra = q.get("extra") or ""
-        paras = "".join(f'<p class="sp">{p}</p>' for p in q["stem"])
-        if q.get("extra_pos") == "before":
-            body = f'{extra}<div class="stem">{paras}</div><p class="ask">{q["ask"]}</p>'
-        else:
-            body = f'<div class="stem">{paras}</div>{extra}<p class="ask">{q["ask"]}</p>'
-        opts = opts_block(q["opts"], q.get("optcols", "cols-1"))
+    extra = q.get("extra") or ""
+    stem = _stem_block(q.get("stem", ""))
+    body = f'{extra}{stem}' if q.get("extra_pos") == "before" else f'{stem}{extra}'
+    if q.get("ask"):
+        body += f'<p class="ask">{q["ask"]}</p>'
+    if q.get("conds"):
+        body += _conds_block(q["conds"])
+    opts = ""
+    if q.get("options"):
+        opts = opts_block(q["options"], q.get("optcols") or sec.get("optcols") or "cols-1")
     return f'''
 <article class="q">
   <div class="q-head">
-    <div class="q-no"><span class="n">{q["no"]:02d}</span><span class="u">题</span></div>
-    <div class="q-tags">{tags_html(q)}</div>
+    <div class="q-no"><span class="n">{fmt_no(q.get("no"))}</span><span class="u">题</span></div>
+    <div class="q-tags">{tags_html(q, sec)}</div>
   </div>
   <div class="q-content">{fig}{body}</div>
   {opts}
-  {redo_block()}
+  {redo_block() if redo else ""}
 </article>'''
 
 
-def group_card(g):
+def group_card(g, sec, redo=True):
     shared = []
-    for p in g["shared"]:
+    for p in g.get("shared", []):
         if isinstance(p, dict):
             shared.append(p["html"])
         else:
             shared.append(f'<p class="sp">{p}</p>')
     shared = "".join(shared)
     subs = []
-    for s in g["subs"]:
+    for s in g.get("subs", []):
+        stem = f'<div class="sub-stem">{_stem_block(s["stem"])}</div>' if s.get("stem") else ""
+        conds = _conds_block(s["conds"]) if s.get("conds") else ""
+        opts = ""
+        if s.get("options"):
+            opts = opts_block(s["options"], s.get("optcols") or sec.get("optcols") or "cols-3")
         subs.append(f'''
   <div class="sub">
-    <div class="sub-head"><span class="sub-no">{s["no"]}</span><span class="sub-ask">{s["ask"]}</span></div>
-    {opts_block(s["opts"], s.get("optcols", "cols-3"))}
-    {redo_block()}
+    <div class="sub-head"><span class="sub-no">{fmt_no(s["no"])}</span><span class="sub-ask">{s.get("ask", "")}</span></div>
+    {stem}{conds}
+    {opts}
+    {redo_block() if redo else ""}
   </div>''')
     return f'''
 <article class="q q-group">
   <div class="q-head">
-    <div class="q-no"><span class="n">{g["no"]}</span><span class="u">题组</span></div>
-    <div class="q-tags">{tags_html(g)}</div>
+    <div class="q-no"><span class="n">{g.get("no", "")}</span><span class="u">题组</span></div>
+    <div class="q-tags">{tags_html(g, sec)}</div>
   </div>
-  <div class="shared"><div class="shared-tag">共用题干</div>{shared}</div>
+  <div class="shared"><div class="shared-tag">共用材料</div>{shared}</div>
   {''.join(subs)}
 </article>'''
 
@@ -133,9 +160,9 @@ def cells(a, b):
 
 def idx_rows_html():
     rows = []
-    for i, (no, mod, topic) in enumerate(index_rows):
+    for no, mod, topic in INDEX_ROWS:
         rows.append(
-            f'<tr><td class="tno">{no:02d}</td><td class="tmod">{mod}</td><td class="ttopic">{topic}</td>'
+            f'<tr><td class="tno">{fmt_no(no)}</td><td class="tmod">{mod}</td><td class="ttopic">{topic}</td>'
             f'<td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td></tr>')
     return "\n".join(rows)
 
@@ -154,162 +181,135 @@ def sec_head(idx, en, title, desc, count, unit="题"):
 
 
 # ---------------------------------------------------------------------------
-# 数据读取与归一化
+# 数据归一化
 # ---------------------------------------------------------------------------
-def _load_raw(path):
-    """读取 JSON 或 data/questions/<name>.py（content 模块）。"""
-    if path.endswith(".json"):
-        return json.load(open(path, encoding="utf-8"))
-    from load import load_content
-    name = os.path.splitext(os.path.basename(path))[0]
-    mod = load_content(name)
-    raw = dict(
-        year=int(name) if name.isdigit() else name,
-        math_a=getattr(mod, "MATH_A", []),
-        math_b=getattr(mod, "MATH_B", []),
-        logic=getattr(mod, "LOGIC", []),
-        groups=list(getattr(mod, "GROUPS", [])),
-    )
-    g = getattr(mod, "GROUP_54_55", None)
-    if g and g not in raw["groups"]:          # 2025 的 GROUPS 里已含 GROUP_54_55，避免重复
-        raw["groups"].append(g)
-    return raw
+def normalize(paper):
+    global PAPER, SECTIONS, BY_ID, QUESTIONS, INDEX_ROWS, WRONG, STAT_GROUPS
+
+    PAPER = dict(paper)
+    SECTIONS = []
+    BY_ID = {}
+    for i, s in enumerate(paper.get("sections") or []):
+        s = dict(s)
+        s.setdefault("id", f"s{i+1}")
+        s.setdefault("title", f"第 {i+1} 部分")
+        s.setdefault("short", s["title"])
+        s.setdefault("en", "")
+        s.setdefault("desc", "共 {n} 题。")
+        SECTIONS.append(s)
+        BY_ID[s["id"]] = s
+
+    QUESTIONS = []
+    for raw in paper.get("questions") or []:
+        q = dict(raw)
+        sec_id = q.get("section")
+        if sec_id is None:
+            if not SECTIONS:
+                raise ValueError("试卷缺少 sections，且题目没有 section 字段")
+            sec_id = SECTIONS[0]["id"]
+        q["section"] = sec_id
+        if sec_id not in BY_ID:
+            s = dict(id=sec_id, title=str(sec_id), short=str(sec_id), en="", desc="共 {n} 题。")
+            SECTIONS.append(s)
+            BY_ID[sec_id] = s
+        QUESTIONS.append(q)
+
+    # 按 sections 顺序、题号顺序排列
+    order = {s["id"]: i for i, s in enumerate(SECTIONS)}
+    QUESTIONS.sort(key=lambda q: (order.get(q["section"], 999),
+                                  q_nos(q)[0] if isinstance(q_nos(q)[0], int) else 0))
+
+    INDEX_ROWS = []
+    for q in QUESTIONS:
+        sec = BY_ID[q["section"]]
+        topic = q.get("topic") or q.get("type") or ""
+        if q.get("subs"):
+            for s in q["subs"]:
+                INDEX_ROWS.append((s["no"], sec.get("short", sec["title"]), topic))
+        else:
+            INDEX_ROWS.append((q.get("no"), sec.get("short", sec["title"]), topic))
+
+    WRONG = set()
+    for q in QUESTIONS:
+        for n in q_nos(q):
+            if isinstance(n, int):
+                WRONG.add(n)
+
+    STAT_GROUPS = paper.get("stats") or [{"name": s.get("short", s["title"]), "sections": [s["id"]]} for s in SECTIONS]
 
 
-def _logic_stem(q):
-    stem = q.get("stem", [])
-    if isinstance(stem, str):
-        return [stem]
-    return list(stem)
-
-
-def normalize(raw):
-    """把任意来源的题目统一成 math_a / math_b / logic / groups 四个列表。"""
-    math_a = []
-    for q in raw.get("math_a", []):
-        q = dict(q)
-        q.setdefault("mod", "数学 · 问题求解")
-        q.setdefault("kind", "问题求解")
-        q.setdefault("topic", "")
-        q.setdefault("optcols", "cols-5")
-        math_a.append(q)
-    math_b = []
-    for q in raw.get("math_b", []):
-        q = dict(q)
-        q.setdefault("mod", "数学 · 条件充分性判断")
-        q.setdefault("kind", "条件充分性判断")
-        q.setdefault("topic", "")
-        math_b.append(q)
-    logic, groups = [], []
-    for q in raw.get("logic", []):
-        if "subs" in q:                       # 题组写在 logic 里的写法（如 2023）
-            groups.append(dict(q))
-            continue
-        q = dict(q)
-        q.setdefault("mod", "逻辑推理")
-        q.setdefault("kind", "逻辑推理")
-        q.setdefault("topic", "")
-        q["stem"] = _logic_stem(q)
-        q.setdefault("optcols", "cols-1")
-        logic.append(q)
-    for g in raw.get("groups", []):
-        g = dict(g)
-        g.setdefault("mod", "逻辑推理")
-        g.setdefault("kind", "逻辑推理")
-        g.setdefault("topic", "")
-        g.setdefault("no", " / ".join(f"{s['no']:02d}" for s in g["subs"]))
-        groups.append(g)
-    return dict(year=raw.get("year"), title=raw.get("title"), source=raw.get("source"),
-                pool=raw.get("pool"), math_a=math_a, math_b=math_b, logic=logic, groups=groups)
-
-
-def _nos(items):
-    return "、".join(f"{q['no']:02d}" for q in items)
+def _nos_text(nos):
+    return "、".join(fmt_no(n) for n in nos)
 
 
 # ---------------------------------------------------------------------------
 # 页面拼装
 # ---------------------------------------------------------------------------
-def build_html(raw):
-    global YEAR, TITLE, SOURCE, POOL, MATH_A, MATH_B, LOGIC, GROUPS, LOGIC_TOTAL, TOTAL
-    global index_rows, WRONG, LOGIC_BARS
+def build_html(paper, redo=True):
+    normalize(paper)
+    meta = PAPER
+    big = str(meta.get("big") or meta.get("year") or "")
+    title = meta.get("title") or (f"{big} 错题集".strip())
+    exam = meta.get("exam") or "试卷错题整理"
+    source = meta.get("paper") or ""
+    subtitle = meta.get("subtitle") or exam
+    tagline = meta.get("tagline") or "只收错题 · 不附答案 · 留白重做"
+    date = meta.get("date") or ""
+    footer = meta.get("footer") or title
 
-    d = normalize(raw)
-    YEAR = d["year"] or ""
-    TITLE = d["title"] or f"{YEAR} 管综错题集".strip()
-    SOURCE = d["source"] or (f"{YEAR} 年全国硕士研究生招生考试" if YEAR else "管理类联考 · 综合能力")
-    POOL = int(d["pool"] or 57)
-    MATH_A, MATH_B, LOGIC, GROUPS = d["math_a"], d["math_b"], d["logic"], d["groups"]
-    LOGIC_TOTAL = len(LOGIC) + sum(len(g["subs"]) for g in GROUPS)
-    TOTAL = len(MATH_A) + len(MATH_B) + LOGIC_TOTAL
+    sec_qs = {s["id"]: [q for q in QUESTIONS if q["section"] == s["id"]] for s in SECTIONS}
+    sec_count = {sid: sum(len(q["subs"]) if q.get("subs") else 1 for q in qs) for sid, qs in sec_qs.items()}
+    total = sum(sec_count.values())
 
-    index_rows = []
-    for q in MATH_A:
-        index_rows.append((q["no"], "数学 · 求解", q.get("topic", "")))
-    for q in MATH_B:
-        index_rows.append((q["no"], "数学 · 条件", q.get("topic", "")))
-    for q in LOGIC:
-        index_rows.append((q["no"], "逻辑", q.get("topic", "")))
-    for g in GROUPS:
-        for s in g["subs"]:
-            index_rows.append((s["no"], "逻辑", g.get("topic", "")))
-    index_rows.sort(key=lambda r: r[0])
-    WRONG = set(r[0] for r in index_rows)
+    def group_count(g):
+        return sum(sec_count.get(sid, 0) for sid in g["sections"])
 
-    logic_kinds = Counter()
-    for q in LOGIC:
-        logic_kinds[q.get("kind") or "逻辑推理"] += 1
-    for g in GROUPS:
-        logic_kinds[g.get("kind") or "逻辑推理"] += len(g["subs"])
-    LOGIC_BARS = [(k, logic_kinds[k]) for k in sorted(logic_kinds, key=lambda k: -logic_kinds[k])]
+    big_size = "150pt" if len(big) <= 4 else ("92pt" if len(big) <= 8 else "60pt")
 
+    stat_html = "".join(
+        f'<div class="cv-stat"><b>{group_count(g)}</b><span>{g["name"]}</span></div>' for g in STAT_GROUPS[:3])
     cover = f'''
 <section class="cover">
   <div class="cv-top">
-    <span class="cv-top-l">199 管理类联考 · 综合能力</span>
-    <span class="cv-top-r">{SOURCE}</span>
+    <span class="cv-top-l">{exam}</span>
+    <span class="cv-top-r">{source}</span>
   </div>
   <div class="cv-mid">
-    <div class="cv-year">{YEAR}</div>
+    <div class="cv-year" style="font-size:{big_size}">{big}</div>
     <div class="cv-title-row">
       <h1 class="cv-title">错题集</h1>
       <div class="cv-stamp"><span>错</span><span>题</span><span>重</span><span>做</span></div>
     </div>
-    <div class="cv-sub">管理类联考综合能力 · 真题错题整理</div>
-    <div class="cv-sub2">只收错题 · 不附答案 · 留白重做</div>
+    <div class="cv-sub">{subtitle}</div>
+    <div class="cv-sub2">{tagline}</div>
   </div>
   <div class="cv-bottom">
     <div class="cv-stats">
-      <div class="cv-stat"><b>{len(MATH_A) + len(MATH_B)}</b><span>数学</span></div>
-      <div class="cv-stat"><b>{LOGIC_TOTAL}</b><span>逻辑</span></div>
-      <div class="cv-stat cv-stat-total"><b>{TOTAL}</b><span>合计</span></div>
+      {stat_html}
+      <div class="cv-stat cv-stat-total"><b>{total}</b><span>合计</span></div>
     </div>
     <div class="cv-meta">
-      <span>原卷：{SOURCE}（科目代码 199）</span>
-      <span>管综错题集生成器 · 只收错题 · 留白重做</span>
+      <span>{source + "　" if source else ""}{date}</span>
+      <span>错题集生成器 · 只收错题 · 留白重做</span>
     </div>
   </div>
 </section>'''
 
+    toc_rows = []
+    for i, s in enumerate(SECTIONS, 1):
+        nos = []
+        for q in sec_qs[s["id"]]:
+            nos.extend(q_nos(q))
+        toc_rows.append(f'''
+    <div class="toc-row">
+      <span class="toc-no">{i:02d}</span>
+      <div class="toc-body"><div class="toc-name">{s["title"]}</div><div class="toc-desc">第 {_nos_text(nos)} 题</div></div>
+      <span class="toc-count"><b>{sec_count[s["id"]]}</b> 题</span>
+    </div>''')
     toc = f'''
 <section class="page toc-page">
   <div class="pt-head"><h1 class="page-title">目录</h1><span class="pt-en">CONTENTS</span></div>
-  <div class="toc">
-    <div class="toc-row">
-      <span class="toc-no">01</span>
-      <div class="toc-body"><div class="toc-name">数学 · 问题求解</div><div class="toc-desc">第 {_nos(MATH_A)} 题</div></div>
-      <span class="toc-count"><b>{len(MATH_A)}</b> 题</span>
-    </div>
-    <div class="toc-row">
-      <span class="toc-no">02</span>
-      <div class="toc-body"><div class="toc-name">数学 · 条件充分性判断</div><div class="toc-desc">第 {_nos(MATH_B)} 题</div></div>
-      <span class="toc-count"><b>{len(MATH_B)}</b> 题</span>
-    </div>
-    <div class="toc-row">
-      <span class="toc-no">03</span>
-      <div class="toc-body"><div class="toc-name">逻辑推理</div><div class="toc-desc">第 {_nos(LOGIC + [s for g in GROUPS for s in g["subs"]])} 题</div></div>
-      <span class="toc-count"><b>{LOGIC_TOTAL}</b> 题</span>
-    </div>
+  <div class="toc">{''.join(toc_rows)}
   </div>
 
   <div class="howto">
@@ -328,50 +328,97 @@ def build_html(raw):
   </div>
 </section>'''
 
-    max_bar = max(v for _, v in LOGIC_BARS) if LOGIC_BARS else 1
-    bars = "".join(
-        f'<div class="bar-row"><span class="bl">{name}</span><span class="bar"><i style="width:{v/max_bar*100:.0f}%"></i></span><span class="bv">{v}</span></div>'
-        for name, v in LOGIC_BARS)
+    # 错题地图：每个 section 一行（题号多时折成多行）
+    map_rows = []
+    for s in SECTIONS:
+        qs = sec_qs[s["id"]]
+        nos = []
+        for q in qs:
+            nos.extend(q_nos(q))
+        nums = [n for n in nos if isinstance(n, int)]
+        if not nos:
+            continue
+        if not nums or len(nums) != len(nos):
+            chips = "".join(f'<span class="cell on">{n}</span>' for n in nos)
+            map_rows.append(
+                f'<div class="map-row"><div class="map-label"><b>{s["title"]}</b><em>共 {len(nos)} 题</em></div>'
+                f'<div class="cells" style="grid-template-columns:repeat({min(len(nos), 15)},1fr)">{chips}</div></div>')
+            continue
+        rng = s.get("range") or [min(nums), max(nums)]
+        a, b = int(rng[0]), int(rng[1])
+        per = int(s.get("cells_per_row") or 15)
+        chunks = []
+        start = a
+        while start <= b:
+            end = min(start + per - 1, b)
+            chunks.append(cells(start, end))
+            start = end + 1
+        if len(chunks) == 1:
+            cell_html = f'<div class="cells" style="grid-template-columns:repeat({b - a + 1},1fr)">{chunks[0]}</div>'
+            row_cls = "map-row"
+        else:
+            inner = "".join(
+                f'<div class="cells" style="grid-template-columns:repeat({min(per, len(c))},1fr)">{c}</div>'
+                for c in chunks)
+            cell_html = f'<div class="cells-row">{inner}</div>'
+            row_cls = "map-row split"
+        map_rows.append(
+            f'<div class="{row_cls}"><div class="map-label"><b>{s["title"]}</b><em>{a:02d} — {b:02d}</em></div>{cell_html}</div>')
+
+    stat_cards = []
+    for g in STAT_GROUPS:
+        gsecs = [BY_ID[sid] for sid in g["sections"] if sid in BY_ID]
+        gqs = [q for sid in g["sections"] for q in sec_qs.get(sid, [])]
+        n_items = sum(sec_count.get(sid, 0) for sid in g["sections"])
+        split = "".join(
+            f'<div><b>{sec_count.get(s["id"], 0)}</b><span>{s.get("short", s["title"])}</span></div>' for s in gsecs)
+        types = Counter()
+        for q in gqs:
+            if q.get("subs"):
+                types[q.get("type") or "未分类"] += len(q["subs"])
+            else:
+                types[q.get("type") or "未分类"] += 1
+        bars = ""
+        if len(types) > max(1, len(gsecs)):
+            max_bar = max(types.values()) or 1
+            bars = '<div class="sc-bars">' + "".join(
+                f'<div class="bar-row"><span class="bl">{k}</span><span class="bar"><i style="width:{v/max_bar*100:.0f}%"></i></span><span class="bv">{v}</span></div>'
+                for k, v in types.most_common()) + "</div>"
+            note = ""
+        else:
+            note = f'<p class="sc-note">共收录 {n_items} 题：' + "、".join(
+                f'{s.get("short", s["title"])} {sec_count.get(s["id"], 0)} 题' for s in gsecs) + "。</p>"
+        stat_cards.append(f'''
+    <div class="stat-card">
+      <div class="sc-title">{g["name"]} <em>{n_items}</em></div>
+      <div class="sc-split">{split}</div>
+      {bars}{note}
+    </div>''')
+    grid_cls = "stats-grid" if len(stat_cards) != 1 else "stats-grid single"
+
+    pool = PAPER.get("pool")
+    lead = (f'{meta.get("paper_label") or (big + " 年")}共 {pool} 题。' if pool else "")
+    lead += f'下图中实心题号为本次整理出的错题，空心为未收录。共 <b>{total}</b> 项'
+    lead += "：" + "、".join(f'{g["name"]} {group_count(g)} 题' for g in STAT_GROUPS) + "。"
 
     map_page = f'''
 <section class="page map-page">
   <div class="pt-head"><h1 class="page-title">错题地图</h1><span class="pt-en">OVERVIEW</span></div>
-  <p class="lead">{YEAR} 年管综共 {POOL} 题。下图中实心题号为本次整理出的错题，空心为未收录。共 <b>{TOTAL}</b> 项：数学 {len(MATH_A) + len(MATH_B)} 题、逻辑 {LOGIC_TOTAL} 题。</p>
+  <p class="lead">{lead}</p>
 
   <div class="map">
-    <div class="map-row">
-      <div class="map-label"><b>数学 · 问题求解</b><em>01 — 15</em></div>
-      <div class="cells c15">{cells(1,15)}</div>
-    </div>
-    <div class="map-row">
-      <div class="map-label"><b>数学 · 条件充分性判断</b><em>16 — 25</em></div>
-      <div class="cells c10">{cells(16,25)}</div>
-    </div>
-    <div class="map-row">
-      <div class="map-label"><b>逻辑推理</b><em>26 — 55</em></div>
-      <div class="cells c15">{cells(26,40)}</div>
-      <div class="cells c15 c15-second">{cells(41,55)}</div>
-    </div>
+    {''.join(map_rows)}
     <div class="legend"><span class="lg on"></span>已收录错题<span class="lg"></span>未收录</div>
   </div>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="sc-title">数学 <em>{len(MATH_A) + len(MATH_B)}</em></div>
-      <div class="sc-split"><div><b>{len(MATH_A)}</b><span>问题求解</span></div><div><b>{len(MATH_B)}</b><span>条件充分性判断</span></div></div>
-      <p class="sc-note">数学共收录 {len(MATH_A) + len(MATH_B)} 题：问题求解 {len(MATH_A)} 题、条件充分性判断 {len(MATH_B)} 题。重做时先复盘错得最多的题型，把「单独 / 联合」的判断依据写清楚。</p>
-    </div>
-    <div class="stat-card">
-      <div class="sc-title">逻辑 <em>{LOGIC_TOTAL}</em></div>
-      <div class="sc-bars">{bars}</div>
-    </div>
+  <div class="{grid_cls}">{''.join(stat_cards)}
   </div>
 </section>'''
 
     index_page = f'''
 <section class="page index-page">
   <div class="pt-head"><h1 class="page-title">错题索引</h1><span class="pt-en">INDEX</span></div>
-  <p class="lead">共 {len(index_rows)} 项。每重做一次，在对应圆圈内打勾或填日期。</p>
+  <p class="lead">共 {len(INDEX_ROWS)} 项。每重做一次，在对应圆圈内打勾或填日期。</p>
   <table class="idx">
     <thead><tr><th class="c1">题号</th><th class="c2">模块</th><th class="c3">题型 / 考点</th><th class="c4">重做 ①</th><th class="c4">重做 ②</th></tr></thead>
     <tbody>
@@ -380,46 +427,32 @@ def build_html(raw):
   </table>
 </section>'''
 
-    sec1 = f'''
-<section class="section">
-{sec_head("01", "MATHEMATICS · PROBLEM SOLVING", "数学 · 问题求解", f"共 {len(MATH_A)} 题，每题 3 分。选项较短，建议每题限时 2 分钟，答案与订正直接写在题下留白处。", len(MATH_A))}
-{"".join(card(q, "mathA") for q in MATH_A)}
-</section>'''
-
-    rule_box = '''
+    sec_html = []
+    for i, s in enumerate(SECTIONS, 1):
+        qs = sec_qs[s["id"]]
+        desc = s["desc"].replace("{n}", str(sec_count[s["id"]]))
+        rule = ""
+        if s.get("rule"):
+            r = s["rule"]
+            items = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in r.get("items", []))
+            rule = f'''
 <div class="rule-box">
-  <div class="rb-title">条件充分性判断 · 统一选项</div>
-  <div class="rb-list">
-    <div><b>A</b><span>条件（1）充分，但条件（2）不充分</span></div>
-    <div><b>B</b><span>条件（2）充分，但条件（1）不充分</span></div>
-    <div><b>C</b><span>条件（1）和（2）单独都不充分，但联合起来充分</span></div>
-    <div><b>D</b><span>条件（1）充分，条件（2）也充分</span></div>
-    <div><b>E</b><span>条件（1）和（2）单独都不充分，联合起来也不充分</span></div>
-  </div>
+  <div class="rb-title">{r.get("title", "")}</div>
+  <div class="rb-list">{items}</div>
 </div>'''
-
-    sec2 = f'''
+        cards = "".join(card(q, s, redo=redo) for q in qs)
+        sec_html.append(f'''
 <section class="section">
-{sec_head("02", "MATHEMATICS · DATA SUFFICIENCY", "数学 · 条件充分性判断", f"共 {len(MATH_B)} 题，每题 3 分。先看题干结论，再分别检验条件（1）（2）；订正时写清判断依据，而不是只写字母。", len(MATH_B))}
-{rule_box}
-{"".join(card(q, "mathB") for q in MATH_B)}
-</section>'''
-
-    logic_items = [(q["no"], "single", q) for q in LOGIC] + [(g["subs"][0]["no"], "group", g) for g in GROUPS]
-    logic_items.sort(key=lambda x: x[0])
-    logic_html = "".join(card(x[2], "logic") if x[1] == "single" else group_card(x[2]) for x in logic_items)
-
-    sec3 = f'''
-<section class="section">
-{sec_head("03", "LOGIC · CRITICAL REASONING", "逻辑推理", f"共 {LOGIC_TOTAL} 题，每题 2 分。题干较长，先圈出结论与关键词，再逐项比对。", LOGIC_TOTAL)}
-{logic_html}
-</section>'''
+{sec_head(f"{i:02d}", s.get("en", ""), s["title"], desc, sec_count[s["id"]])}
+{rule}
+{cards}
+</section>''')
 
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>{TITLE}</title>
+<title>{title}</title>
 <style>{CSS}</style>
 </head>
 <body>
@@ -427,22 +460,20 @@ def build_html(raw):
 {toc}
 {map_page}
 {index_page}
-{sec1}
-{sec2}
-{sec3}
+{''.join(sec_html)}
 </body>
-</html>'''
+</html>''', footer
 
 
 # ---------------------------------------------------------------------------
 # 渲染 PDF
 # ---------------------------------------------------------------------------
-def render(out_html, out_pdf):
+def render(out_html, out_pdf, footer_text):
     from playwright.sync_api import sync_playwright
     footer = f"""
 <div style="width:100%; font-family:'NSans','Microsoft YaHei',sans-serif; font-size:7pt; color:#8d8a82;
             padding:0 15mm; display:flex; justify-content:space-between; align-items:center; letter-spacing:.08em;">
-  <span>{YEAR} 管综 · 错题集</span>
+  <span>{footer_text}</span>
   <span style="font-family:Georgia,serif; font-size:8pt; letter-spacing:.04em;">
     <span class="pageNumber"></span><span style="color:#c9c2b4;"> / </span><span class="totalPages"></span>
   </span>
@@ -461,36 +492,32 @@ def render(out_html, out_pdf):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="通用单年错题集生成器（管综 199）")
-    ap.add_argument("--data", help="数据文件（data/questions/*.json 或 .py）")
-    ap.add_argument("--year", help="年份/名称，自动查找 data/questions/<year>.json 或 .py")
-    ap.add_argument("--out", help="输出 PDF 路径（默认 dist/<年份>管综错题集.pdf）")
+    ap = argparse.ArgumentParser(description="通用错题集生成器：任意试卷 JSON → A4 错题集 PDF")
+    ap.add_argument("--data", help="试卷 JSON 路径（任意位置）")
+    ap.add_argument("--paper", "--year", dest="paper", help="试卷名：读取 papers/<name>.json")
+    ap.add_argument("--out", help="输出 PDF 路径（默认 dist/<书名>.pdf）")
     ap.add_argument("--title", help="覆盖书名")
+    ap.add_argument("--no-redo", action="store_true", help="不排每题下方的重做 / 订正栏")
     a = ap.parse_args()
     if not a.data:
-        if not a.year:
-            ap.error("需要 --data 或 --year")
-        for ext in (".json", ".py"):
-            p = os.path.join(QUESTIONS, a.year + ext)
-            if os.path.exists(p):
-                a.data = p
-                break
-        else:
-            ap.error(f"找不到 data/questions/{a.year}.json 或 .py")
-    raw = _load_raw(a.data)
-    if a.year and not raw.get("year"):
-        raw["year"] = a.year
+        if not a.paper:
+            ap.error("需要 --paper 或 --data")
+        p = os.path.join(PAPERS, a.paper if a.paper.endswith(".json") else a.paper + ".json")
+        if not os.path.exists(p):
+            ap.error(f"找不到 {p}")
+        a.data = p
+    raw = json.load(open(a.data, encoding="utf-8"))
     if a.title:
         raw["title"] = a.title
-    html = build_html(raw)
+    html, footer = build_html(raw, redo=not a.no_redo)
     stem = os.path.splitext(os.path.basename(a.data))[0]
     work = out_dir("book_" + stem)
     out_html = os.path.join(work, "错题集.html")
-    out_pdf = a.out or os.path.join(DIST, f"{YEAR or stem}管综错题集.pdf")
+    out_pdf = a.out or os.path.join(DIST, f"{raw.get('title') or stem}.pdf")
     os.makedirs(os.path.dirname(os.path.abspath(out_pdf)), exist_ok=True)
     open(out_html, "w", encoding="utf-8").write(fix_fonts(html))
     print("html written", len(html))
-    render(out_html, out_pdf)
+    render(out_html, out_pdf, footer)
     print("pdf written", out_pdf, os.path.getsize(out_pdf))
 
 
@@ -589,19 +616,21 @@ p{margin:0;}
 .map-label{width:54mm; flex:none;}
 .map-label b{display:block; font-family:var(--sans); font-size:9pt; letter-spacing:.04em;}
 .map-label em{display:block; font-family:var(--num); font-style:normal; font-size:7.6pt; color:var(--faint); letter-spacing:.12em; margin-top:.6mm;}
-.cells{display:grid; gap:1.6mm; flex:1;}
+.cells{display:grid; gap:1.6mm; flex:1; justify-items:center;}
 .c15{grid-template-columns:repeat(15,1fr);}
 .c10{grid-template-columns:repeat(10,1fr);}
 .c15-second{margin-top:1.6mm;}
-.map-row:nth-child(3){flex-wrap:wrap;}
-.map-row:nth-child(3) .cells{flex:1 1 100%; margin-left:54mm;}
-.cell{aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-family:var(--num); font-size:7.6pt;
+.map-row.split{flex-wrap:wrap;}
+.map-row.split .cells-row{flex:1 1 100%; margin-left:54mm;}
+.cells-row{display:flex; flex-direction:column; gap:1.6mm; flex:1;}
+.cell{aspect-ratio:1/1; max-width:7mm; max-height:7mm; display:flex; align-items:center; justify-content:center; font-family:var(--num); font-size:7.6pt;
   border:.6pt solid #e0d8c8; color:#bdb6a8; border-radius:1.2mm; line-height:1;}
 .cell.on{background:var(--red); border-color:var(--red); color:#fff;}
 .legend{display:flex; align-items:center; gap:2.4mm; font-family:var(--sans); font-size:7.8pt; color:var(--muted); margin-top:2mm;}
 .lg{width:3.6mm; height:3.6mm; border-radius:.8mm; border:.6pt solid #e0d8c8; display:inline-block; margin-left:4mm;}
 .lg.on{background:var(--red); border-color:var(--red); margin-left:0;}
 .stats-grid{display:grid; grid-template-columns:1fr 1fr; gap:5mm;}
+.stats-grid.single{grid-template-columns:1fr;}
 .stat-card{border:1px solid var(--line); background:var(--card); padding:5mm 5.4mm 4.6mm;}
 .sc-title{font-family:var(--sans); font-size:9pt; letter-spacing:.1em; padding-bottom:3mm; border-bottom:.6pt solid var(--line2); margin-bottom:3.4mm;}
 .sc-title em{font-family:var(--num); font-style:normal; font-size:20pt; color:var(--red); float:right; line-height:1; margin-top:-2mm;}
@@ -677,6 +706,7 @@ th.c4{width:17mm;}
 .opts{display:grid; gap:.6mm 6mm; margin-top:1.6mm; font-size:9.9pt; line-height:1.58;}
 .cols-1{grid-template-columns:1fr;}
 .cols-2{grid-template-columns:1fr 1fr;}
+.cols-4{grid-template-columns:repeat(4,auto); justify-content:start; column-gap:8mm;}
 .cols-3{grid-template-columns:repeat(3,auto); justify-content:start; column-gap:10mm;}
 .cols-5{grid-template-columns:repeat(5,auto); justify-content:space-between; padding:0 1mm;}
 .opt{display:flex; align-items:center;}
@@ -732,6 +762,8 @@ th.c4{width:17mm;}
 .sub-no{font-family:var(--num); font-size:13pt; font-weight:700; color:var(--red); line-height:1; flex:none;}
 .sub-ask{font-weight:700; text-align:justify;}
 .sub .opts{margin-top:1.4mm;}
+.sub-stem{margin-top:1mm;}
+.sub-stem .stem{font-size:10pt;}
 
 /* ---------------- 分页控制 ---------------- */
 .q-pb{break-before:page;}

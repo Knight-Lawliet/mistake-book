@@ -1,0 +1,104 @@
+{
+ "id": "demo-english",
+ "title": "2025 考研英语一 错题集（示例）",
+ "big": "2025",
+ "exam": "考研英语（一）",
+ "paper": "2025 年全国硕士研究生招生考试",
+ "paper_label": "2025 年英语一",
+ "subtitle": "阅读理解 · 翻译 · 写作 · 错题整理",
+ "tagline": "只收错题 · 不附答案 · 留白重做",
+ "date": "2026.12.18",
+ "footer": "2025 考研英语一 · 错题集",
+ "pool": 52,
+ "sections": [
+  {
+   "id": "reading",
+   "title": "阅读理解 A 节",
+   "short": "阅读 A",
+   "en": "READING COMPREHENSION",
+   "desc": "共 {n} 题，每题 2 分。先看题干定位原文，再比对选项；错误选项常见「偷换概念、过度推断、无中生有」。",
+   "range": [21, 40],
+   "optcols": "cols-1"
+  },
+  {
+   "id": "translation",
+   "title": "翻译",
+   "short": "翻译",
+   "en": "TRANSLATION",
+   "desc": "共 {n} 题，10 分。先划分句子结构，再调整语序，最后检查中文是否通顺。",
+   "range": [46, 46]
+  },
+  {
+   "id": "writing",
+   "title": "写作",
+   "short": "写作",
+   "en": "WRITING",
+   "desc": "共 {n} 题，20 分。先列提纲再动笔，注意格式、衔接与字数。",
+   "range": [48, 48]
+  }
+ ],
+ "stats": [
+  {"name": "客观题", "sections": ["reading"]},
+  {"name": "主观题", "sections": ["translation", "writing"]}
+ ],
+ "questions": [
+  {
+   "no": 23,
+   "section": "reading",
+   "type": "细节题",
+   "topic": "阅读理解 · 细节",
+   "stem": [
+    "Read the following passage and answer the question.",
+    "For decades, urban planners treated parking as an afterthought: build the buildings first, then squeeze in spaces for cars. But a growing number of cities are now reversing the logic. By capping the number of parking spaces in new developments, they hope to make housing cheaper and streets more livable. Critics argue that drivers will simply circle the block, adding congestion and emissions. Early data from one pilot city, however, show that curb parking demand rose only modestly, while the share of trips made on foot and by bike climbed."
+   ],
+   "ask": "According to Paragraph 2, what do critics of parking caps believe?",
+   "options": [
+    "Housing will become more expensive.",
+    "Drivers will circle blocks and worsen traffic.",
+    "Public transport will lose passengers.",
+    "Pilot cities will abandon the policy."
+   ],
+   "optcols": "cols-1"
+  },
+  {
+   "no": 24,
+   "section": "reading",
+   "type": "主旨题",
+   "topic": "阅读理解 · 主旨",
+   "stem": [
+    "Read the following passage and answer the question.",
+    "The pilot city's figures should be read with caution. A single year of data cannot settle a debate that turns on how people will change their habits over a decade. What the numbers do suggest, though, is that the choice between cars and everything else may be less fixed than planners once assumed."
+   ],
+   "ask": "Which of the following best states the author's view on the pilot data?",
+   "options": [
+    "It is conclusive proof that parking caps work.",
+    "It is too limited to settle the debate, but points in an encouraging direction.",
+    "It shows that planners were wrong about car use.",
+    "It should be ignored because the city is unrepresentative."
+   ],
+   "optcols": "cols-1"
+  },
+  {
+   "no": 46,
+   "section": "translation",
+   "type": "翻译",
+   "topic": "长难句 · 定语从句",
+   "stem": "Translate the following text into Chinese. Write your translation on the answer sheet.",
+   "ask": "By capping the number of parking spaces in new developments, cities hope to make housing cheaper and streets more livable.",
+   "answer_type": "blank"
+  },
+  {
+   "no": 48,
+   "section": "writing",
+   "type": "写作",
+   "topic": "应用文 · 建议信",
+   "stem": [
+    "Directions:",
+    "Suppose your university is collecting students' suggestions on how to make the campus more bicycle-friendly. Write a letter to the university administration to",
+    "1) state the current problems, and",
+    "2) give your suggestions.",
+    "Write about 100 words. Do not sign your own name at the end of the letter; use \"Li Ming\" instead."
+   ]
+  }
+ ]
+}

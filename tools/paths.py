@@ -4,12 +4,15 @@ import os
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
-DATA = os.path.join(ROOT, "data")
-QUESTIONS = os.path.join(DATA, "questions")
-ANSWERS = os.path.join(DATA, "answers")
-INDEX = os.path.join(DATA, "index")
+PAPERS = os.path.join(ROOT, "papers")          # 通用试卷 JSON（任意科目）
 DIST = os.path.join(ROOT, "dist")
 BUILD = os.path.join(ROOT, "build")
+
+# 管综精修版（legacy）的数据目录：旧脚本仍从这里读取
+LEGACY = os.path.join(ROOT, "legacy", "guanzong")
+QUESTIONS = os.path.join(LEGACY, "questions")
+ANSWERS = os.path.join(LEGACY, "answers")
+INDEX = LEGACY
 
 # 字体目录：优先环境变量 GZ_FONT_DIR，默认 Windows 字体目录
 FONT_DIR = os.environ.get("GZ_FONT_DIR") or "C:/Windows/Fonts"
@@ -39,3 +42,4 @@ def out_dir(name):
 
 os.makedirs(DIST, exist_ok=True)
 os.makedirs(BUILD, exist_ok=True)
+os.makedirs(PAPERS, exist_ok=True)

@@ -2,6 +2,8 @@
 import os, sys, json, hashlib, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+_TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools")
+sys.path.insert(0, _TOOLS)
 from paths import DIST, out_dir
 
 WORK = out_dir("workbook")
